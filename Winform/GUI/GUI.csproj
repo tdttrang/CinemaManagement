@@ -46,6 +46,30 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FormBapNuoc.cs" />
+    <Compile Include="FormBapNuoc.Designer.cs">
+      <DependentUpon>FormBapNuoc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormBooking.cs" />
+    <Compile Include="FormBooking.Designer.cs">
+      <DependentUpon>FormBooking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormDangKyThanhVien.cs" />
+    <Compile Include="FormDangKyThanhVien.Designer.cs">
+      <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormFilterShowtime.cs" />
+    <Compile Include="FormFilterShowtime.Designer.cs">
+      <DependentUpon>FormFilterShowtime.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormKhachHangThanhVien.cs" />
+    <Compile Include="FormKhachHangThanhVien.Designer.cs">
+      <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormThanhToan.cs" />
+    <Compile Include="FormThanhToan.Designer.cs">
+      <DependentUpon>FormThanhToan.cs</DependentUpon>
+    </Compile>
     <Compile Include="Login.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -54,6 +78,24 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="FormBapNuoc.resx">
+      <DependentUpon>FormBapNuoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormBooking.resx">
+      <DependentUpon>FormBooking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormDangKyThanhVien.resx">
+      <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormFilterShowtime.resx">
+      <DependentUpon>FormFilterShowtime.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormKhachHangThanhVien.resx">
+      <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormThanhToan.resx">
+      <DependentUpon>FormThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
     </EmbeddedResource>
