@@ -1,0 +1,27 @@
+# Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+bin/
+obj/
+
+# Khi debug WinForms
+*.log
+
+# SQL Server data files
+*.mdf
+*.ldf
+
+# Build outputs
+*.exe
+*.dll
+
+# NuGet packages
+packages/
+*.nupkg
+
+# IDE settings
+.vs/
+.vscode/
+.idea/
