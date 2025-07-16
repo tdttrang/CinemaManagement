@@ -42,7 +42,7 @@
             // 
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitle.Location = new System.Drawing.Point(523, 36);
+            this.lblTitle.Location = new System.Drawing.Point(496, 38);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(225, 29);
             this.lblTitle.TabIndex = 0;
@@ -65,6 +65,7 @@
             this.dtpNgayChieu.Name = "dtpNgayChieu";
             this.dtpNgayChieu.Size = new System.Drawing.Size(304, 28);
             this.dtpNgayChieu.TabIndex = 2;
+            this.dtpNgayChieu.ValueChanged += new System.EventHandler(this.dtpNgayChieu_ValueChanged);
             // 
             // lblPhim
             // 
@@ -84,6 +85,7 @@
             this.cboPhim.Name = "cboPhim";
             this.cboPhim.Size = new System.Drawing.Size(304, 30);
             this.cboPhim.TabIndex = 4;
+            this.cboPhim.SelectedIndexChanged += new System.EventHandler(this.cboPhim_SelectedIndexChanged);
             // 
             // btnChonVe
             // 
@@ -94,6 +96,7 @@
             this.btnChonVe.TabIndex = 5;
             this.btnChonVe.Text = "Chọn vé";
             this.btnChonVe.UseVisualStyleBackColor = true;
+            this.btnChonVe.Click += new System.EventHandler(this.btnChonVe_Click);
             // 
             // dgvCaChieu
             // 
@@ -119,6 +122,7 @@
             this.Controls.Add(this.lblTitle);
             this.Name = "FormFilterShowtime";
             this.Text = "Chọn phim";
+            this.Load += new System.EventHandler(this.FormFilterShowtime_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvCaChieu)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -46,27 +46,39 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FormBapNuoc.cs" />
+    <Compile Include="FormBapNuoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormBapNuoc.Designer.cs">
       <DependentUpon>FormBapNuoc.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormBooking.cs" />
+    <Compile Include="FormBooking.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormBooking.Designer.cs">
       <DependentUpon>FormBooking.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormDangKyThanhVien.cs" />
+    <Compile Include="FormDangKyThanhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormDangKyThanhVien.Designer.cs">
       <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormFilterShowtime.cs" />
+    <Compile Include="FormFilterShowtime.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormFilterShowtime.Designer.cs">
       <DependentUpon>FormFilterShowtime.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormKhachHangThanhVien.cs" />
+    <Compile Include="FormKhachHangThanhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormKhachHangThanhVien.Designer.cs">
       <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormThanhToan.cs" />
+    <Compile Include="FormThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="FormThanhToan.Designer.cs">
       <DependentUpon>FormThanhToan.cs</DependentUpon>
     </Compile>

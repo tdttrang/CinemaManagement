@@ -52,7 +52,7 @@
             this.radMienPhi = new System.Windows.Forms.RadioButton();
             this.radSV = new System.Windows.Forms.RadioButton();
             this.radHocSinh = new System.Windows.Forms.RadioButton();
-            this.label10 = new System.Windows.Forms.Label();
+            this.lblPrice = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.txtTongTien = new System.Windows.Forms.TextBox();
@@ -65,7 +65,7 @@
             this.btnTiepTuc = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.lblPhim = new System.Windows.Forms.Label();
-            this.label16 = new System.Windows.Forms.Label();
+            this.lblShowtime = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -76,7 +76,6 @@
             this.pnlSoDoGhe.Name = "pnlSoDoGhe";
             this.pnlSoDoGhe.Size = new System.Drawing.Size(724, 348);
             this.pnlSoDoGhe.TabIndex = 0;
-            this.pnlSoDoGhe.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlSoDoGhe_Paint);
             // 
             // label1
             // 
@@ -201,7 +200,6 @@
             this.label9.Size = new System.Drawing.Size(144, 22);
             this.label9.TabIndex = 13;
             this.label9.Text = "Điểm cộng thêm:";
-            this.label9.Click += new System.EventHandler(this.label9_Click);
             // 
             // lblDiem
             // 
@@ -294,15 +292,15 @@
             this.radHocSinh.Text = "Học sinh (trên 12 tuổi)";
             this.radHocSinh.UseVisualStyleBackColor = true;
             // 
-            // label10
+            // lblPrice
             // 
-            this.label10.AutoSize = true;
-            this.label10.ForeColor = System.Drawing.Color.Red;
-            this.label10.Location = new System.Drawing.Point(17, 35);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(91, 22);
-            this.label10.TabIndex = 24;
-            this.label10.Text = "Tổng tiền:";
+            this.lblPrice.AutoSize = true;
+            this.lblPrice.ForeColor = System.Drawing.Color.Red;
+            this.lblPrice.Location = new System.Drawing.Point(17, 35);
+            this.lblPrice.Name = "lblPrice";
+            this.lblPrice.Size = new System.Drawing.Size(91, 22);
+            this.lblPrice.TabIndex = 24;
+            this.lblPrice.Text = "Tổng tiền:";
             // 
             // label11
             // 
@@ -418,7 +416,7 @@
             this.groupBox1.Controls.Add(this.txtTongTien);
             this.groupBox1.Controls.Add(this.label12);
             this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Controls.Add(this.label10);
+            this.groupBox1.Controls.Add(this.lblPrice);
             this.groupBox1.Location = new System.Drawing.Point(805, 478);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(453, 199);
@@ -434,21 +432,21 @@
             this.lblPhim.TabIndex = 36;
             this.lblPhim.Text = "Phim:";
             // 
-            // label16
+            // lblShowtime
             // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(13, 46);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(70, 22);
-            this.label16.TabIndex = 37;
-            this.label16.Text = "Từ Giờ:";
+            this.lblShowtime.AutoSize = true;
+            this.lblShowtime.Location = new System.Drawing.Point(13, 46);
+            this.lblShowtime.Name = "lblShowtime";
+            this.lblShowtime.Size = new System.Drawing.Size(70, 22);
+            this.lblShowtime.TabIndex = 37;
+            this.lblShowtime.Text = "Từ Giờ:";
             // 
             // FormBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1285, 699);
-            this.Controls.Add(this.label16);
+            this.Controls.Add(this.lblShowtime);
             this.Controls.Add(this.lblPhim);
             this.Controls.Add(this.label15);
             this.Controls.Add(this.label14);
@@ -479,7 +477,7 @@
             this.Controls.Add(this.pnlSoDoGhe);
             this.Controls.Add(this.groupBox1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormBooking";
             this.Text = "Đặt vé";
             this.groupBox1.ResumeLayout(false);
@@ -515,7 +513,7 @@
         private System.Windows.Forms.RadioButton radMienPhi;
         private System.Windows.Forms.RadioButton radSV;
         private System.Windows.Forms.RadioButton radHocSinh;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label lblPrice;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.TextBox txtTongTien;
@@ -528,6 +526,6 @@
         private System.Windows.Forms.Button btnTiepTuc;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label lblPhim;
-        private System.Windows.Forms.Label label16;
+        private System.Windows.Forms.Label lblShowtime;
     }
 }
