@@ -35,7 +35,7 @@ namespace DTO
         public decimal Salary { get; set; }
     }
 
-    public class Movie
+    public class Movies
     {
         public int MovieID { get; set; }
         public string Title { get; set; }
@@ -75,14 +75,17 @@ namespace DTO
         public string SeatType { get; set; }
     }
 
-    public class Showtime
+    public class Showtimes
     {
         public int ShowtimeID { get; set; }
         public int MovieID { get; set; }
+        // Thêm trường Title để lưu tên phim
+        public string Title { get; set; }
         public int RoomID { get; set; }
         public DateTime ShowtimeDate { get; set; }
         public TimeSpan ShowtimeTime { get; set; }
         public decimal TicketPrice { get; set; }
+        
     }
 
     public class Product

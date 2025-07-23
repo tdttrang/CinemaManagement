@@ -6,9 +6,9 @@ namespace DAL
 {
     public class MovieDAL
     {
-        public List<Movie> GetMovies()
+        public List<Movies> GetMovies()
         {
-            var list = new List<Movie>();
+            var list = new List<Movies>();
             using (SqlConnection conn = SqlConectionData.Connect())
             {
                 string query = "SELECT MovieID, Title FROM Movies";
@@ -17,7 +17,7 @@ namespace DAL
                 SqlDataReader reader = cmd.ExecuteReader();
                 while (reader.Read())
                 {
-                    list.Add(new Movie
+                    list.Add(new Movies
                     {
                         MovieID = (int)reader["MovieID"],
                         Title = reader["Title"].ToString()

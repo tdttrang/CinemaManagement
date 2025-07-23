@@ -17,10 +17,10 @@ namespace QuanLyRapChieuPhim
 {
     public partial class FormBooking : Form
     {
-        private Showtime selectedShowtime;
+        private Showtimes selectedShowtime;
         private BookingBUS bus = new BookingBUS();
         
-        public FormBooking(Showtime showtime)
+        public FormBooking(Showtimes showtime)
         {
             InitializeComponent();
             selectedShowtime = showtime;
