@@ -46,70 +46,50 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FormBapNuoc.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBapNuoc.Designer.cs">
-      <DependentUpon>FormBapNuoc.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormBooking.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormBooking.Designer.cs">
-      <DependentUpon>FormBooking.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormDangKyThanhVien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormDangKyThanhVien.Designer.cs">
-      <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormFilterShowtime.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormFilterShowtime.Designer.cs">
-      <DependentUpon>FormFilterShowtime.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormKhachHangThanhVien.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormKhachHangThanhVien.Designer.cs">
-      <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FormThanhToan.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormThanhToan.Designer.cs">
-      <DependentUpon>FormThanhToan.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Login.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Login.Designer.cs">
-      <DependentUpon>Login.cs</DependentUpon>
+    <Compile Include="Login-Register\FormLogin.cs" />
+    <Compile Include="Login-Register\FormLogin.Designer.cs">
+      <DependentUpon>FormLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="FormBapNuoc.resx">
+    <Compile Include="Staff\FormBapNuoc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormBapNuoc.Designer.cs">
       <DependentUpon>FormBapNuoc.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormBooking.resx">
+    </Compile>
+    <Compile Include="Staff\FormBooking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormBooking.Designer.cs">
       <DependentUpon>FormBooking.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormDangKyThanhVien.resx">
+    </Compile>
+    <Compile Include="Staff\FormDangKyThanhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormDangKyThanhVien.Designer.cs">
       <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormFilterShowtime.resx">
+    </Compile>
+    <Compile Include="Staff\FormFilterShowtime.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormFilterShowtime.Designer.cs">
       <DependentUpon>FormFilterShowtime.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormKhachHangThanhVien.resx">
+    </Compile>
+    <Compile Include="Staff\FormKhachHangThanhVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormKhachHangThanhVien.Designer.cs">
       <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormThanhToan.resx">
+    </Compile>
+    <Compile Include="Staff\FormThanhToan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Staff\FormThanhToan.Designer.cs">
       <DependentUpon>FormThanhToan.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Login.resx">
-      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Login-Register\FormLogin.resx">
+      <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -121,6 +101,24 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Staff\FormBapNuoc.resx">
+      <DependentUpon>FormBapNuoc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Staff\FormBooking.resx">
+      <DependentUpon>FormBooking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Staff\FormDangKyThanhVien.resx">
+      <DependentUpon>FormDangKyThanhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Staff\FormFilterShowtime.resx">
+      <DependentUpon>FormFilterShowtime.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Staff\FormKhachHangThanhVien.resx">
+      <DependentUpon>FormKhachHangThanhVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Staff\FormThanhToan.resx">
+      <DependentUpon>FormThanhToan.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -146,6 +144,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\user-286.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Admin\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
