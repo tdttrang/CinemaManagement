@@ -1,26 +1,24 @@
-﻿using System;
+﻿// BUS/BookingBUS.cs
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DTO;
-using DAL;
 
 namespace BUS
 {
     public class BookingBUS
     {
+        // Trả danh sách phim mẫu để không bị lỗi
         public List<Movie> GetPhimList()
         {
-            return DatabaseAccess.GetPhimList();
+            return new List<Movie>
+            {
+                new Movie { MovieID = 1, Title = "Cô Bé Người Cá Ponyo" },
+                new Movie { MovieID = 2, Title = "Thám Tử Lừng Danh Conan" }
+            };
         }
 
-        public List<Showtime> GetCaChieuList(DateTime ngayChieu, int movieID)
-        {
-            return DatabaseAccess.GetCaChieuList(ngayChieu, movieID);
-        }
-
-        public bool SaveBooking(Showtime showtime, int customerID, List<int> seatID)
+        // Tạm thời luôn thành công
+        public bool SaveBooking(Showtime showtime, int userID, List<int> seatIDs)
         {
             return true;
         }

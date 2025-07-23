@@ -122,7 +122,6 @@
             this.Controls.Add(this.lblTitle);
             this.Name = "FormFilterShowtime";
             this.Text = "Chọn phim";
-            this.Load += new System.EventHandler(this.FormFilterShowtime_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvCaChieu)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

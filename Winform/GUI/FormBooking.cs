@@ -12,6 +12,7 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 
 
+
 namespace QuanLyRapChieuPhim
 {
     public partial class FormBooking : Form
