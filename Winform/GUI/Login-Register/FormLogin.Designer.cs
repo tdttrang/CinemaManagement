@@ -133,10 +133,9 @@
             // txtPassword
             // 
             this.txtPassword.Location = new System.Drawing.Point(301, 219);
-            this.txtPassword.Multiline = true;
             this.txtPassword.Name = "txtPassword";
             this.txtPassword.PasswordChar = '*';
-            this.txtPassword.Size = new System.Drawing.Size(305, 30);
+            this.txtPassword.Size = new System.Drawing.Size(305, 22);
             this.txtPassword.TabIndex = 5;
             // 
             // label3
@@ -152,9 +151,8 @@
             // txtUsername
             // 
             this.txtUsername.Location = new System.Drawing.Point(301, 132);
-            this.txtUsername.Multiline = true;
             this.txtUsername.Name = "txtUsername";
-            this.txtUsername.Size = new System.Drawing.Size(305, 30);
+            this.txtUsername.Size = new System.Drawing.Size(305, 22);
             this.txtUsername.TabIndex = 3;
             // 
             // label2

@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using GUI.Login_Register;
 
 namespace GUI
 {
@@ -40,18 +41,17 @@ namespace GUI
 
         private void btnRegister_Click(object sender, EventArgs e)
         {
-            //var reg = new RegisterForm();
-            //reg.ShowDialog();
-            MessageBox.Show("Register Form.", "Register",
-                               MessageBoxButtons.OK, MessageBoxIcon.Information);
+            FormRegister registerForm = new FormRegister(); // Tạo một thể hiện mới của FormRegister
+            registerForm.Show(); // Hiển thị FormRegister
+            this.Hide();     // Ẩn FormLogin hiện tại
         }
 
         private void check_showPass_CheckedChanged(object sender, EventArgs e)
         {
             if (check_showPass.Checked)
-                txtPassword.PasswordChar = '\0';   // hiển thị thật
+                txtPassword.PasswordChar = '\0';
             else
-                txtPassword.PasswordChar = '*';    // ẩn
+                txtPassword.PasswordChar = '*';
         }
 
         private void btnClose_Click(object sender, EventArgs e)
