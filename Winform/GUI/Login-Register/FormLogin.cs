@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using GUI.Login_Register;
+using GUI.Admin;
 
 namespace GUI
 {
@@ -31,6 +32,29 @@ namespace GUI
             {
                 MessageBox.Show($"Chào {user.FirstName} {user.LastName}!", "Welcome",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                switch (user.UserType)
+                {
+                    case "Admin":
+                        Form_AdminDashboard adminForm = new Form_AdminDashboard();
+                        adminForm.Show();
+                        this.Hide();
+                        break;
+                    case "Staff":
+                        MessageBox.Show("Đăng nhập thành công với vai trò Staff!", "Thông báo",
+                                       MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        break;
+                    case "Customer":
+                       // add board sau 
+                        MessageBox.Show("Đăng nhập thành công với vai trò Khách hàng!", "Thông báo",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        break;
+                    default:
+                        // Xử lý UserType không mong muốn
+                        MessageBox.Show("Loại tài khoản không xác định. Vui lòng liên hệ quản trị viên.", "Lỗi",
+                                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        break;
+                }
             }
             else
             {
