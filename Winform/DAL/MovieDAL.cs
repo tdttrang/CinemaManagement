@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using DTO;
+using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
-using DTO;
 
 namespace DAL
 {
@@ -26,5 +27,7 @@ namespace DAL
             }
             return list;
         }
+
+        
     }
 }

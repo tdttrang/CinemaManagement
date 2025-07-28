@@ -1,0 +1,100 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DTO;
+
+namespace DAL
+{
+    public class BookingDAL
+    {
+        public List<int> GetBookedSeatIDsByShowTimeID(int showtimeID)
+        {
+            List<int> bookedSeatIDs = new List<int>();
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                string query = @"
+                    SELECT BD.SeatID 
+                    FROM BookingDetails BD
+                    INNER JOIN Bookings B ON BD.BookingID = B.BookingID
+                    WHERE B.ShowtimeID = @ShowtimeID AND B.BookingStatus = 'Confirmed'";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@ShowtimeID", showtimeID);
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    bookedSeatIDs.Add(Convert.ToInt32(reader["SeatID"]));
+                }
+            }
+            return bookedSeatIDs;
+        }
+
+        public bool SaveBooking(Bookings booking, List<int> seatIDs, out string errorMessage)
+        {
+            errorMessage = null;
+
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                conn.Open();
+                SqlTransaction tran = conn.BeginTransaction();
+
+                try
+                {
+                    string insertBookingQuery = @"
+                        INSERT INTO Bookings (UserID, ShowtimeID, BookingDate, TotalAmount, BookingStatus)
+                        OUTPUT INSERTED.BookingID
+                        VALUES (@UserID, @ShowtimeID, @BookingDate, @TotalAmount, @BookingStatus)";
+                    SqlCommand cmd = new SqlCommand(insertBookingQuery, conn, tran);
+                    cmd.Parameters.AddWithValue("@UserID", booking.UserID);
+                    cmd.Parameters.AddWithValue("@ShowtimeID", booking.ShowtimeID);
+                    cmd.Parameters.AddWithValue("@BookingDate", booking.BookingDate);
+                    cmd.Parameters.AddWithValue("@TotalAmount", booking.TotalAmount);
+                    cmd.Parameters.AddWithValue("@BookingStatus", booking.BookingStatus);
+
+                    int bookingID = (int)cmd.ExecuteScalar();
+
+                    foreach (var seatID in seatIDs)
+                    {
+                        // Kiểm tra trùng ghế
+                        SqlCommand checkCmd = new SqlCommand(@"
+                            SELECT COUNT(*) 
+                            FROM BookingDetails BD
+                            INNER JOIN Booking B ON BD.BookingID = B.BookingID
+                            WHERE BD.SeatID = @SeatID AND B.ShowtimeID = @ShowtimeID AND B.BookingStatus = 'Confirmed'",
+                            conn, tran);
+                        checkCmd.Parameters.AddWithValue("@SeatID", seatID);
+                        checkCmd.Parameters.AddWithValue("@ShowtimeID", booking.ShowtimeID);
+                        int count = (int)checkCmd.ExecuteScalar();
+
+                        if (count > 0)
+                        {
+                            throw new Exception($"Ghế {seatID} đã được đặt.");
+                        }
+
+                        SqlCommand cmdDetail = new SqlCommand(
+                            "INSERT INTO BookingDetails (BookingID, SeatID, PriceAtBooking) VALUES (@BookingID, @SeatID, @PriceAtBooking)",
+                            conn, tran);
+                        cmdDetail.Parameters.AddWithValue("@BookingID", bookingID);
+                        cmdDetail.Parameters.AddWithValue("@SeatID", seatID);
+                        cmdDetail.Parameters.AddWithValue("@PriceAtBooking", booking.TotalAmount / seatIDs.Count);
+                        cmdDetail.ExecuteNonQuery();
+                    }
+
+                    tran.Commit();
+                    return true;
+                }
+                catch (Exception ex)
+                {
+                    tran.Rollback();
+                    errorMessage = ex.Message;
+                    return false;
+                }
+            }
+        }
+
+    }
+
+}

@@ -130,5 +130,36 @@ namespace DAL
             }
             return list;
         }
+
+        public Showtimes GetShowtimeByID(int showtimeID)
+        {
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                string query = @"SELECT s.ShowtimeID, s.MovieID, s.RoomID, s.ShowtimeDate, s.ShowtimeTime, s.TicketPrice, m.Title
+                         FROM Showtimes s
+                         JOIN Movies m ON s.MovieID = m.MovieID
+                         WHERE s.ShowtimeID = @ShowtimeID";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@ShowtimeID", showtimeID);
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new Showtimes
+                    {
+                        ShowtimeID = (int)reader["ShowtimeID"],
+                        MovieID = (int)reader["MovieID"],
+                        RoomID = (int)reader["RoomID"],
+                        ShowtimeDate = (DateTime)reader["ShowtimeDate"],
+                        ShowtimeTime = (TimeSpan)reader["ShowtimeTime"],
+                        TicketPrice = (decimal)reader["TicketPrice"],
+                        Title = reader["Title"].ToString()
+                    };
+                }
+            }
+            return null;
+        }
+
     }
 }
