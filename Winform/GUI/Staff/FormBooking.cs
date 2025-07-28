@@ -12,18 +12,23 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 
 
-
 namespace QuanLyRapChieuPhim
 {
     public partial class FormBooking : Form
     {
+        private List<int> selectedSeatIDs = new List<int>();
+        private SeatBUS seatBUS = new SeatBUS();
         private Showtimes selectedShowtime;
         private BookingBUS bus = new BookingBUS();
-        
+        private RoomBUS roomBUS = new RoomBUS();
+
+        //private FormFilterShowtime previousForm;
+
         public FormBooking(Showtimes showtime)
         {
             InitializeComponent();
             selectedShowtime = showtime;
+           // previousForm = previous;
             LoadFormData();
         }
 
@@ -32,22 +37,106 @@ namespace QuanLyRapChieuPhim
         {
             lblPhim.Text = bus.GetPhimList().Find(m => m.MovieID == selectedShowtime.MovieID)?.Title ?? "Không tìm thấy phim";
             lblShowtime.Text = $"{selectedShowtime.ShowtimeDate:dd/MM/yyyy} {selectedShowtime.ShowtimeTime}";
-            lblPrice.Text = selectedShowtime.TicketPrice.ToString("N0") + " VNĐ";
+            Room room = roomBUS.GetRoomByID(selectedShowtime.RoomID);
+            lblRoom.Text = room?.RoomName ?? "Không tìm thấy phòng";
+            //lblPrice.Text = selectedShowtime.TicketPrice.ToString("N0") + " VNĐ";
         }
 
         private void btnConfirmBooking_Click(object sender, EventArgs e)
         {
-            int userID = 1; // Giả sử, cần lấy từ login sau này
-            List<int> seatIDs = new List<int> { 1 }; // Giả sử chọn 1 ghế, cần thêm logic chọn ghế
-            if (bus.SaveBooking(selectedShowtime, userID, seatIDs))
+            int userID = 1; // giả lập
+            string error;
+
+            if (selectedSeatIDs.Count == 0)
             {
-                MessageBox.Show("Đặt vé thành công!");
-                this.Close();
+                MessageBox.Show("Vui lòng chọn ít nhất một ghế để đặt vé.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (bus.SaveBooking(selectedShowtime, userID, selectedSeatIDs, out error))
+            {
+                MessageBox.Show("Đặt vé thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.Close(); // Đóng form sau khi đặt vé thành công
             }
             else
             {
-                MessageBox.Show("Đặt vé không thành công!");
+                MessageBox.Show($"Lỗi khi đặt vé: {error}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void LoadSeats()
+        {
+            // xoa neu co ghe cu
+            pnlSoDoGhe.Controls.Clear();
+
+            var seats = seatBUS.GetSeatsLayoutAndStatusByShowTime(selectedShowtime.ShowtimeID);
+
+            int buttonWidth = 60;
+            int buttonHeight = 30;
+            int margin = 15;
+            int row = 0;
+            int col = 0;
+
+            foreach (var seat in seats)
+            {
+                Button btn = new Button();
+                btn.Width = buttonWidth;
+                btn.Height = buttonHeight;
+                btn.Left = col * (buttonWidth + margin);
+                btn.Top = row * (buttonHeight + margin);
+                btn.Text = seat.SeatRow + seat.SeatNumber.ToString();
+                btn.Tag = seat.SeatID; // Lưu SeatID vào Tag của nút
+                btn.Click += SeatButton_Click;
+
+                // Đặt màu sắc dựa trên trạng thái ghế
+                if (seat.CurrentStatus == 2)
+                {
+                    btn.BackColor = Color.Red; // Ghế đã đặt
+                    btn.Enabled = false; // Không cho phép chọn ghế đã đặt
+                }
+                else if (seat.CurrentStatus == 1)
+                {
+                    btn.BackColor = Color.Yellow; // Ghế đang chọn
+                }
+                else
+                {
+                    btn.BackColor = Color.LightGray; // Ghế trống
+                }
+
+                pnlSoDoGhe.Controls.Add(btn);
+                col++;
+                if (col >= 10) // Giả sử mỗi hàng có 10 ghế
+                {
+                    col = 0;
+                    row++;
+                }
+            }
+        }
+
+        private void SeatButton_Click(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            int seatID = (int)btn.Tag;
+
+            if (selectedSeatIDs.Contains(seatID))
+            {
+                // Nếu ghế đã được chọn, bỏ chọn nó
+                selectedSeatIDs.Remove(seatID);
+                btn.BackColor = Color.LightGray; // Đặt lại màu sắc cho ghế trống
+            }
+            else
+            {
+                // Nếu ghế chưa được chọn, thêm nó vào danh sách đã chọn
+                selectedSeatIDs.Add(seatID);
+                btn.BackColor = Color.Yellow; // Đánh dấu ghế đang chọn
+            }
+        }
+
+        private void FormBooking_Load(object sender, EventArgs e)
+        {
+            LoadSeats();
+        }
+
+        
     }
 }

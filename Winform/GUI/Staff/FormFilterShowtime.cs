@@ -203,17 +203,37 @@ namespace QuanLyRapChieuPhim
 
         private void btnChonVe_Click(object sender, EventArgs e)
         {
-            //if (dgvCaChieu.CurrentRow != null)
-            //{
-            //    int showtimeID = Convert.ToInt32(dgvCaChieu.CurrentRow.Cells["ShowtimeID"].Value);
-            //    FormBooking formBooking = new FormBooking(showtimeID);
-            //    formBooking.ShowDialog();
-            //}
-            //else
-            //{
-            //    MessageBox.Show("Vui lòng chọn một lịch chiếu để đặt vé.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //} 
-            return; // Chức năng này sẽ được triển khai sau, hiện tại chỉ cần load danh sách ca chiếu theo phim và ngày chiếu.
+            if (dgvCaChieu.CurrentRow != null)
+            {
+                try
+                {
+                    // Lấy dòng được chọn
+                    var selectedRow = dgvCaChieu.CurrentRow;
+
+                    // Tạo đối tượng Showtimes từ row (nếu đang dùng BindingSource thì có thể cast thẳng)
+                    Showtimes selectedShowtime_9_Trang = selectedRow.DataBoundItem as Showtimes;
+
+                    if (selectedShowtime_9_Trang != null)
+                    {
+                        //this.Hide(); // Ẩn FormFilterShowtime
+                        // Mở FormBooking và truyền suất chiếu được chọn
+                        FormBooking formBooking_9_Trang = new FormBooking(selectedShowtime_9_Trang);
+                        formBooking_9_Trang.ShowDialog();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Không thể đọc thông tin suất chiếu.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi khi chọn vé: " + ex.Message);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Vui lòng chọn một suất chiếu.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         
