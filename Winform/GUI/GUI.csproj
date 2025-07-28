@@ -102,6 +102,9 @@
     <Compile Include="Staff\FormThanhToan.Designer.cs">
       <DependentUpon>FormThanhToan.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Admin\Form_AdminDashboard.resx">
+      <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Login-Register\FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
     </EmbeddedResource>
@@ -161,6 +164,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\user-286.png" />
+    <None Include="Resources\value.jpg" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
