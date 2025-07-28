@@ -73,6 +73,8 @@ namespace DTO
         public string SeatRow { get; set; }
         public int SeatNumber { get; set; }
         public string SeatType { get; set; }
+        public int CurrentStatus { get; set; } // 0: Trống, 1: Đang chọn, 2: Đã đặt
+
     }
 
     public class Showtimes
@@ -113,7 +115,8 @@ namespace DTO
         public int Quantity { get; set; }
     }
 
-    public class Booking
+    //public class Booking
+    public class Bookings
     {
         public int BookingID { get; set; }
         public int UserID { get; set; }
@@ -183,5 +186,17 @@ namespace DTO
         public int PromotionID { get; set; }
         public decimal DiscountAmountApplied { get; set; }
         public DateTime AppliedDate { get; set; }
+    }
+
+    public class ShowtimeDetails
+    {
+        public int ShowtimeID { get; set; }
+        public int MovieID { get; set; }
+        public string Title { get; set; }
+        public int RoomID { get; set; }
+        public string RoomName { get; set; }
+        public DateTime ShowtimeDate { get; set; }
+        public TimeSpan ShowtimeTime { get; set; }
+        public decimal TicketPrice { get; set; }
     }
 }
