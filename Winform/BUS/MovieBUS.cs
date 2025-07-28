@@ -8,34 +8,22 @@ namespace BUS
 {
     public class MovieBUS
     {
+        // Tạo đối tượng DAL để truy xuất dữ liệu
+        private readonly MovieDAL movieDAL = new MovieDAL();
         public List<Movies> GetAll()
         {
-            var list = new List<Movies>();
             try
             {
-                using (SqlConnection conn = SqlConectionData.Connect())
-                {
-                    string query = "SELECT MovieID, Title FROM Movies";
-                    SqlCommand cmd = new SqlCommand(query, conn);
-                    conn.Open();
-                    SqlDataReader reader = cmd.ExecuteReader();
-                    while (reader.Read())
-                    {
-                        list.Add(new Movies
-                        {
-                            MovieID = (int)reader["MovieID"],
-                            Title = reader["Title"].ToString()
-                        });
-                    }
-                    Console.WriteLine($"MovieBUS.GetAll - Found {list.Count} movies.");
-                }
+                // Goi ham tu DAL
+                var list = movieDAL.GetMovies(); 
+                Console.WriteLine($"MovieBUS.GetAll - Found {list.Count} movies.");
+                return list;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error in MovieBUS.GetAll: {ex.Message}");
-                throw; // Ném lỗi để debug
+                throw; // nem loi de debug
             }
-            return list;
         }
     }
 }

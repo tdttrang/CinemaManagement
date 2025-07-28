@@ -36,5 +36,11 @@ namespace BUS
         {           
             return dal.GetShowtimesByMovie(movieID);
         }
+
+        public Showtimes GetShowtimeByID(int showtimeID)
+        {
+            return dal.GetShowtimeByID(showtimeID);
+        }
+
     }
 }

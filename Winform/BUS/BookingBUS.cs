@@ -1,26 +1,40 @@
-﻿// BUS/BookingBUS.cs
-using System;
+﻿using System;
 using System.Collections.Generic;
 using DTO;
+using DAL;
 
 namespace BUS
 {
     public class BookingBUS
     {
-        // Trả danh sách phim mẫu để không bị lỗi
+        private BookingDAL bookingDAL = new BookingDAL();
+        private MovieDAL movieDAL = new MovieDAL();
         public List<Movies> GetPhimList()
         {
-            return new List<Movies>
-            {
-                new Movies { MovieID = 1, Title = "Cô Bé Người Cá Ponyo" },
-                new Movies { MovieID = 2, Title = "Thám Tử Lừng Danh Conan" }
-            };
+            // Lấy danh sách phim từ DAL
+            return movieDAL.GetMovies();
+        }
+        
+        public List<int> GetBookedSeats(int showtimeID)
+        {
+            // Lấy danh sách ghế đã đặt cho suất chiếu
+            return bookingDAL.GetBookedSeatIDsByShowTimeID(showtimeID);
         }
 
-        // Tạm thời luôn thành công
-        public bool SaveBooking(Showtimes showtime, int userID, List<int> seatIDs)
+        public bool SaveBooking(Showtimes showtime, int userID, List<int> seatIDs, out string error)
         {
-            return true;
+            Bookings booking = new Bookings
+            {
+                UserID = userID,
+                ShowtimeID = showtime.ShowtimeID,
+                BookingDate = DateTime.Now,
+                TotalAmount = showtime.TicketPrice * seatIDs.Count,
+                BookingStatus = "Confirmed"
+            };
+
+            return bookingDAL.SaveBooking(booking, seatIDs, out error);
         }
+
+
     }
 }
