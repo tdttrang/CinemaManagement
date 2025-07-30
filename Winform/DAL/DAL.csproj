@@ -48,12 +48,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="BookingDAL.cs" />
+    <Compile Include="CustomerDAL.cs" />
     <Compile Include="DatabaseAccess.cs" />
     <Compile Include="MovieDAL.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoomDAL.cs" />
     <Compile Include="SeatDAL.cs" />
     <Compile Include="ShowtimeDAL.cs" />
+    <Compile Include="UserDAL.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DTO\DTO.csproj">
