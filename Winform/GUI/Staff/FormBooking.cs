@@ -137,6 +137,9 @@ namespace QuanLyRapChieuPhim
             LoadSeats();
         }
 
-        
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close(); // Đóng form đặt vé
+        }
     }
 }

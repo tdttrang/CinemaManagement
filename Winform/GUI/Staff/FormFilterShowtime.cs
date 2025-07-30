@@ -215,10 +215,11 @@ namespace QuanLyRapChieuPhim
 
                     if (selectedShowtime_9_Trang != null)
                     {
-                        //this.Hide(); // Ẩn FormFilterShowtime
+                        this.Hide(); // Ẩn FormFilterShowtime
                         // Mở FormBooking và truyền suất chiếu được chọn
                         FormBooking formBooking_9_Trang = new FormBooking(selectedShowtime_9_Trang);
                         formBooking_9_Trang.ShowDialog();
+                        this.Show(); // Hiển thị lại FormFilterShowtime sau khi đóng FormBooking
                     }
                     else
                     {

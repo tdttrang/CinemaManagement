@@ -145,6 +145,7 @@
             this.Controls.Add(this.guna2CustomGradientPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.Name = "FormFilterShowtime";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Chọn phim";
             ((System.ComponentModel.ISupportInitialize)(this.dgvCaChieu)).EndInit();
             this.guna2CustomGradientPanel1.ResumeLayout(false);

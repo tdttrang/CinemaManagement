@@ -60,6 +60,7 @@
             this.txtSDT.Name = "txtSDT";
             this.txtSDT.Size = new System.Drawing.Size(356, 28);
             this.txtSDT.TabIndex = 2;
+            this.txtSDT.TextChanged += new System.EventHandler(this.txtSDT_TextChanged);
             // 
             // txtHoVaTen
             // 
@@ -99,7 +100,7 @@
             this.Controls.Add(this.lblHoVaTen);
             this.Controls.Add(this.lblSDT);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormKhachHangThanhVien";
             this.Text = "Khách hàng thành viên";
             this.ResumeLayout(false);

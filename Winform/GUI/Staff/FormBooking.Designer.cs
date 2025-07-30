@@ -69,7 +69,7 @@
             this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.lblRoom = new System.Windows.Forms.Label();
-            this.button4 = new System.Windows.Forms.Button();
+            this.btnBack = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
@@ -480,24 +480,25 @@
             this.lblRoom.TabIndex = 39;
             this.lblRoom.Text = "Phòng:";
             // 
-            // button4
+            // btnBack
             // 
-            this.button4.BackColor = System.Drawing.Color.MediumSeaGreen;
-            this.button4.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button4.ForeColor = System.Drawing.Color.FloralWhite;
-            this.button4.Location = new System.Drawing.Point(17, 290);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(123, 36);
-            this.button4.TabIndex = 35;
-            this.button4.Text = "Quay lại ";
-            this.button4.UseVisualStyleBackColor = false;
+            this.btnBack.BackColor = System.Drawing.Color.MediumSeaGreen;
+            this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnBack.ForeColor = System.Drawing.Color.FloralWhite;
+            this.btnBack.Location = new System.Drawing.Point(17, 290);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(123, 36);
+            this.btnBack.TabIndex = 35;
+            this.btnBack.Text = "Quay lại ";
+            this.btnBack.UseVisualStyleBackColor = false;
+            this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
             // FormBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1285, 699);
-            this.Controls.Add(this.button4);
+            this.Controls.Add(this.btnBack);
             this.Controls.Add(this.lblRoom);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -588,6 +589,6 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label lblRoom;
-        private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.Button btnBack;
     }
 }
