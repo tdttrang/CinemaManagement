@@ -141,5 +141,76 @@ namespace QuanLyRapChieuPhim
         {
             this.Close(); // Đóng form đặt vé
         }
+
+        private int currentUserID = -1; // Biến để lưu ID của người dùng đã chọn
+        private void chkThanhVien_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkThanhVien.Checked)
+            {
+                FormKhachHangThanhVien f = new FormKhachHangThanhVien();
+                if (f.ShowDialog() == DialogResult.OK)
+                {
+                    // Lấy thông tin khách hàng đã chọn
+                    var user = f.SelectedUser;
+                    var customer = f.SelectedCustomer;
+
+                    if (user != null && customer != null)
+                    {
+                        // gan thong tin khach hang ra form booking
+                        txtName.Text = $"{user.FirstName} {user.LastName}";
+                        txtName.Enabled = false; // Không cho phép chỉnh sửa tên
+
+                        // gan diem tich luy
+                        txtDiem.Text = customer.LoyaltyPoints.ToString();
+
+                        // gan diem cong them
+                        nudDiemCongThem.Minimum = 0;
+                        nudDiemCongThem.Maximum = 10;
+                        nudDiemCongThem.Increment = 1;
+                        nudDiemCongThem.Value = 0;
+                        nudDiemCongThem.Enabled = true;
+
+                        // cho phep su dung diem
+                        btnSuDungDiem.Enabled = true; // Cho phép sử dụng điểm tích lũy
+
+                        // ghi lai userID de gan khi dat ve
+                        currentUserID = user.UserID;
+                    }
+                }
+                else
+                {
+                    chkThanhVien.Checked = false; // Bỏ chọn nếu không có khách hàng nào được chọn
+                }
+            }
+        }
+
+        private void btnSuDungDiem_Click(object sender, EventArgs e)
+        {
+            if (selectedSeatIDs == null || selectedSeatIDs.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn ghế trước khi áp dụng điểm thành viên.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int diemTichLuy = int.Parse(txtDiem.Text);
+            int diemCongThem = (int)nudDiemCongThem.Value;
+            int tongDiem = diemTichLuy + diemCongThem;
+            int giamGia = tongDiem * 1000;
+
+            txtGiamGia.Text = giamGia.ToString("N0");
+
+            decimal tongTien = 0;
+            decimal.TryParse(txtTongTien.Text.Replace(",", ""), out tongTien);
+            txtCanTra.Text = (tongTien - giamGia).ToString("N0");
+
+            CustomerBUS customerBUS = new CustomerBUS();
+            customerBUS.UpdateLoyaltyPoints(currentUserID, 0);
+
+            nudDiemCongThem.Enabled = false;
+            btnSuDungDiem.Enabled = false;
+
+            MessageBox.Show("Đã áp dụng điểm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+        }
     }
 }

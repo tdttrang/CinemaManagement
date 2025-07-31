@@ -13,8 +13,15 @@ namespace DAL
         public User GetByPhoneAndName(string phone, string name)
         {
             User user = null;
-            string query = "SELECT * FROM Users WHERE PhoneNumber = @phone AND (FirstName + ' ' + LastName) = @name";
-        
+            string query = @"
+                    SELECT * FROM Users
+                    WHERE PhoneNumber = @phone
+                    AND (
+                        LOWER(FirstName) LIKE LOWER('%' + @name + '%')
+                        OR LOWER(LastName) LIKE LOWER('%' + @name + '%')
+                        OR LOWER(FirstName + ' ' + LastName) LIKE LOWER('%' + @name + '%')
+                    )";
+
             using (SqlConnection conn = SqlConectionData.Connect())
             {
                 SqlCommand cmd = new SqlCommand(query, conn);

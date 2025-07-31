@@ -13,7 +13,7 @@ namespace DAL
         public Customer GetByUserID(int userID)
         {
             Customer customer = null;
-            string query = "SELECT * FROM Customer WHERE CustomerID = @userID";
+            string query = "SELECT * FROM Customers WHERE CustomerID = @userID";
         
             using (SqlConnection conn= SqlConectionData.Connect())
             {
@@ -39,7 +39,7 @@ namespace DAL
 
         public bool UpdateLoyaltyPoints(int customerID, int newPoints)
         {
-            string query = "UPDATE Customer SET LoyaltyPoints = @points WHERE CustomerID = @id";
+            string query = "UPDATE Customers SET LoyaltyPoints = @points WHERE CustomerID = @id";
             using (SqlConnection conn = SqlConectionData.Connect())
             {
                 SqlCommand cmd = new SqlCommand(query, conn);

@@ -44,9 +44,8 @@
             this.label9 = new System.Windows.Forms.Label();
             this.lblDiem = new System.Windows.Forms.Label();
             this.txtName = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.txtDiem = new System.Windows.Forms.TextBox();
             this.btnSuDungDiem = new System.Windows.Forms.Button();
-            this.domainUpDown1 = new System.Windows.Forms.DomainUpDown();
             this.label8 = new System.Windows.Forms.Label();
             this.radNguoiLon = new System.Windows.Forms.RadioButton();
             this.radMienPhi = new System.Windows.Forms.RadioButton();
@@ -70,8 +69,10 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.lblRoom = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
+            this.nudDiemCongThem = new System.Windows.Forms.NumericUpDown();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSoDoGhe
@@ -106,7 +107,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.ForeColor = System.Drawing.Color.Red;
+            this.label3.ForeColor = System.Drawing.Color.ForestGreen;
             this.label3.Location = new System.Drawing.Point(1045, 177);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(90, 22);
@@ -116,7 +117,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.ForeColor = System.Drawing.Color.Red;
+            this.label4.ForeColor = System.Drawing.Color.Firebrick;
             this.label4.Location = new System.Drawing.Point(1045, 274);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(108, 22);
@@ -126,7 +127,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.ForeColor = System.Drawing.Color.Red;
+            this.label5.ForeColor = System.Drawing.Color.DarkCyan;
             this.label5.Location = new System.Drawing.Point(1045, 224);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(133, 22);
@@ -189,6 +190,7 @@
             this.chkThanhVien.TabIndex = 11;
             this.chkThanhVien.Text = "Khách hàng thành viên:";
             this.chkThanhVien.UseVisualStyleBackColor = true;
+            this.chkThanhVien.CheckedChanged += new System.EventHandler(this.chkThanhVien_CheckedChanged);
             // 
             // lblTenKH
             // 
@@ -224,12 +226,12 @@
             this.txtName.Size = new System.Drawing.Size(276, 28);
             this.txtName.TabIndex = 15;
             // 
-            // textBox2
+            // txtDiem
             // 
-            this.textBox2.Location = new System.Drawing.Point(209, 616);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(116, 28);
-            this.textBox2.TabIndex = 16;
+            this.txtDiem.Location = new System.Drawing.Point(209, 616);
+            this.txtDiem.Name = "txtDiem";
+            this.txtDiem.Size = new System.Drawing.Size(116, 28);
+            this.txtDiem.TabIndex = 16;
             // 
             // btnSuDungDiem
             // 
@@ -240,13 +242,7 @@
             this.btnSuDungDiem.TabIndex = 17;
             this.btnSuDungDiem.Text = "Sử dụng";
             this.btnSuDungDiem.UseVisualStyleBackColor = true;
-            // 
-            // domainUpDown1
-            // 
-            this.domainUpDown1.Location = new System.Drawing.Point(209, 654);
-            this.domainUpDown1.Name = "domainUpDown1";
-            this.domainUpDown1.Size = new System.Drawing.Size(116, 28);
-            this.domainUpDown1.TabIndex = 18;
+            this.btnSuDungDiem.Click += new System.EventHandler(this.btnSuDungDiem_Click);
             // 
             // label8
             // 
@@ -493,11 +489,24 @@
             this.btnBack.UseVisualStyleBackColor = false;
             this.btnBack.Click += new System.EventHandler(this.btnBack_Click);
             // 
+            // nudDiemCongThem
+            // 
+            this.nudDiemCongThem.Location = new System.Drawing.Point(209, 654);
+            this.nudDiemCongThem.Maximum = new decimal(new int[] {
+            10,
+            0,
+            0,
+            0});
+            this.nudDiemCongThem.Name = "nudDiemCongThem";
+            this.nudDiemCongThem.Size = new System.Drawing.Size(116, 28);
+            this.nudDiemCongThem.TabIndex = 40;
+            // 
             // FormBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1285, 699);
+            this.Controls.Add(this.nudDiemCongThem);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.lblRoom);
             this.Controls.Add(this.panel2);
@@ -512,9 +521,8 @@
             this.Controls.Add(this.radMienPhi);
             this.Controls.Add(this.radNguoiLon);
             this.Controls.Add(this.label8);
-            this.Controls.Add(this.domainUpDown1);
             this.Controls.Add(this.btnSuDungDiem);
-            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.txtDiem);
             this.Controls.Add(this.txtName);
             this.Controls.Add(this.lblDiem);
             this.Controls.Add(this.label9);
@@ -541,6 +549,7 @@
             this.groupBox1.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -564,9 +573,8 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label lblDiem;
         private System.Windows.Forms.TextBox txtName;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox txtDiem;
         private System.Windows.Forms.Button btnSuDungDiem;
-        private System.Windows.Forms.DomainUpDown domainUpDown1;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.RadioButton radNguoiLon;
         private System.Windows.Forms.RadioButton radMienPhi;
@@ -590,5 +598,6 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label lblRoom;
         private System.Windows.Forms.Button btnBack;
+        private System.Windows.Forms.NumericUpDown nudDiemCongThem;
     }
 }
