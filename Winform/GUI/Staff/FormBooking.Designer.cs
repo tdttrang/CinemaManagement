@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.pnlSoDoGhe = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -46,11 +47,6 @@
             this.txtName = new System.Windows.Forms.TextBox();
             this.txtDiem = new System.Windows.Forms.TextBox();
             this.btnSuDungDiem = new System.Windows.Forms.Button();
-            this.label8 = new System.Windows.Forms.Label();
-            this.radNguoiLon = new System.Windows.Forms.RadioButton();
-            this.radMienPhi = new System.Windows.Forms.RadioButton();
-            this.radSV = new System.Windows.Forms.RadioButton();
-            this.radHocSinh = new System.Windows.Forms.RadioButton();
             this.lblPrice = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
@@ -70,15 +66,21 @@
             this.lblRoom = new System.Windows.Forms.Label();
             this.btnBack = new System.Windows.Forms.Button();
             this.nudDiemCongThem = new System.Windows.Forms.NumericUpDown();
+            this.contextMenuLoaiVe = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.ngườiLớnToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.sinhViênToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.họcSinhToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.miễnPhíToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).BeginInit();
+            this.contextMenuLoaiVe.SuspendLayout();
             this.SuspendLayout();
             // 
             // pnlSoDoGhe
             // 
             this.pnlSoDoGhe.AutoScroll = true;
-            this.pnlSoDoGhe.Location = new System.Drawing.Point(198, 163);
+            this.pnlSoDoGhe.Location = new System.Drawing.Point(164, 163);
             this.pnlSoDoGhe.Name = "pnlSoDoGhe";
             this.pnlSoDoGhe.Size = new System.Drawing.Size(738, 309);
             this.pnlSoDoGhe.TabIndex = 0;
@@ -117,7 +119,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.ForeColor = System.Drawing.Color.Firebrick;
+            this.label4.ForeColor = System.Drawing.Color.Coral;
             this.label4.Location = new System.Drawing.Point(1045, 274);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(108, 22);
@@ -167,7 +169,7 @@
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label6.Location = new System.Drawing.Point(24, 500);
+            this.label6.Location = new System.Drawing.Point(225, 493);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(116, 22);
             this.label6.TabIndex = 9;
@@ -184,7 +186,7 @@
             // chkThanhVien
             // 
             this.chkThanhVien.AutoSize = true;
-            this.chkThanhVien.Location = new System.Drawing.Point(28, 537);
+            this.chkThanhVien.Location = new System.Drawing.Point(229, 518);
             this.chkThanhVien.Name = "chkThanhVien";
             this.chkThanhVien.Size = new System.Drawing.Size(221, 26);
             this.chkThanhVien.TabIndex = 11;
@@ -195,7 +197,7 @@
             // lblTenKH
             // 
             this.lblTenKH.AutoSize = true;
-            this.lblTenKH.Location = new System.Drawing.Point(36, 577);
+            this.lblTenKH.Location = new System.Drawing.Point(247, 554);
             this.lblTenKH.Name = "lblTenKH";
             this.lblTenKH.Size = new System.Drawing.Size(145, 22);
             this.lblTenKH.TabIndex = 12;
@@ -204,7 +206,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(36, 656);
+            this.label9.Location = new System.Drawing.Point(247, 633);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(144, 22);
             this.label9.TabIndex = 13;
@@ -213,7 +215,7 @@
             // lblDiem
             // 
             this.lblDiem.AutoSize = true;
-            this.lblDiem.Location = new System.Drawing.Point(36, 616);
+            this.lblDiem.Location = new System.Drawing.Point(247, 593);
             this.lblDiem.Name = "lblDiem";
             this.lblDiem.Size = new System.Drawing.Size(117, 22);
             this.lblDiem.TabIndex = 14;
@@ -221,14 +223,14 @@
             // 
             // txtName
             // 
-            this.txtName.Location = new System.Drawing.Point(209, 577);
+            this.txtName.Location = new System.Drawing.Point(406, 554);
             this.txtName.Name = "txtName";
             this.txtName.Size = new System.Drawing.Size(276, 28);
             this.txtName.TabIndex = 15;
             // 
             // txtDiem
             // 
-            this.txtDiem.Location = new System.Drawing.Point(209, 616);
+            this.txtDiem.Location = new System.Drawing.Point(406, 593);
             this.txtDiem.Name = "txtDiem";
             this.txtDiem.Size = new System.Drawing.Size(116, 28);
             this.txtDiem.TabIndex = 16;
@@ -236,66 +238,13 @@
             // btnSuDungDiem
             // 
             this.btnSuDungDiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSuDungDiem.Location = new System.Drawing.Point(359, 616);
+            this.btnSuDungDiem.Location = new System.Drawing.Point(556, 593);
             this.btnSuDungDiem.Name = "btnSuDungDiem";
             this.btnSuDungDiem.Size = new System.Drawing.Size(126, 28);
             this.btnSuDungDiem.TabIndex = 17;
             this.btnSuDungDiem.Text = "Sử dụng";
             this.btnSuDungDiem.UseVisualStyleBackColor = true;
             this.btnSuDungDiem.Click += new System.EventHandler(this.btnSuDungDiem_Click);
-            // 
-            // label8
-            // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label8.Location = new System.Drawing.Point(496, 502);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(81, 22);
-            this.label8.TabIndex = 19;
-            this.label8.Text = "Loại vé:";
-            // 
-            // radNguoiLon
-            // 
-            this.radNguoiLon.AutoSize = true;
-            this.radNguoiLon.Checked = true;
-            this.radNguoiLon.Location = new System.Drawing.Point(518, 546);
-            this.radNguoiLon.Name = "radNguoiLon";
-            this.radNguoiLon.Size = new System.Drawing.Size(107, 26);
-            this.radNguoiLon.TabIndex = 20;
-            this.radNguoiLon.TabStop = true;
-            this.radNguoiLon.Text = "Người lớn";
-            this.radNguoiLon.UseVisualStyleBackColor = true;
-            // 
-            // radMienPhi
-            // 
-            this.radMienPhi.AutoSize = true;
-            this.radMienPhi.Location = new System.Drawing.Point(518, 646);
-            this.radMienPhi.Name = "radMienPhi";
-            this.radMienPhi.Size = new System.Drawing.Size(125, 26);
-            this.radMienPhi.TabIndex = 21;
-            this.radMienPhi.Text = "Vé miễn phí";
-            this.radMienPhi.UseVisualStyleBackColor = true;
-            // 
-            // radSV
-            // 
-            this.radSV.AutoSize = true;
-            this.radSV.Location = new System.Drawing.Point(518, 614);
-            this.radSV.Name = "radSV";
-            this.radSV.Size = new System.Drawing.Size(212, 26);
-            this.radSV.TabIndex = 22;
-            this.radSV.Text = "Sinh viên (trên 18 tuổi)";
-            this.radSV.UseVisualStyleBackColor = true;
-            // 
-            // radHocSinh
-            // 
-            this.radHocSinh.AutoSize = true;
-            this.radHocSinh.Location = new System.Drawing.Point(518, 578);
-            this.radHocSinh.Name = "radHocSinh";
-            this.radHocSinh.Size = new System.Drawing.Size(208, 26);
-            this.radHocSinh.TabIndex = 23;
-            this.radHocSinh.Text = "Học sinh (trên 12 tuổi)";
-            this.radHocSinh.UseVisualStyleBackColor = true;
             // 
             // lblPrice
             // 
@@ -392,7 +341,7 @@
             // 
             // btnHuy
             // 
-            this.btnHuy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnHuy.BackColor = System.Drawing.Color.DimGray;
             this.btnHuy.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnHuy.ForeColor = System.Drawing.Color.White;
             this.btnHuy.Location = new System.Drawing.Point(92, 159);
@@ -401,10 +350,11 @@
             this.btnHuy.TabIndex = 33;
             this.btnHuy.Text = "Hủy";
             this.btnHuy.UseVisualStyleBackColor = false;
+            this.btnHuy.Click += new System.EventHandler(this.btnHuy_Click);
             // 
             // btnTiepTuc
             // 
-            this.btnTiepTuc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(192)))));
+            this.btnTiepTuc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.btnTiepTuc.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTiepTuc.ForeColor = System.Drawing.Color.White;
             this.btnTiepTuc.Location = new System.Drawing.Point(260, 159);
@@ -454,7 +404,7 @@
             this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
             this.panel1.Controls.Add(this.label1);
             this.panel1.ForeColor = System.Drawing.SystemColors.ActiveCaptionText;
-            this.panel1.Location = new System.Drawing.Point(198, 82);
+            this.panel1.Location = new System.Drawing.Point(164, 81);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(738, 49);
             this.panel1.TabIndex = 38;
@@ -481,7 +431,7 @@
             this.btnBack.BackColor = System.Drawing.Color.MediumSeaGreen;
             this.btnBack.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBack.ForeColor = System.Drawing.Color.FloralWhite;
-            this.btnBack.Location = new System.Drawing.Point(17, 290);
+            this.btnBack.Location = new System.Drawing.Point(27, 562);
             this.btnBack.Name = "btnBack";
             this.btnBack.Size = new System.Drawing.Size(123, 36);
             this.btnBack.TabIndex = 35;
@@ -491,7 +441,7 @@
             // 
             // nudDiemCongThem
             // 
-            this.nudDiemCongThem.Location = new System.Drawing.Point(209, 654);
+            this.nudDiemCongThem.Location = new System.Drawing.Point(406, 631);
             this.nudDiemCongThem.Maximum = new decimal(new int[] {
             10,
             0,
@@ -501,10 +451,47 @@
             this.nudDiemCongThem.Size = new System.Drawing.Size(116, 28);
             this.nudDiemCongThem.TabIndex = 40;
             // 
+            // contextMenuLoaiVe
+            // 
+            this.contextMenuLoaiVe.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.contextMenuLoaiVe.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.ngườiLớnToolStripMenuItem,
+            this.sinhViênToolStripMenuItem,
+            this.họcSinhToolStripMenuItem,
+            this.miễnPhíToolStripMenuItem});
+            this.contextMenuLoaiVe.Name = "contextMenuStrip1";
+            this.contextMenuLoaiVe.Size = new System.Drawing.Size(146, 100);
+            this.contextMenuLoaiVe.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.contextMenuLoaiVe_ItemClicked);
+            // 
+            // ngườiLớnToolStripMenuItem
+            // 
+            this.ngườiLớnToolStripMenuItem.Name = "ngườiLớnToolStripMenuItem";
+            this.ngườiLớnToolStripMenuItem.Size = new System.Drawing.Size(145, 24);
+            this.ngườiLớnToolStripMenuItem.Text = "Người lớn";
+            // 
+            // sinhViênToolStripMenuItem
+            // 
+            this.sinhViênToolStripMenuItem.Name = "sinhViênToolStripMenuItem";
+            this.sinhViênToolStripMenuItem.Size = new System.Drawing.Size(145, 24);
+            this.sinhViênToolStripMenuItem.Text = "Sinh viên";
+            // 
+            // họcSinhToolStripMenuItem
+            // 
+            this.họcSinhToolStripMenuItem.Name = "họcSinhToolStripMenuItem";
+            this.họcSinhToolStripMenuItem.Size = new System.Drawing.Size(145, 24);
+            this.họcSinhToolStripMenuItem.Text = "Học sinh";
+            // 
+            // miễnPhíToolStripMenuItem
+            // 
+            this.miễnPhíToolStripMenuItem.Name = "miễnPhíToolStripMenuItem";
+            this.miễnPhíToolStripMenuItem.Size = new System.Drawing.Size(145, 24);
+            this.miễnPhíToolStripMenuItem.Text = "Miễn phí";
+            // 
             // FormBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.Linen;
             this.ClientSize = new System.Drawing.Size(1285, 699);
             this.Controls.Add(this.nudDiemCongThem);
             this.Controls.Add(this.btnBack);
@@ -516,11 +503,6 @@
             this.Controls.Add(this.label15);
             this.Controls.Add(this.label14);
             this.Controls.Add(this.label13);
-            this.Controls.Add(this.radHocSinh);
-            this.Controls.Add(this.radSV);
-            this.Controls.Add(this.radMienPhi);
-            this.Controls.Add(this.radNguoiLon);
-            this.Controls.Add(this.label8);
             this.Controls.Add(this.btnSuDungDiem);
             this.Controls.Add(this.txtDiem);
             this.Controls.Add(this.txtName);
@@ -550,6 +532,7 @@
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).EndInit();
+            this.contextMenuLoaiVe.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -575,11 +558,6 @@
         private System.Windows.Forms.TextBox txtName;
         private System.Windows.Forms.TextBox txtDiem;
         private System.Windows.Forms.Button btnSuDungDiem;
-        private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.RadioButton radNguoiLon;
-        private System.Windows.Forms.RadioButton radMienPhi;
-        private System.Windows.Forms.RadioButton radSV;
-        private System.Windows.Forms.RadioButton radHocSinh;
         private System.Windows.Forms.Label lblPrice;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
@@ -599,5 +577,10 @@
         private System.Windows.Forms.Label lblRoom;
         private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.NumericUpDown nudDiemCongThem;
+        private System.Windows.Forms.ContextMenuStrip contextMenuLoaiVe;
+        private System.Windows.Forms.ToolStripMenuItem ngườiLớnToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem sinhViênToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem họcSinhToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem miễnPhíToolStripMenuItem;
     }
 }

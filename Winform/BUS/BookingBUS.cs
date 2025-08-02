@@ -21,18 +21,40 @@ namespace BUS
             return bookingDAL.GetBookedSeatIDsByShowTimeID(showtimeID);
         }
 
-        public bool SaveBooking(Showtimes showtime, int userID, List<int> seatIDs, out string error)
+        public bool SaveBooking(Showtimes showtime, int userID, List<(int SeatID, string LoaiVe)> seatList, out string error)
         {
+            decimal giaGoc = showtime.TicketPrice;
+            decimal tongTien = 0;
+            List<(int SeatID, decimal Price)> seatData = new List<(int, decimal)>();
+
+            foreach (var seat in seatList)
+            {
+                decimal heSoGiam = GetHeSoGiamGiaTheoLoai(seat.LoaiVe);
+                decimal giaVe = giaGoc * (1 - heSoGiam);
+                seatData.Add((seat.SeatID, giaVe));
+                tongTien += giaVe;
+            }
             Bookings booking = new Bookings
             {
                 UserID = userID,
                 ShowtimeID = showtime.ShowtimeID,
                 BookingDate = DateTime.Now,
-                TotalAmount = showtime.TicketPrice * seatIDs.Count,
+                TotalAmount = tongTien,
                 BookingStatus = "Confirmed"
             };
 
-            return bookingDAL.SaveBooking(booking, seatIDs, out error);
+            return bookingDAL.SaveBooking(booking, seatData, out error);
+        }
+
+        private decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
+        {
+            switch (loaiVe)
+            {
+                case "Sinh viên": return 0.2m;
+                case "Học sinh": return 0.3m;
+                case "Miễn phí": return 1.0m;
+                default: return 0.0m;
+            }
         }
 
 

@@ -16,7 +16,9 @@ namespace QuanLyRapChieuPhim
 {
     public partial class FormBooking : Form
     {
-        private List<int> selectedSeatIDs = new List<int>();
+        private List<(int SeatID, string LoaiVe)> selectedSeats = new List<(int, string)>();
+        // để lưu button vừa click
+        private Button gheDangChon; 
         private SeatBUS seatBUS = new SeatBUS();
         private Showtimes selectedShowtime;
         private BookingBUS bus = new BookingBUS();
@@ -44,19 +46,36 @@ namespace QuanLyRapChieuPhim
 
         private void btnConfirmBooking_Click(object sender, EventArgs e)
         {
-            int userID = 1; // giả lập
+            // 1 = khách vãng lai
+            int userID = currentUserID > 0 ? currentUserID : 1; 
             string error;
 
-            if (selectedSeatIDs.Count == 0)
+            if (selectedSeats.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn ít nhất một ghế để đặt vé.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            if (bus.SaveBooking(selectedShowtime, userID, selectedSeatIDs, out error))
+            if (bus.SaveBooking(selectedShowtime, userID, selectedSeats, out error))
             {
+                // Cập nhật trạng thái ghế
+                foreach (var seat in selectedSeats)
+                {
+                    // 2 = đã đặt
+                    seatBUS.UpdateSeatStatus(seat.SeatID, 2);
+                }
+                if (currentUserID > 0)
+                {
+                    decimal tongTien = decimal.Parse(txtCanTra.Text.Replace(",", ""));
+                    // 1 điểm = 1000đ
+                    int diemCong = (int)(tongTien / 1000); 
+                    CustomerBUS cbus = new CustomerBUS();
+                    cbus.UpdateLoyaltyPoints(currentUserID, diemCong);
+                }
+
                 MessageBox.Show("Đặt vé thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                this.Close(); // Đóng form sau khi đặt vé thành công
+                // Đóng form sau khi đặt vé thành công
+                this.Close(); 
             }
             else
             {
@@ -85,27 +104,33 @@ namespace QuanLyRapChieuPhim
                 btn.Left = col * (buttonWidth + margin);
                 btn.Top = row * (buttonHeight + margin);
                 btn.Text = seat.SeatRow + seat.SeatNumber.ToString();
-                btn.Tag = seat.SeatID; // Lưu SeatID vào Tag của nút
+                // Lưu SeatID vào Tag của nút
+                btn.Tag = seat.SeatID;
                 btn.Click += SeatButton_Click;
 
                 // Đặt màu sắc dựa trên trạng thái ghế
                 if (seat.CurrentStatus == 2)
                 {
-                    btn.BackColor = Color.Red; // Ghế đã đặt
-                    btn.Enabled = false; // Không cho phép chọn ghế đã đặt
+                    // Ghế đã đặt
+                    btn.BackColor = Color.Red; 
+                    // Không cho phép chọn ghế đã đặt
+                    btn.Enabled = false; 
                 }
                 else if (seat.CurrentStatus == 1)
                 {
-                    btn.BackColor = Color.Yellow; // Ghế đang chọn
+                    // Ghế đang chọn
+                    btn.BackColor = Color.Yellow; 
                 }
                 else
                 {
-                    btn.BackColor = Color.LightGray; // Ghế trống
+                    // Ghế trống
+                    btn.BackColor = Color.LightGray;
                 }
 
                 pnlSoDoGhe.Controls.Add(btn);
                 col++;
-                if (col >= 10) // Giả sử mỗi hàng có 10 ghế
+                // Giả sử mỗi hàng có 10 ghế
+                if (col >= 10) 
                 {
                     col = 0;
                     row++;
@@ -118,31 +143,82 @@ namespace QuanLyRapChieuPhim
             Button btn = sender as Button;
             int seatID = (int)btn.Tag;
 
-            if (selectedSeatIDs.Contains(seatID))
+            var seatIndex = selectedSeats.FindIndex(s => s.SeatID == seatID);
+            if (seatIndex >= 0)
             {
-                // Nếu ghế đã được chọn, bỏ chọn nó
-                selectedSeatIDs.Remove(seatID);
-                btn.BackColor = Color.LightGray; // Đặt lại màu sắc cho ghế trống
+                // Nếu đã chọn → bỏ chọn
+                selectedSeats.RemoveAt(seatIndex);
+                btn.BackColor = Color.LightGray;
+                TinhTongTien();
             }
             else
             {
-                // Nếu ghế chưa được chọn, thêm nó vào danh sách đã chọn
-                selectedSeatIDs.Add(seatID);
-                btn.BackColor = Color.Yellow; // Đánh dấu ghế đang chọn
+                // Lưu lại button đang chọn để gán loại vé sau
+                gheDangChon = btn;
+                // Mở menu tại vị trí chuột
+                contextMenuLoaiVe.Show(Cursor.Position);
             }
         }
+
 
         private void FormBooking_Load(object sender, EventArgs e)
         {
             LoadSeats();
         }
 
-        private void btnBack_Click(object sender, EventArgs e)
+        // tinh he so giam gia theo loai nguoi dung
+        private decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
         {
-            this.Close(); // Đóng form đặt vé
+            switch (loaiVe)
+            {
+                case "Sinh viên": return 0.2m;
+                case "Học sinh": return 0.3m;
+                case "Miễn phí": return 1.0m;
+                // Người lớn
+                default: return 0.0m;
+            }
         }
 
-        private int currentUserID = -1; // Biến để lưu ID của người dùng đã chọn
+
+        private void TinhTongTien()
+        {
+            decimal giaGoc = selectedShowtime.TicketPrice;
+            decimal tongTien = 0;
+
+            foreach (var seat in selectedSeats)
+            {
+                decimal heSoGiam = GetHeSoGiamGiaTheoLoai(seat.LoaiVe);
+                tongTien += giaGoc * (1 - heSoGiam);
+            }
+
+            txtTongTien.Text = tongTien.ToString("N0");
+
+            // Giảm giá từ điểm thành viên (nếu có)
+            decimal giamGia = 0;
+            if (!string.IsNullOrEmpty(txtGiamGia.Text))
+                decimal.TryParse(txtGiamGia.Text.Replace(",", ""), out giamGia);
+
+            if (giamGia > tongTien)
+                giamGia = tongTien;
+
+            txtCanTra.Text = (tongTien - giamGia).ToString("N0");
+        }
+
+
+        private void LoaiVe_CheckedChanged(object sender, EventArgs e)
+        {
+            // Cập nhật tổng tiền khi chọn loại người dùng
+            TinhTongTien(); 
+        }
+
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            // Đóng form đặt vé
+            this.Close();
+        }
+
+        // Biến để lưu ID của người dùng đã chọn
+        private int currentUserID = -1;
         private void chkThanhVien_CheckedChanged(object sender, EventArgs e)
         {
             if (chkThanhVien.Checked)
@@ -158,7 +234,8 @@ namespace QuanLyRapChieuPhim
                     {
                         // gan thong tin khach hang ra form booking
                         txtName.Text = $"{user.FirstName} {user.LastName}";
-                        txtName.Enabled = false; // Không cho phép chỉnh sửa tên
+                        // Không cho phép chỉnh sửa tên
+                        txtName.Enabled = false; 
 
                         // gan diem tich luy
                         txtDiem.Text = customer.LoyaltyPoints.ToString();
@@ -170,8 +247,8 @@ namespace QuanLyRapChieuPhim
                         nudDiemCongThem.Value = 0;
                         nudDiemCongThem.Enabled = true;
 
-                        // cho phep su dung diem
-                        btnSuDungDiem.Enabled = true; // Cho phép sử dụng điểm tích lũy
+                        // Cho phép sử dụng điểm tích lũy
+                        btnSuDungDiem.Enabled = true; 
 
                         // ghi lai userID de gan khi dat ve
                         currentUserID = user.UserID;
@@ -179,14 +256,15 @@ namespace QuanLyRapChieuPhim
                 }
                 else
                 {
-                    chkThanhVien.Checked = false; // Bỏ chọn nếu không có khách hàng nào được chọn
+                    // Bỏ chọn nếu không có khách hàng nào được chọn
+                    chkThanhVien.Checked = false; 
                 }
             }
         }
 
         private void btnSuDungDiem_Click(object sender, EventArgs e)
         {
-            if (selectedSeatIDs == null || selectedSeatIDs.Count == 0)
+            if (selectedSeats == null || selectedSeats.Count == 0)
             {
                 MessageBox.Show("Vui lòng chọn ghế trước khi áp dụng điểm thành viên.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -199,10 +277,9 @@ namespace QuanLyRapChieuPhim
 
             txtGiamGia.Text = giamGia.ToString("N0");
 
-            decimal tongTien = 0;
-            decimal.TryParse(txtTongTien.Text.Replace(",", ""), out tongTien);
-            txtCanTra.Text = (tongTien - giamGia).ToString("N0");
-
+            // Cập nhật tổng tiền sau khi áp dụng điểm
+            TinhTongTien();
+                        
             CustomerBUS customerBUS = new CustomerBUS();
             customerBUS.UpdateLoyaltyPoints(currentUserID, 0);
 
@@ -210,7 +287,49 @@ namespace QuanLyRapChieuPhim
             btnSuDungDiem.Enabled = false;
 
             MessageBox.Show("Đã áp dụng điểm thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
 
+       
+
+        private void contextMenuLoaiVe_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+            if (gheDangChon != null)
+            {
+                string loaiVe = e.ClickedItem.Text;
+                int seatID = (int)gheDangChon.Tag;
+
+                selectedSeats.Add((seatID, loaiVe));
+                gheDangChon.BackColor = Color.Yellow;
+
+                gheDangChon = null;
+                TinhTongTien();
+            }
+        }
+
+        private void btnHuy_Click(object sender, EventArgs e)
+        {
+            // xác nhận lại 
+            if (MessageBox.Show("Bạn có chắc muốn hủy lựa chọn ghế không?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                // Xóa danh sách ghế đã chọn
+                selectedSeats.Clear();
+
+                // Reset thông tin tiền
+                txtTongTien.Text = "0";
+                txtGiamGia.Text = "0";
+                txtCanTra.Text = "0";
+
+                // Reset thông tin thành viên
+                chkThanhVien.Checked = false;
+                txtName.Text = "";
+                txtDiem.Text = "";
+                nudDiemCongThem.Value = 0;
+                nudDiemCongThem.Enabled = false;
+                btnSuDungDiem.Enabled = false;
+
+                // Load lại sơ đồ ghế
+                LoadSeats();
+            }
         }
     }
 }

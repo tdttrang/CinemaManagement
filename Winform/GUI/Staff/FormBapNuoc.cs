@@ -21,5 +21,10 @@ namespace QuanLyRapChieuPhim
         {
 
         }
+
+        private void FormBapNuoc_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

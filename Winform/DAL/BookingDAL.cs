@@ -32,7 +32,7 @@ namespace DAL
             return bookedSeatIDs;
         }
 
-        public bool SaveBooking(Bookings booking, List<int> seatIDs, out string errorMessage)
+        public bool SaveBooking(Bookings booking, List<(int SeatID, decimal Price)> seatData, out string errorMessage)
         {
             errorMessage = null;
 
@@ -56,33 +56,33 @@ namespace DAL
 
                     int bookingID = (int)cmd.ExecuteScalar();
 
-                    foreach (var seatID in seatIDs)
+                    // 2. Insert từng ghế vào BookingDetails
+                    foreach (var seat in seatData)
                     {
-                        // Kiểm tra trùng ghế
+                        // Check ghế trùng
                         SqlCommand checkCmd = new SqlCommand(@"
-                            SELECT COUNT(*) 
-                            FROM BookingDetails BD
-                            INNER JOIN Booking B ON BD.BookingID = B.BookingID
-                            WHERE BD.SeatID = @SeatID AND B.ShowtimeID = @ShowtimeID AND B.BookingStatus = 'Confirmed'",
+                    SELECT COUNT(*) 
+                    FROM BookingDetails BD
+                    INNER JOIN Bookings B ON BD.BookingID = B.BookingID
+                    WHERE BD.SeatID = @SeatID AND B.ShowtimeID = @ShowtimeID AND B.BookingStatus = 'Confirmed'",
                             conn, tran);
-                        checkCmd.Parameters.AddWithValue("@SeatID", seatID);
+                        checkCmd.Parameters.AddWithValue("@SeatID", seat.SeatID);
                         checkCmd.Parameters.AddWithValue("@ShowtimeID", booking.ShowtimeID);
-                        int count = (int)checkCmd.ExecuteScalar();
 
+                        int count = (int)checkCmd.ExecuteScalar();
                         if (count > 0)
                         {
-                            throw new Exception($"Ghế {seatID} đã được đặt.");
+                            throw new Exception($"Ghế {seat.SeatID} đã được đặt.");
                         }
 
                         SqlCommand cmdDetail = new SqlCommand(
                             "INSERT INTO BookingDetails (BookingID, SeatID, PriceAtBooking) VALUES (@BookingID, @SeatID, @PriceAtBooking)",
                             conn, tran);
                         cmdDetail.Parameters.AddWithValue("@BookingID", bookingID);
-                        cmdDetail.Parameters.AddWithValue("@SeatID", seatID);
-                        cmdDetail.Parameters.AddWithValue("@PriceAtBooking", booking.TotalAmount / seatIDs.Count);
+                        cmdDetail.Parameters.AddWithValue("@SeatID", seat.SeatID);
+                        cmdDetail.Parameters.AddWithValue("@PriceAtBooking", seat.Price);
                         cmdDetail.ExecuteNonQuery();
                     }
-
                     tran.Commit();
                     return true;
                 }
