@@ -21,7 +21,7 @@ namespace BUS
             return bookingDAL.GetBookedSeatIDsByShowTimeID(showtimeID);
         }
 
-        public bool SaveBooking(Showtimes showtime, int userID, List<(int SeatID, string LoaiVe)> seatList, out string error)
+        public int SaveBooking(Showtimes showtime, int userID, List<(int SeatID, string LoaiVe)> seatList, out string error)
         {
             decimal giaGoc = showtime.TicketPrice;
             decimal tongTien = 0;
@@ -40,7 +40,9 @@ namespace BUS
                 ShowtimeID = showtime.ShowtimeID,
                 BookingDate = DateTime.Now,
                 TotalAmount = tongTien,
-                BookingStatus = "Confirmed"
+                BookingStatus = "Confirmed",
+                BookingType = "Online"
+
             };
 
             return bookingDAL.SaveBooking(booking, seatData, out error);

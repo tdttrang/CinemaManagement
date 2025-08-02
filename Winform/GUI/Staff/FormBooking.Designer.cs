@@ -363,6 +363,7 @@
             this.btnTiepTuc.TabIndex = 34;
             this.btnTiepTuc.Text = "Tiếp tục";
             this.btnTiepTuc.UseVisualStyleBackColor = false;
+            this.btnTiepTuc.Click += new System.EventHandler(this.btnTiepTuc_Click);
             // 
             // groupBox1
             // 

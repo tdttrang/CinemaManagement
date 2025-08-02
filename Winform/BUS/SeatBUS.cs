@@ -41,12 +41,7 @@ namespace BUS
                     seat.CurrentStatus = 0; 
             }
             return allSeats;
-        }
-
-        public void UpdateSeatStatus(int seatID, int status)
-        {
-            seatDAL.UpdateSeatStatus(seatID, status);
-        }
+        }      
 
     }
 }

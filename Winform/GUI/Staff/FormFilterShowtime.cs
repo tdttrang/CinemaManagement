@@ -27,10 +27,10 @@ namespace QuanLyRapChieuPhim
         public FormFilterShowtime()
         {
             InitializeComponent();
-            // Mặc định chọn ngày hiện tại
+            // Mặc định chọn ngày 20/8/2025
             try
             {
-                dtpNgayChieu.Value = DateTime.Today; // Đặt ngày mặc định là hôm nay
+                dtpNgayChieu.Value = new DateTime(DateTime.Now.Year, 7, 20);
                 isFormLoaded = true;
                 LoadLichChieu(); // Tải suất chiếu sau khi form sẵn sàng
                 dgvCaChieu.SelectionChanged += dgvCaChieu_SelectionChanged;

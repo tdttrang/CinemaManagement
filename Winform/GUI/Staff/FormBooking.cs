@@ -44,45 +44,6 @@ namespace QuanLyRapChieuPhim
             //lblPrice.Text = selectedShowtime.TicketPrice.ToString("N0") + " VNĐ";
         }
 
-        private void btnConfirmBooking_Click(object sender, EventArgs e)
-        {
-            // 1 = khách vãng lai
-            int userID = currentUserID > 0 ? currentUserID : 1; 
-            string error;
-
-            if (selectedSeats.Count == 0)
-            {
-                MessageBox.Show("Vui lòng chọn ít nhất một ghế để đặt vé.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (bus.SaveBooking(selectedShowtime, userID, selectedSeats, out error))
-            {
-                // Cập nhật trạng thái ghế
-                foreach (var seat in selectedSeats)
-                {
-                    // 2 = đã đặt
-                    seatBUS.UpdateSeatStatus(seat.SeatID, 2);
-                }
-                if (currentUserID > 0)
-                {
-                    decimal tongTien = decimal.Parse(txtCanTra.Text.Replace(",", ""));
-                    // 1 điểm = 1000đ
-                    int diemCong = (int)(tongTien / 1000); 
-                    CustomerBUS cbus = new CustomerBUS();
-                    cbus.UpdateLoyaltyPoints(currentUserID, diemCong);
-                }
-
-                MessageBox.Show("Đặt vé thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                // Đóng form sau khi đặt vé thành công
-                this.Close(); 
-            }
-            else
-            {
-                MessageBox.Show($"Lỗi khi đặt vé: {error}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-
         private void LoadSeats()
         {
             // xoa neu co ghe cu
@@ -329,6 +290,43 @@ namespace QuanLyRapChieuPhim
 
                 // Load lại sơ đồ ghế
                 LoadSeats();
+            }
+        }
+
+        private void btnTiepTuc_Click(object sender, EventArgs e)
+        {
+            int userID = currentUserID > 0 ? currentUserID : 1;
+            string error;
+
+            if (selectedSeats.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn ít nhất một ghế để đặt vé.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            int bookingID = bus.SaveBooking(selectedShowtime, userID, selectedSeats, out error);
+
+            if (bookingID > 0)
+            {             
+                // Cập nhật điểm thành viên nếu có
+                if (currentUserID > 0)
+                {
+                    decimal tongTien = decimal.Parse(txtCanTra.Text.Replace(",", ""));
+                    int diemCong = (int)(tongTien / 1000);
+                    new CustomerBUS().UpdateLoyaltyPoints(currentUserID, diemCong);
+                }
+
+                // Mở form combo
+                decimal tongTienVe = decimal.Parse(txtCanTra.Text.Replace(",", ""));
+                FormBapNuoc fCombo = new FormBapNuoc(bookingID, tongTienVe);
+                fCombo.ShowDialog();
+
+                // Đóng form đặt vé
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show($"Lỗi khi đặt vé: {error}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

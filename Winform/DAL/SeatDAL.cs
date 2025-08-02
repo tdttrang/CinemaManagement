@@ -35,19 +35,5 @@ namespace DAL
             }
             return seats;
         }
-
-        public void UpdateSeatStatus(int seatID, int status)
-        {
-            using (SqlConnection conn = SqlConectionData.Connect())
-            {
-                string query = "UPDATE Seats SET CurrentStatus = @Status WHERE SeatID = @SeatID";
-                SqlCommand cmd = new SqlCommand(query, conn);
-                cmd.Parameters.AddWithValue("@Status", status);
-                cmd.Parameters.AddWithValue("@SeatID", seatID);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-
     }
 }

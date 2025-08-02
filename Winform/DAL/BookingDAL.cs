@@ -32,9 +32,10 @@ namespace DAL
             return bookedSeatIDs;
         }
 
-        public bool SaveBooking(Bookings booking, List<(int SeatID, decimal Price)> seatData, out string errorMessage)
+        public int SaveBooking(Bookings booking, List<(int SeatID, decimal Price)> seatData, out string errorMessage)
         {
             errorMessage = null;
+            int bookingID = -1;
 
             using (SqlConnection conn = SqlConectionData.Connect())
             {
@@ -44,17 +45,19 @@ namespace DAL
                 try
                 {
                     string insertBookingQuery = @"
-                        INSERT INTO Bookings (UserID, ShowtimeID, BookingDate, TotalAmount, BookingStatus)
+                        INSERT INTO Bookings (UserID, ShowtimeID, BookingDate, TotalAmount, BookingStatus, BookingType)
                         OUTPUT INSERTED.BookingID
-                        VALUES (@UserID, @ShowtimeID, @BookingDate, @TotalAmount, @BookingStatus)";
+                        VALUES (@UserID, @ShowtimeID, @BookingDate, @TotalAmount, @BookingStatus, @BookingType)";
+
                     SqlCommand cmd = new SqlCommand(insertBookingQuery, conn, tran);
                     cmd.Parameters.AddWithValue("@UserID", booking.UserID);
                     cmd.Parameters.AddWithValue("@ShowtimeID", booking.ShowtimeID);
                     cmd.Parameters.AddWithValue("@BookingDate", booking.BookingDate);
                     cmd.Parameters.AddWithValue("@TotalAmount", booking.TotalAmount);
                     cmd.Parameters.AddWithValue("@BookingStatus", booking.BookingStatus);
+                    cmd.Parameters.AddWithValue("@BookingType", booking.BookingType); // ✅ Thêm tham số này
 
-                    int bookingID = (int)cmd.ExecuteScalar();
+                    bookingID = (int)cmd.ExecuteScalar();
 
                     // 2. Insert từng ghế vào BookingDetails
                     foreach (var seat in seatData)
@@ -84,13 +87,13 @@ namespace DAL
                         cmdDetail.ExecuteNonQuery();
                     }
                     tran.Commit();
-                    return true;
+                    return bookingID;
                 }
                 catch (Exception ex)
                 {
                     tran.Rollback();
                     errorMessage = ex.Message;
-                    return false;
+                    return -1;
                 }
             }
         }
