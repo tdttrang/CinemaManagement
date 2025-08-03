@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GUI.Admin.UserControls;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,10 +13,12 @@ namespace GUI.Admin
 {
     public partial class Form_AdminDashboard : Form
     {
+        private Button currentActiveButton;
         public Form_AdminDashboard()
         {
             InitializeComponent();
             SetDefaultButtonColors();
+            InitializeDashboard();
         }
         private void SetDefaultButtonColors()
         {
@@ -29,47 +32,102 @@ namespace GUI.Admin
                 }
             }
         }
+        private void ActivateButton(object senderButton)
+        {
+            if (senderButton != null)
+            {
+                if (currentActiveButton != (Button)senderButton)
+                {
+                    DisableButton();
 
+                    currentActiveButton = (Button)senderButton;
+                    currentActiveButton.BackColor = Color.FromArgb(200, 100, 0); // Màu cam đậm hơn khi được chọn
+                    currentActiveButton.ForeColor = Color.White;
+                }
+            }
+        }
+        private void DisableButton()
+        {
+            if (currentActiveButton != null)
+            {
+                currentActiveButton.BackColor = Color.Orange; 
+                currentActiveButton.ForeColor = Color.White;
+            }
+        }
+
+        private void LoadUserControl(UserControl uc)
+        {
+            panelMainContent.Controls.Clear();
+
+            // Đặt các thuộc tính cho UserControl mới
+            uc.Dock = DockStyle.Fill; // Đảm bảo UserControl lấp đầy panel
+            panelMainContent.Controls.Add(uc); // Thêm UserControl vào panel
+        }
+
+        private void InitializeDashboard()
+        {
+            UcDashboardOverview dashboardUc = new UcDashboardOverview();
+            LoadUserControl(dashboardUc);
+            ActivateButton(btnDashboard); 
+        }
         private void btnDashboard_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Dashboard!");
+            ActivateButton(sender);
+            UcDashboardOverview dashboardUc = new UcDashboardOverview();
+            LoadUserControl(dashboardUc);
         }
 
         private void btnUserManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý Người Dùng!");
+            ActivateButton(sender);
+            UcUserManagement dashboardUc = new UcUserManagement();
+            LoadUserControl(dashboardUc);
         }
 
         private void btnMovieManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý Phim!");
+            ActivateButton(sender); 
+            UcMovieManagement moviesUc = new UcMovieManagement();
+            LoadUserControl(moviesUc);
         }
 
         private void btnShowtimeManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý ShowtimeManagement!");
+            ActivateButton(sender);
+            UcShowtimeManagement showtimesUc = new UcShowtimeManagement();
+            LoadUserControl(showtimesUc);
         }
 
         private void btnCinemaRoomManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý CinemaRoomManagement!");
+            ActivateButton(sender);
+            UcCinemaRoomManagement roomsUc  = new UcCinemaRoomManagement();
+            LoadUserControl(roomsUc);
         }
 
         private void btnBookingTicketManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý btnBookingTicketManagement_Click!");
+            ActivateButton(sender);
+            UcBookingTicketManagement bookingUc = new UcBookingTicketManagement();
+            LoadUserControl(bookingUc);
         }
         private void btnProductComboManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý btnProductComboManagement_Click!");
+            ActivateButton(sender);
+            UcProductComboManagement productUc = new UcProductComboManagement();
+            LoadUserControl(productUc);
         }
         private void btnPromotionManagement_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý btnPromotionManagement_Click!");
+            ActivateButton(sender);
+            UcPromotionManagement promoteUc = new UcPromotionManagement();
+            LoadUserControl(promoteUc);
         }
         private void btnReports_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Đã click Quản Lý btnReports_Click!");
+            ActivateButton(sender);
+            UcReports reportsUc = new UcReports();
+            LoadUserControl(reportsUc);
         }
 
         

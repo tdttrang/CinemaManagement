@@ -52,6 +52,60 @@
     <Compile Include="Admin\Form_AdminDashboard.Designer.cs">
       <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
     </Compile>
+    <Compile Include="Admin\UcBookingTicketManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UcBookingTicketManagement.Designer.cs">
+      <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcCinemaRoomManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcCinemaRoomManagement.Designer.cs">
+      <DependentUpon>UcCinemaRoomManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcDashboardOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcDashboardOverview.Designer.cs">
+      <DependentUpon>UcDashboardOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcMovieManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcMovieManagement.Designer.cs">
+      <DependentUpon>UcMovieManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcProductComboManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcProductComboManagement.Designer.cs">
+      <DependentUpon>UcProductComboManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcPromotionManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcPromotionManagement.Designer.cs">
+      <DependentUpon>UcPromotionManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcReports.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcReports.Designer.cs">
+      <DependentUpon>UcReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcShowtimeManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcShowtimeManagement.Designer.cs">
+      <DependentUpon>UcShowtimeManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcUserManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcUserManagement.Designer.cs">
+      <DependentUpon>UcUserManagement.cs</DependentUpon>
+    </Compile>
     <Compile Include="Login-Register\FormLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -104,6 +158,33 @@
     </Compile>
     <EmbeddedResource Include="Admin\Form_AdminDashboard.resx">
       <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UcBookingTicketManagement.resx">
+      <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcCinemaRoomManagement.resx">
+      <DependentUpon>UcCinemaRoomManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcDashboardOverview.resx">
+      <DependentUpon>UcDashboardOverview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcMovieManagement.resx">
+      <DependentUpon>UcMovieManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcProductComboManagement.resx">
+      <DependentUpon>UcProductComboManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcPromotionManagement.resx">
+      <DependentUpon>UcPromotionManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcReports.resx">
+      <DependentUpon>UcReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcShowtimeManagement.resx">
+      <DependentUpon>UcShowtimeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcUserManagement.resx">
+      <DependentUpon>UcUserManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Login-Register\FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
