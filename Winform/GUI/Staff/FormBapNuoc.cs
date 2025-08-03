@@ -18,17 +18,15 @@ namespace QuanLyRapChieuPhim
     {
         private int bookingID;
         private decimal tienVe;
-        public FormBapNuoc()
-        {
-            InitializeComponent();
-        }
+        private List<(int seatID, string LoaiVe)> selectedSeats;
 
-        public FormBapNuoc(int bookingID, decimal tienVe)
+        public FormBapNuoc(int bookingID, decimal tienVe, List<(int SeatID, string LoaiVe)> selectedSeats)
         {
             InitializeComponent();
             this.bookingID = bookingID;
             this.tienVe = tienVe;
-            txtTienVe.Text = tienVe.ToString("N0");
+            this.selectedSeats = selectedSeats;
+            //txtTienVe.Text = tienVe.ToString("N0");
         }
 
         private void btnTiepTuc_Click(object sender, EventArgs e)
@@ -88,11 +86,82 @@ namespace QuanLyRapChieuPhim
                 desLabels[i].Text = combos[i].Description;
                 giaLabels[i].Text = combos[i].Price.ToString("N0") + " VNĐ";
             }
+
+            txtTienVe.Text = tienVe.ToString("N0");
+            txtCombo.Text = "0";
+            txtTongTien.Text = tienVe.ToString("N0");
+
+            GanSuKienButton();
         }
 
-        private void lblGia02_Click(object sender, EventArgs e)
+        // Gán sự kiện cho các nút tăng giảm số lượng combo
+        private void GanSuKienButton()
         {
+            var btnPlus = new[] { btnCong1, btnCong2, btnCong3, btnCong4, btnCong5, btnCong6 };
+            var btnMinus = new[] { btnTru1, btnTru2, btnTru3, btnTru4, btnTru5, btnTru6 };
 
+            for (int i = 0; i < btnPlus.Length; i++)
+            {
+                btnPlus[i].Tag = $"plus-{i + 1}";
+                btnMinus[i].Tag = $"minus-{i + 1}";
+
+                btnPlus[i].Click += BtnThayDoiSL_Click;
+                btnMinus[i].Click += BtnThayDoiSL_Click;
+            }
+        }
+
+        // ham xu ly chung cho + - 
+        private void BtnThayDoiSL_Click(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            string[] parts = btn.Tag.ToString().Split('-');
+
+            string loai = parts[0]; // plus hoặc minus
+            int comboIndex = int.Parse(parts[1]) - 1; // index bắt đầu từ 0
+
+            var qtyBoxes = new[] { textBox1, textBox2, textBox3, textBox4, textBox5, textBox6 };
+
+            int soLuong = 0;
+            int.TryParse(qtyBoxes[comboIndex].Text, out soLuong);
+
+            if (loai == "plus") soLuong++;
+            else if (loai == "minus") soLuong--;
+
+            if (soLuong < 0) soLuong = 0;
+            if (soLuong > 10) soLuong = 10;
+
+            qtyBoxes[comboIndex].Text = soLuong.ToString();
+
+            TinhTongTienCombo();
+        }
+
+        // ham tinh tong tien combo + tong tien can tra
+        private void TinhTongTienCombo()
+        {
+            var combos = new ComboBUS().GetAllCombos();
+            var qtyBoxes = new[] { textBox1, textBox2, textBox3, textBox4, textBox5, textBox6 };
+            decimal tongTienCombo = 0;
+
+            for (int i = 0; i < combos.Count && i < qtyBoxes.Length; i++)
+            {
+                int qty = 0;
+                int.TryParse(qtyBoxes[i].Text, out qty);
+                tongTienCombo += qty * combos[i].Price;
+            }
+
+            txtCombo.Text = tongTienCombo.ToString("N0");
+            txtTongTien.Text = (tienVe + tongTienCombo).ToString("N0");
+        }
+
+        private void btnQuayLai_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn có chắc muốn quay lại và bỏ các combo đang chọn?",
+        "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                // Đóng FormBapNuoc, quay về FormBooking
+                this.Close(); 
+            }
         }
     }
+
 }

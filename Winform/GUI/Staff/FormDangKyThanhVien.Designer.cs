@@ -35,9 +35,9 @@
             this.txtHoTen = new System.Windows.Forms.TextBox();
             this.txtDiaChi = new System.Windows.Forms.TextBox();
             this.txtSDT = new System.Windows.Forms.TextBox();
-            this.txtNamSinh = new System.Windows.Forms.TextBox();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnDangKy = new System.Windows.Forms.Button();
+            this.dtpNamSinh = new System.Windows.Forms.DateTimePicker();
             this.SuspendLayout();
             // 
             // label1
@@ -103,18 +103,9 @@
             this.txtSDT.TabIndex = 6;
             this.txtSDT.Text = "Nhập số điện thoại";
             // 
-            // txtNamSinh
-            // 
-            this.txtNamSinh.ForeColor = System.Drawing.Color.Silver;
-            this.txtNamSinh.Location = new System.Drawing.Point(232, 103);
-            this.txtNamSinh.Name = "txtNamSinh";
-            this.txtNamSinh.Size = new System.Drawing.Size(283, 28);
-            this.txtNamSinh.TabIndex = 7;
-            this.txtNamSinh.Text = "Nhập năm sinh";
-            // 
             // btnThoat
             // 
-            this.btnThoat.BackColor = System.Drawing.Color.RosyBrown;
+            this.btnThoat.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnThoat.ForeColor = System.Drawing.Color.Black;
             this.btnThoat.Location = new System.Drawing.Point(151, 262);
             this.btnThoat.Name = "btnThoat";
@@ -122,25 +113,38 @@
             this.btnThoat.TabIndex = 8;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = false;
+            this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
             // btnDangKy
             // 
-            this.btnDangKy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.btnDangKy.BackColor = System.Drawing.Color.Coral;
             this.btnDangKy.Location = new System.Drawing.Point(342, 262);
             this.btnDangKy.Name = "btnDangKy";
             this.btnDangKy.Size = new System.Drawing.Size(125, 38);
             this.btnDangKy.TabIndex = 9;
             this.btnDangKy.Text = "Đăng ký";
             this.btnDangKy.UseVisualStyleBackColor = false;
+            this.btnDangKy.Click += new System.EventHandler(this.btnDangKy_Click);
+            // 
+            // dtpNamSinh
+            // 
+            this.dtpNamSinh.CustomFormat = "dd/MM/yyyy";
+            this.dtpNamSinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNamSinh.Location = new System.Drawing.Point(232, 103);
+            this.dtpNamSinh.MaxDate = new System.DateTime(2025, 8, 3, 0, 0, 0, 0);
+            this.dtpNamSinh.Name = "dtpNamSinh";
+            this.dtpNamSinh.Size = new System.Drawing.Size(283, 28);
+            this.dtpNamSinh.TabIndex = 10;
+            this.dtpNamSinh.Value = new System.DateTime(2025, 8, 3, 0, 0, 0, 0);
             // 
             // FormDangKyThanhVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(622, 363);
+            this.Controls.Add(this.dtpNamSinh);
             this.Controls.Add(this.btnDangKy);
             this.Controls.Add(this.btnThoat);
-            this.Controls.Add(this.txtNamSinh);
             this.Controls.Add(this.txtSDT);
             this.Controls.Add(this.txtDiaChi);
             this.Controls.Add(this.txtHoTen);
@@ -149,9 +153,10 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormDangKyThanhVien";
             this.Text = "Đăng ký thành viên";
+            this.Load += new System.EventHandler(this.FormDangKyThanhVien_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -166,8 +171,8 @@
         private System.Windows.Forms.TextBox txtHoTen;
         private System.Windows.Forms.TextBox txtDiaChi;
         private System.Windows.Forms.TextBox txtSDT;
-        private System.Windows.Forms.TextBox txtNamSinh;
         private System.Windows.Forms.Button btnThoat;
         private System.Windows.Forms.Button btnDangKy;
+        private System.Windows.Forms.DateTimePicker dtpNamSinh;
     }
 }

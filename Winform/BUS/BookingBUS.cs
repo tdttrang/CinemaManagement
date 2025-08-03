@@ -21,7 +21,7 @@ namespace BUS
             return bookingDAL.GetBookedSeatIDsByShowTimeID(showtimeID);
         }
 
-        public int SaveBooking(Showtimes showtime, int userID, List<(int SeatID, string LoaiVe)> seatList, out string error)
+        public int SaveBooking(Showtimes showtime, int userID, List<(int SeatID, string LoaiVe)> seatList, string status, out string error)
         {
             decimal giaGoc = showtime.TicketPrice;
             decimal tongTien = 0;
@@ -40,7 +40,7 @@ namespace BUS
                 ShowtimeID = showtime.ShowtimeID,
                 BookingDate = DateTime.Now,
                 TotalAmount = tongTien,
-                BookingStatus = "Confirmed",
+                BookingStatus = status,
                 BookingType = "Online"
 
             };
@@ -57,6 +57,12 @@ namespace BUS
                 case "Miễn phí": return 1.0m;
                 default: return 0.0m;
             }
+        }
+
+        public bool UpdateBookingStatus(int bookingID, string newStatus)
+        {
+            // Gọi DAL để cập nhật trạng thái đặt vé
+            return bookingDAL.UpdateBookingStatus(bookingID, newStatus);
         }
 
 

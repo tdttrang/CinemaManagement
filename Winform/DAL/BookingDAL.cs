@@ -98,6 +98,19 @@ namespace DAL
             }
         }
 
+        public bool UpdateBookingStatus(int bookingID, string newStatus)
+        {
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                string query = "UPDATE Bookings SET BookingStatus = @NewStatus WHERE BookingID = @BookingID";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@NewStatus", newStatus);
+                cmd.Parameters.AddWithValue("@BookingID", bookingID);
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
     }
 
 }

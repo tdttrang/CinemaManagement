@@ -304,25 +304,32 @@ namespace QuanLyRapChieuPhim
                 return;
             }
 
-            int bookingID = bus.SaveBooking(selectedShowtime, userID, selectedSeats, out error);
+            // luu booking o trang thai pending
+            int bookingID = bus.SaveBooking(selectedShowtime, userID, selectedSeats, "Pending", out error);
 
             if (bookingID > 0)
-            {             
-                // Cập nhật điểm thành viên nếu có
-                if (currentUserID > 0)
-                {
-                    decimal tongTien = decimal.Parse(txtCanTra.Text.Replace(",", ""));
-                    int diemCong = (int)(tongTien / 1000);
-                    new CustomerBUS().UpdateLoyaltyPoints(currentUserID, diemCong);
-                }
-
-                // Mở form combo
+            {
                 decimal tongTienVe = decimal.Parse(txtCanTra.Text.Replace(",", ""));
-                FormBapNuoc fCombo = new FormBapNuoc(bookingID, tongTienVe);
-                fCombo.ShowDialog();
 
-                // Đóng form đặt vé
-                this.Close();
+
+                FormBapNuoc fCombo = new FormBapNuoc(bookingID, tongTienVe, selectedSeats);
+                // Sự kiện khi FormBapNuoc đóng -> load lại ghế đã chọn
+                fCombo.FormClosed += (s, args) =>
+                {
+                    LoadSeats();
+                    foreach (var seat in selectedSeats)
+                    {
+                        var btn = pnlSoDoGhe.Controls.OfType<Button>()
+                                  .FirstOrDefault(b => (int)b.Tag == seat.SeatID);
+                        if (btn != null)
+                        {
+                            btn.BackColor = Color.Yellow;
+                        }
+                    }
+                    TinhTongTien();
+                };
+
+                fCombo.ShowDialog();
             }
             else
             {
