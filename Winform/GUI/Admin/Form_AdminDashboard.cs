@@ -41,7 +41,7 @@ namespace GUI.Admin
                     DisableButton();
 
                     currentActiveButton = (Button)senderButton;
-                    currentActiveButton.BackColor = Color.FromArgb(200, 100, 0); // Màu cam đậm hơn khi được chọn
+                    currentActiveButton.BackColor = Color.FromArgb(200, 100, 0); 
                     currentActiveButton.ForeColor = Color.White;
                 }
             }
@@ -58,10 +58,8 @@ namespace GUI.Admin
         private void LoadUserControl(UserControl uc)
         {
             panelMainContent.Controls.Clear();
-
-            // Đặt các thuộc tính cho UserControl mới
-            uc.Dock = DockStyle.Fill; // Đảm bảo UserControl lấp đầy panel
-            panelMainContent.Controls.Add(uc); // Thêm UserControl vào panel
+            uc.Dock = DockStyle.Fill;
+            panelMainContent.Controls.Add(uc);
         }
 
         private void InitializeDashboard()
@@ -130,6 +128,5 @@ namespace GUI.Admin
             LoadUserControl(reportsUc);
         }
 
-        
     }
 }

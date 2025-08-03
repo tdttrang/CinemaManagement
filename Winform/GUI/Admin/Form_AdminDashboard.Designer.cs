@@ -39,8 +39,8 @@
             this.btnUserManagement = new System.Windows.Forms.Button();
             this.btnDashboard = new System.Windows.Forms.Button();
             this.panelLogo = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.panelMainContent = new System.Windows.Forms.Panel();
             this.panelSidebar.SuspendLayout();
             this.panelLogo.SuspendLayout();
@@ -62,7 +62,7 @@
             this.panelSidebar.Dock = System.Windows.Forms.DockStyle.Left;
             this.panelSidebar.Location = new System.Drawing.Point(0, 0);
             this.panelSidebar.Name = "panelSidebar";
-            this.panelSidebar.Size = new System.Drawing.Size(220, 1055);
+            this.panelSidebar.Size = new System.Drawing.Size(220, 977);
             this.panelSidebar.TabIndex = 0;
             // 
             // btnReports
@@ -74,9 +74,9 @@
             this.btnReports.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnReports.ForeColor = System.Drawing.Color.White;
             this.btnReports.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnReports.Location = new System.Drawing.Point(0, 770);
+            this.btnReports.Location = new System.Drawing.Point(0, 890);
             this.btnReports.Name = "btnReports";
-            this.btnReports.Size = new System.Drawing.Size(220, 85);
+            this.btnReports.Size = new System.Drawing.Size(220, 100);
             this.btnReports.TabIndex = 9;
             this.btnReports.Text = "Reports";
             this.btnReports.UseVisualStyleBackColor = false;
@@ -91,9 +91,9 @@
             this.btnPromotionManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPromotionManagement.ForeColor = System.Drawing.Color.White;
             this.btnPromotionManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPromotionManagement.Location = new System.Drawing.Point(0, 685);
+            this.btnPromotionManagement.Location = new System.Drawing.Point(0, 790);
             this.btnPromotionManagement.Name = "btnPromotionManagement";
-            this.btnPromotionManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnPromotionManagement.Size = new System.Drawing.Size(220, 100);
             this.btnPromotionManagement.TabIndex = 8;
             this.btnPromotionManagement.Text = "Promotion";
             this.btnPromotionManagement.UseVisualStyleBackColor = false;
@@ -108,9 +108,9 @@
             this.btnProductComboManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnProductComboManagement.ForeColor = System.Drawing.Color.White;
             this.btnProductComboManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnProductComboManagement.Location = new System.Drawing.Point(0, 600);
+            this.btnProductComboManagement.Location = new System.Drawing.Point(0, 690);
             this.btnProductComboManagement.Name = "btnProductComboManagement";
-            this.btnProductComboManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnProductComboManagement.Size = new System.Drawing.Size(220, 100);
             this.btnProductComboManagement.TabIndex = 7;
             this.btnProductComboManagement.Text = "Product_Combo";
             this.btnProductComboManagement.UseVisualStyleBackColor = false;
@@ -125,9 +125,9 @@
             this.btnBookingTicketManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnBookingTicketManagement.ForeColor = System.Drawing.Color.White;
             this.btnBookingTicketManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnBookingTicketManagement.Location = new System.Drawing.Point(0, 515);
+            this.btnBookingTicketManagement.Location = new System.Drawing.Point(0, 590);
             this.btnBookingTicketManagement.Name = "btnBookingTicketManagement";
-            this.btnBookingTicketManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnBookingTicketManagement.Size = new System.Drawing.Size(220, 100);
             this.btnBookingTicketManagement.TabIndex = 6;
             this.btnBookingTicketManagement.Text = "Booking_Ticket";
             this.btnBookingTicketManagement.UseVisualStyleBackColor = false;
@@ -142,9 +142,9 @@
             this.btnCinemaRoomManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCinemaRoomManagement.ForeColor = System.Drawing.Color.White;
             this.btnCinemaRoomManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnCinemaRoomManagement.Location = new System.Drawing.Point(0, 430);
+            this.btnCinemaRoomManagement.Location = new System.Drawing.Point(0, 490);
             this.btnCinemaRoomManagement.Name = "btnCinemaRoomManagement";
-            this.btnCinemaRoomManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnCinemaRoomManagement.Size = new System.Drawing.Size(220, 100);
             this.btnCinemaRoomManagement.TabIndex = 5;
             this.btnCinemaRoomManagement.Text = "Rooms";
             this.btnCinemaRoomManagement.UseVisualStyleBackColor = false;
@@ -159,9 +159,9 @@
             this.btnShowtimeManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnShowtimeManagement.ForeColor = System.Drawing.Color.White;
             this.btnShowtimeManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnShowtimeManagement.Location = new System.Drawing.Point(0, 345);
+            this.btnShowtimeManagement.Location = new System.Drawing.Point(0, 390);
             this.btnShowtimeManagement.Name = "btnShowtimeManagement";
-            this.btnShowtimeManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnShowtimeManagement.Size = new System.Drawing.Size(220, 100);
             this.btnShowtimeManagement.TabIndex = 4;
             this.btnShowtimeManagement.Text = "Showtime";
             this.btnShowtimeManagement.UseVisualStyleBackColor = false;
@@ -176,9 +176,9 @@
             this.btnMovieManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMovieManagement.ForeColor = System.Drawing.Color.White;
             this.btnMovieManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnMovieManagement.Location = new System.Drawing.Point(0, 260);
+            this.btnMovieManagement.Location = new System.Drawing.Point(0, 290);
             this.btnMovieManagement.Name = "btnMovieManagement";
-            this.btnMovieManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnMovieManagement.Size = new System.Drawing.Size(220, 100);
             this.btnMovieManagement.TabIndex = 3;
             this.btnMovieManagement.Text = "Movies";
             this.btnMovieManagement.UseVisualStyleBackColor = false;
@@ -193,9 +193,9 @@
             this.btnUserManagement.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUserManagement.ForeColor = System.Drawing.Color.White;
             this.btnUserManagement.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnUserManagement.Location = new System.Drawing.Point(0, 175);
+            this.btnUserManagement.Location = new System.Drawing.Point(0, 190);
             this.btnUserManagement.Name = "btnUserManagement";
-            this.btnUserManagement.Size = new System.Drawing.Size(220, 85);
+            this.btnUserManagement.Size = new System.Drawing.Size(220, 100);
             this.btnUserManagement.TabIndex = 2;
             this.btnUserManagement.Text = "User";
             this.btnUserManagement.UseVisualStyleBackColor = false;
@@ -212,7 +212,7 @@
             this.btnDashboard.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnDashboard.Location = new System.Drawing.Point(0, 90);
             this.btnDashboard.Name = "btnDashboard";
-            this.btnDashboard.Size = new System.Drawing.Size(220, 85);
+            this.btnDashboard.Size = new System.Drawing.Size(220, 100);
             this.btnDashboard.TabIndex = 1;
             this.btnDashboard.Text = "Dashboard";
             this.btnDashboard.UseVisualStyleBackColor = false;
@@ -229,6 +229,13 @@
             this.panelLogo.Size = new System.Drawing.Size(220, 90);
             this.panelLogo.TabIndex = 0;
             // 
+            // panel1
+            // 
+            this.panel1.Location = new System.Drawing.Point(217, 3);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(1380, 699);
+            this.panel1.TabIndex = 1;
+            // 
             // label1
             // 
             this.label1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
@@ -242,32 +249,26 @@
             this.label1.Text = "Cinema Admin";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // panel1
-            // 
-            this.panel1.Location = new System.Drawing.Point(217, 3);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1380, 699);
-            this.panel1.TabIndex = 1;
-            // 
             // panelMainContent
             // 
             this.panelMainContent.BackColor = System.Drawing.SystemColors.Control;
             this.panelMainContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelMainContent.Location = new System.Drawing.Point(220, 0);
             this.panelMainContent.Name = "panelMainContent";
-            this.panelMainContent.Size = new System.Drawing.Size(1362, 1055);
+            this.panelMainContent.Size = new System.Drawing.Size(1044, 977);
             this.panelMainContent.TabIndex = 1;
             // 
             // Form_AdminDashboard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1582, 1055);
+            this.ClientSize = new System.Drawing.Size(1264, 977);
             this.Controls.Add(this.panelMainContent);
             this.Controls.Add(this.panelSidebar);
             this.Name = "Form_AdminDashboard";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Admin_Dashboard";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.panelSidebar.ResumeLayout(false);
             this.panelLogo.ResumeLayout(false);
             this.ResumeLayout(false);
