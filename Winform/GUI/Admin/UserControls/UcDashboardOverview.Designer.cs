@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea27 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend27 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series27 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea28 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend28 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series28 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.main_lb = new System.Windows.Forms.Label();
             this.tableLayoutPanelMain = new System.Windows.Forms.TableLayoutPanel();
             this.salesOverviewChart = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -41,28 +41,28 @@
             this.flowLayoutPanelCards = new System.Windows.Forms.FlowLayoutPanel();
             this.panelTotalRevenue = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
+            this.labelTotalRevenueValue = new System.Windows.Forms.Label();
+            this.lb_1 = new System.Windows.Forms.Label();
             this.panelTotalOrders = new System.Windows.Forms.Panel();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
+            this.labelTotalOrdersValue = new System.Windows.Forms.Label();
+            this.lb_2 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
+            this.labelSoldTicketsValue = new System.Windows.Forms.Label();
+            this.lb_3 = new System.Windows.Forms.Label();
             this.panelNewUsers = new System.Windows.Forms.Panel();
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
+            this.labelNewCustomersValue = new System.Windows.Forms.Label();
+            this.lb_4 = new System.Windows.Forms.Label();
             this.panelActiveShowtimes = new System.Windows.Forms.Panel();
             this.pictureBox5 = new System.Windows.Forms.PictureBox();
-            this.label9 = new System.Windows.Forms.Label();
-            this.label10 = new System.Windows.Forms.Label();
+            this.labelActiveShowtimesValue = new System.Windows.Forms.Label();
+            this.lb_5 = new System.Windows.Forms.Label();
             this.panelUpcomingMovies = new System.Windows.Forms.Panel();
             this.pictureBox6 = new System.Windows.Forms.PictureBox();
-            this.label11 = new System.Windows.Forms.Label();
-            this.label12 = new System.Windows.Forms.Label();
+            this.labelUpcomingMoviesValue = new System.Windows.Forms.Label();
+            this.lb_6 = new System.Windows.Forms.Label();
             this.tableLayoutPanelMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.salesOverviewChart)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.orderStatusChart)).BeginInit();
@@ -111,33 +111,33 @@
             // 
             // salesOverviewChart
             // 
-            chartArea27.Name = "ChartArea1";
-            this.salesOverviewChart.ChartAreas.Add(chartArea27);
-            legend27.Name = "Legend1";
-            this.salesOverviewChart.Legends.Add(legend27);
+            chartArea5.Name = "ChartArea1";
+            this.salesOverviewChart.ChartAreas.Add(chartArea5);
+            legend5.Name = "Legend1";
+            this.salesOverviewChart.Legends.Add(legend5);
             this.salesOverviewChart.Location = new System.Drawing.Point(3, 405);
             this.salesOverviewChart.Name = "salesOverviewChart";
-            series27.ChartArea = "ChartArea1";
-            series27.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
-            series27.Legend = "Legend1";
-            series27.Name = "Series1";
-            this.salesOverviewChart.Series.Add(series27);
+            series5.ChartArea = "ChartArea1";
+            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Line;
+            series5.Legend = "Legend1";
+            series5.Name = "Series1";
+            this.salesOverviewChart.Series.Add(series5);
             this.salesOverviewChart.Size = new System.Drawing.Size(300, 231);
             this.salesOverviewChart.TabIndex = 1;
             this.salesOverviewChart.Text = "chart1";
             // 
             // orderStatusChart
             // 
-            chartArea28.Name = "ChartArea1";
-            this.orderStatusChart.ChartAreas.Add(chartArea28);
-            legend28.Name = "Legend1";
-            this.orderStatusChart.Legends.Add(legend28);
+            chartArea6.Name = "ChartArea1";
+            this.orderStatusChart.ChartAreas.Add(chartArea6);
+            legend6.Name = "Legend1";
+            this.orderStatusChart.Legends.Add(legend6);
             this.orderStatusChart.Location = new System.Drawing.Point(584, 405);
             this.orderStatusChart.Name = "orderStatusChart";
-            series28.ChartArea = "ChartArea1";
-            series28.Legend = "Legend1";
-            series28.Name = "Series1";
-            this.orderStatusChart.Series.Add(series28);
+            series6.ChartArea = "ChartArea1";
+            series6.Legend = "Legend1";
+            series6.Name = "Series1";
+            this.orderStatusChart.Series.Add(series6);
             this.orderStatusChart.Size = new System.Drawing.Size(300, 231);
             this.orderStatusChart.TabIndex = 2;
             this.orderStatusChart.Text = "chart1";
@@ -161,8 +161,8 @@
             // 
             this.panelTotalRevenue.BackColor = System.Drawing.Color.Orange;
             this.panelTotalRevenue.Controls.Add(this.pictureBox1);
-            this.panelTotalRevenue.Controls.Add(this.label1);
-            this.panelTotalRevenue.Controls.Add(this.label2);
+            this.panelTotalRevenue.Controls.Add(this.labelTotalRevenueValue);
+            this.panelTotalRevenue.Controls.Add(this.lb_1);
             this.panelTotalRevenue.Location = new System.Drawing.Point(10, 10);
             this.panelTotalRevenue.Margin = new System.Windows.Forms.Padding(10);
             this.panelTotalRevenue.Name = "panelTotalRevenue";
@@ -179,36 +179,36 @@
             this.pictureBox1.TabIndex = 2;
             this.pictureBox1.TabStop = false;
             // 
-            // label1
+            // labelTotalRevenueValue
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(161, 83);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(34, 28);
-            this.label1.TabIndex = 1;
-            this.label1.Text = "$0";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelTotalRevenueValue.AutoSize = true;
+            this.labelTotalRevenueValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTotalRevenueValue.ForeColor = System.Drawing.Color.White;
+            this.labelTotalRevenueValue.Location = new System.Drawing.Point(133, 87);
+            this.labelTotalRevenueValue.Name = "labelTotalRevenueValue";
+            this.labelTotalRevenueValue.Size = new System.Drawing.Size(34, 28);
+            this.labelTotalRevenueValue.TabIndex = 1;
+            this.labelTotalRevenueValue.Text = "$0";
+            this.labelTotalRevenueValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label2
+            // lb_1
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(31, 86);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(124, 25);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Total Revenue:";
-            this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_1.AutoSize = true;
+            this.lb_1.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_1.ForeColor = System.Drawing.Color.White;
+            this.lb_1.Location = new System.Drawing.Point(3, 89);
+            this.lb_1.Name = "lb_1";
+            this.lb_1.Size = new System.Drawing.Size(124, 25);
+            this.lb_1.TabIndex = 0;
+            this.lb_1.Text = "Total Revenue:";
+            this.lb_1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panelTotalOrders
             // 
             this.panelTotalOrders.BackColor = System.Drawing.Color.Orange;
             this.panelTotalOrders.Controls.Add(this.pictureBox2);
-            this.panelTotalOrders.Controls.Add(this.label3);
-            this.panelTotalOrders.Controls.Add(this.label4);
+            this.panelTotalOrders.Controls.Add(this.labelTotalOrdersValue);
+            this.panelTotalOrders.Controls.Add(this.lb_2);
             this.panelTotalOrders.Location = new System.Drawing.Point(280, 10);
             this.panelTotalOrders.Margin = new System.Windows.Forms.Padding(10);
             this.panelTotalOrders.Name = "panelTotalOrders";
@@ -225,36 +225,36 @@
             this.pictureBox2.TabIndex = 3;
             this.pictureBox2.TabStop = false;
             // 
-            // label3
+            // labelTotalOrdersValue
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.White;
-            this.label3.Location = new System.Drawing.Point(167, 86);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(34, 28);
-            this.label3.TabIndex = 1;
-            this.label3.Text = "$0";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelTotalOrdersValue.AutoSize = true;
+            this.labelTotalOrdersValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTotalOrdersValue.ForeColor = System.Drawing.Color.White;
+            this.labelTotalOrdersValue.Location = new System.Drawing.Point(154, 83);
+            this.labelTotalOrdersValue.Name = "labelTotalOrdersValue";
+            this.labelTotalOrdersValue.Size = new System.Drawing.Size(34, 28);
+            this.labelTotalOrdersValue.TabIndex = 1;
+            this.labelTotalOrdersValue.Text = "$0";
+            this.labelTotalOrdersValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label4
+            // lb_2
             // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.White;
-            this.label4.Location = new System.Drawing.Point(49, 87);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(112, 25);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "Total Orders:";
-            this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_2.AutoSize = true;
+            this.lb_2.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_2.ForeColor = System.Drawing.Color.White;
+            this.lb_2.Location = new System.Drawing.Point(36, 89);
+            this.lb_2.Name = "lb_2";
+            this.lb_2.Size = new System.Drawing.Size(112, 25);
+            this.lb_2.TabIndex = 0;
+            this.lb_2.Text = "Total Orders:";
+            this.lb_2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.Orange;
             this.panel3.Controls.Add(this.pictureBox3);
-            this.panel3.Controls.Add(this.label5);
-            this.panel3.Controls.Add(this.label6);
+            this.panel3.Controls.Add(this.labelSoldTicketsValue);
+            this.panel3.Controls.Add(this.lb_3);
             this.panel3.Location = new System.Drawing.Point(550, 10);
             this.panel3.Margin = new System.Windows.Forms.Padding(10);
             this.panel3.Name = "panel3";
@@ -271,36 +271,36 @@
             this.pictureBox3.TabIndex = 3;
             this.pictureBox3.TabStop = false;
             // 
-            // label5
+            // labelSoldTicketsValue
             // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.ForeColor = System.Drawing.Color.White;
-            this.label5.Location = new System.Drawing.Point(160, 86);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(34, 28);
-            this.label5.TabIndex = 1;
-            this.label5.Text = "$0";
-            this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelSoldTicketsValue.AutoSize = true;
+            this.labelSoldTicketsValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelSoldTicketsValue.ForeColor = System.Drawing.Color.White;
+            this.labelSoldTicketsValue.Location = new System.Drawing.Point(160, 86);
+            this.labelSoldTicketsValue.Name = "labelSoldTicketsValue";
+            this.labelSoldTicketsValue.Size = new System.Drawing.Size(34, 28);
+            this.labelSoldTicketsValue.TabIndex = 1;
+            this.labelSoldTicketsValue.Text = "$0";
+            this.labelSoldTicketsValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label6
+            // lb_3
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.White;
-            this.label6.Location = new System.Drawing.Point(44, 86);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(110, 25);
-            this.label6.TabIndex = 0;
-            this.label6.Text = "Sold Tickets:";
-            this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_3.AutoSize = true;
+            this.lb_3.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_3.ForeColor = System.Drawing.Color.White;
+            this.lb_3.Location = new System.Drawing.Point(44, 86);
+            this.lb_3.Name = "lb_3";
+            this.lb_3.Size = new System.Drawing.Size(110, 25);
+            this.lb_3.TabIndex = 0;
+            this.lb_3.Text = "Sold Tickets:";
+            this.lb_3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panelNewUsers
             // 
             this.panelNewUsers.BackColor = System.Drawing.Color.Orange;
             this.panelNewUsers.Controls.Add(this.pictureBox4);
-            this.panelNewUsers.Controls.Add(this.label7);
-            this.panelNewUsers.Controls.Add(this.label8);
+            this.panelNewUsers.Controls.Add(this.labelNewCustomersValue);
+            this.panelNewUsers.Controls.Add(this.lb_4);
             this.panelNewUsers.Location = new System.Drawing.Point(10, 150);
             this.panelNewUsers.Margin = new System.Windows.Forms.Padding(10);
             this.panelNewUsers.Name = "panelNewUsers";
@@ -317,36 +317,36 @@
             this.pictureBox4.TabIndex = 4;
             this.pictureBox4.TabStop = false;
             // 
-            // label7
+            // labelNewCustomersValue
             // 
-            this.label7.AutoSize = true;
-            this.label7.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.White;
-            this.label7.Location = new System.Drawing.Point(178, 79);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(34, 28);
-            this.label7.TabIndex = 1;
-            this.label7.Text = "$0";
-            this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelNewCustomersValue.AutoSize = true;
+            this.labelNewCustomersValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelNewCustomersValue.ForeColor = System.Drawing.Color.White;
+            this.labelNewCustomersValue.Location = new System.Drawing.Point(160, 79);
+            this.labelNewCustomersValue.Name = "labelNewCustomersValue";
+            this.labelNewCustomersValue.Size = new System.Drawing.Size(34, 28);
+            this.labelNewCustomersValue.TabIndex = 1;
+            this.labelNewCustomersValue.Text = "$0";
+            this.labelNewCustomersValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label8
+            // lb_4
             // 
-            this.label8.AutoSize = true;
-            this.label8.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label8.ForeColor = System.Drawing.Color.White;
-            this.label8.Location = new System.Drawing.Point(31, 82);
-            this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(141, 25);
-            this.label8.TabIndex = 0;
-            this.label8.Text = "New Customers:";
-            this.label8.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_4.AutoSize = true;
+            this.lb_4.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_4.ForeColor = System.Drawing.Color.White;
+            this.lb_4.Location = new System.Drawing.Point(13, 85);
+            this.lb_4.Name = "lb_4";
+            this.lb_4.Size = new System.Drawing.Size(141, 25);
+            this.lb_4.TabIndex = 0;
+            this.lb_4.Text = "New Customers:";
+            this.lb_4.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panelActiveShowtimes
             // 
             this.panelActiveShowtimes.BackColor = System.Drawing.Color.Orange;
             this.panelActiveShowtimes.Controls.Add(this.pictureBox5);
-            this.panelActiveShowtimes.Controls.Add(this.label9);
-            this.panelActiveShowtimes.Controls.Add(this.label10);
+            this.panelActiveShowtimes.Controls.Add(this.labelActiveShowtimesValue);
+            this.panelActiveShowtimes.Controls.Add(this.lb_5);
             this.panelActiveShowtimes.Location = new System.Drawing.Point(280, 150);
             this.panelActiveShowtimes.Margin = new System.Windows.Forms.Padding(10);
             this.panelActiveShowtimes.Name = "panelActiveShowtimes";
@@ -363,36 +363,36 @@
             this.pictureBox5.TabIndex = 4;
             this.pictureBox5.TabStop = false;
             // 
-            // label9
+            // labelActiveShowtimesValue
             // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.Color.White;
-            this.label9.Location = new System.Drawing.Point(188, 82);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(34, 28);
-            this.label9.TabIndex = 1;
-            this.label9.Text = "$0";
-            this.label9.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelActiveShowtimesValue.AutoSize = true;
+            this.labelActiveShowtimesValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelActiveShowtimesValue.ForeColor = System.Drawing.Color.White;
+            this.labelActiveShowtimesValue.Location = new System.Drawing.Point(188, 82);
+            this.labelActiveShowtimesValue.Name = "labelActiveShowtimesValue";
+            this.labelActiveShowtimesValue.Size = new System.Drawing.Size(34, 28);
+            this.labelActiveShowtimesValue.TabIndex = 1;
+            this.labelActiveShowtimesValue.Text = "$0";
+            this.labelActiveShowtimesValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label10
+            // lb_5
             // 
-            this.label10.AutoSize = true;
-            this.label10.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(26, 82);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(156, 25);
-            this.label10.TabIndex = 0;
-            this.label10.Text = "Active Showtimes:";
-            this.label10.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_5.AutoSize = true;
+            this.lb_5.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_5.ForeColor = System.Drawing.Color.White;
+            this.lb_5.Location = new System.Drawing.Point(26, 82);
+            this.lb_5.Name = "lb_5";
+            this.lb_5.Size = new System.Drawing.Size(156, 25);
+            this.lb_5.TabIndex = 0;
+            this.lb_5.Text = "Active Showtimes:";
+            this.lb_5.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // panelUpcomingMovies
             // 
             this.panelUpcomingMovies.BackColor = System.Drawing.Color.Orange;
             this.panelUpcomingMovies.Controls.Add(this.pictureBox6);
-            this.panelUpcomingMovies.Controls.Add(this.label11);
-            this.panelUpcomingMovies.Controls.Add(this.label12);
+            this.panelUpcomingMovies.Controls.Add(this.labelUpcomingMoviesValue);
+            this.panelUpcomingMovies.Controls.Add(this.lb_6);
             this.panelUpcomingMovies.Location = new System.Drawing.Point(550, 150);
             this.panelUpcomingMovies.Margin = new System.Windows.Forms.Padding(10);
             this.panelUpcomingMovies.Name = "panelUpcomingMovies";
@@ -409,29 +409,29 @@
             this.pictureBox6.TabIndex = 5;
             this.pictureBox6.TabStop = false;
             // 
-            // label11
+            // labelUpcomingMoviesValue
             // 
-            this.label11.AutoSize = true;
-            this.label11.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.ForeColor = System.Drawing.Color.White;
-            this.label11.Location = new System.Drawing.Point(193, 82);
-            this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(34, 28);
-            this.label11.TabIndex = 1;
-            this.label11.Text = "$0";
-            this.label11.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.labelUpcomingMoviesValue.AutoSize = true;
+            this.labelUpcomingMoviesValue.Font = new System.Drawing.Font("Segoe UI Semibold", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelUpcomingMoviesValue.ForeColor = System.Drawing.Color.White;
+            this.labelUpcomingMoviesValue.Location = new System.Drawing.Point(193, 82);
+            this.labelUpcomingMoviesValue.Name = "labelUpcomingMoviesValue";
+            this.labelUpcomingMoviesValue.Size = new System.Drawing.Size(34, 28);
+            this.labelUpcomingMoviesValue.TabIndex = 1;
+            this.labelUpcomingMoviesValue.Text = "$0";
+            this.labelUpcomingMoviesValue.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // label12
+            // lb_6
             // 
-            this.label12.AutoSize = true;
-            this.label12.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.ForeColor = System.Drawing.Color.White;
-            this.label12.Location = new System.Drawing.Point(26, 82);
-            this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(161, 25);
-            this.label12.TabIndex = 0;
-            this.label12.Text = "Upcoming Movies:";
-            this.label12.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lb_6.AutoSize = true;
+            this.lb_6.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lb_6.ForeColor = System.Drawing.Color.White;
+            this.lb_6.Location = new System.Drawing.Point(26, 82);
+            this.lb_6.Name = "lb_6";
+            this.lb_6.Size = new System.Drawing.Size(161, 25);
+            this.lb_6.TabIndex = 0;
+            this.lb_6.Text = "Upcoming Movies:";
+            this.lb_6.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // UcDashboardOverview
             // 
@@ -476,23 +476,23 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart orderStatusChart;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanelCards;
         private System.Windows.Forms.Panel panelTotalRevenue;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label labelTotalRevenueValue;
+        private System.Windows.Forms.Label lb_1;
         private System.Windows.Forms.Panel panelTotalOrders;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label labelTotalOrdersValue;
+        private System.Windows.Forms.Label lb_2;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label labelSoldTicketsValue;
+        private System.Windows.Forms.Label lb_3;
         private System.Windows.Forms.Panel panelNewUsers;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label labelNewCustomersValue;
+        private System.Windows.Forms.Label lb_4;
         private System.Windows.Forms.Panel panelActiveShowtimes;
-        private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label labelActiveShowtimesValue;
+        private System.Windows.Forms.Label lb_5;
         private System.Windows.Forms.Panel panelUpcomingMovies;
-        private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.Label labelUpcomingMoviesValue;
+        private System.Windows.Forms.Label lb_6;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.PictureBox pictureBox3;

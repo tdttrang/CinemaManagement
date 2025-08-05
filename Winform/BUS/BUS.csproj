@@ -55,6 +55,7 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\DashboardService.cs" />
     <Compile Include="BookingBUS.cs" />
     <Compile Include="MovieBUS.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
