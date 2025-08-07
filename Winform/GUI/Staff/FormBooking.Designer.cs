@@ -232,6 +232,7 @@
             // 
             this.txtDiem.Location = new System.Drawing.Point(406, 593);
             this.txtDiem.Name = "txtDiem";
+            this.txtDiem.ReadOnly = true;
             this.txtDiem.Size = new System.Drawing.Size(116, 28);
             this.txtDiem.TabIndex = 16;
             // 

@@ -23,7 +23,7 @@ namespace DAL
                 {
                     foreach (var combo in combos)
                     {
-                        string query = @"INSERT INTO OrderCombo (BookingID, ComboID, Quantity, PriceAtPurchase)
+                        string query = @"INSERT INTO OrderCombos (BookingID, ComboID, Quantity, PriceAtPurchase)
                                          VALUES (@BookingID, @ComboID, @Quantity, @Price)";
                         SqlCommand cmd = new SqlCommand(query, conn, tran);
                         cmd.Parameters.AddWithValue("@BookingID", combo.BookingID);

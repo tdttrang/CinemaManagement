@@ -75,13 +75,17 @@ namespace DAL
                 using (SqlConnection conn = SqlConectionData.Connect())
                 {
                     string query = @"
-                        INSERT INTO Users (FirstName, LastName, PhoneNumber, Address, DateOfBirth, RegistrationDate, UserType, IsActive)
+                        INSERT INTO Users (Username, PasswordHash, FirstName, LastName, Email, PhoneNumber, Address, DateOfBirth, RegistrationDate, UserType, IsActive)
                         OUTPUT INSERTED.UserID
-                        VALUES (@FirstName, @LastName, @PhoneNumber, @Address, @DateOfBirth, @RegistrationDate, @UserType, @IsActive)";
+                        VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Email, @PhoneNumber, @Address, @DateOfBirth, @RegistrationDate, @UserType, @IsActive)";
                 
                     SqlCommand cmd = new SqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@Username", user.Username);
+                    // byte[] → VARBINARY
+                    cmd.Parameters.AddWithValue("@PasswordHash", user.PasswordHash); 
                     cmd.Parameters.AddWithValue("@FirstName", user.FirstName);
                     cmd.Parameters.AddWithValue("@LastName", user.LastName);
+                    cmd.Parameters.AddWithValue("@Email", user.Email ?? (object)DBNull.Value);
                     cmd.Parameters.AddWithValue("@PhoneNumber", user.PhoneNumber);
                     cmd.Parameters.AddWithValue("@Address", user.Address ?? (object)DBNull.Value);
                     cmd.Parameters.AddWithValue("@DateOfBirth", user.DateOfBirth ?? (object)DBNull.Value);

@@ -31,10 +31,12 @@ namespace QuanLyRapChieuPhim
             string hoTen = txtHoTen.Text.Trim();
             string diaChi = txtDiaChi.Text.Trim();
             string sdt = txtSDT.Text.Trim();
+            string email = txtEmail.Text.Trim();
+
             DateTime ngaySinh = dtpNamSinh.Value;
 
             // gọi bus xử lý đăng ký
-            if (userBUS.RegisterCustomer(hoTen, sdt, diaChi, ngaySinh, out string error))
+            if (userBUS.RegisterCustomer(hoTen, sdt, diaChi, email, ngaySinh, out string error))
             {
                 // lưu số điện thoại mới
                 SDTMoi = sdt; 

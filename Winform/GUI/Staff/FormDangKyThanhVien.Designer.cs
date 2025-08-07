@@ -38,6 +38,8 @@
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnDangKy = new System.Windows.Forms.Button();
             this.dtpNamSinh = new System.Windows.Forms.DateTimePicker();
+            this.txtEmail = new System.Windows.Forms.TextBox();
+            this.lblMail = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // label1
@@ -78,7 +80,7 @@
             // 
             // txtHoTen
             // 
-            this.txtHoTen.ForeColor = System.Drawing.Color.Silver;
+            this.txtHoTen.ForeColor = System.Drawing.Color.Black;
             this.txtHoTen.Location = new System.Drawing.Point(232, 52);
             this.txtHoTen.Name = "txtHoTen";
             this.txtHoTen.Size = new System.Drawing.Size(283, 28);
@@ -87,7 +89,7 @@
             // 
             // txtDiaChi
             // 
-            this.txtDiaChi.ForeColor = System.Drawing.Color.Silver;
+            this.txtDiaChi.ForeColor = System.Drawing.Color.Black;
             this.txtDiaChi.Location = new System.Drawing.Point(232, 205);
             this.txtDiaChi.Name = "txtDiaChi";
             this.txtDiaChi.Size = new System.Drawing.Size(283, 28);
@@ -96,7 +98,7 @@
             // 
             // txtSDT
             // 
-            this.txtSDT.ForeColor = System.Drawing.Color.Silver;
+            this.txtSDT.ForeColor = System.Drawing.Color.Black;
             this.txtSDT.Location = new System.Drawing.Point(232, 155);
             this.txtSDT.Name = "txtSDT";
             this.txtSDT.Size = new System.Drawing.Size(283, 28);
@@ -107,7 +109,7 @@
             // 
             this.btnThoat.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.btnThoat.ForeColor = System.Drawing.Color.Black;
-            this.btnThoat.Location = new System.Drawing.Point(151, 262);
+            this.btnThoat.Location = new System.Drawing.Point(140, 313);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(125, 38);
             this.btnThoat.TabIndex = 8;
@@ -118,7 +120,7 @@
             // btnDangKy
             // 
             this.btnDangKy.BackColor = System.Drawing.Color.Coral;
-            this.btnDangKy.Location = new System.Drawing.Point(342, 262);
+            this.btnDangKy.Location = new System.Drawing.Point(337, 313);
             this.btnDangKy.Name = "btnDangKy";
             this.btnDangKy.Size = new System.Drawing.Size(125, 38);
             this.btnDangKy.TabIndex = 9;
@@ -137,11 +139,32 @@
             this.dtpNamSinh.TabIndex = 10;
             this.dtpNamSinh.Value = new System.DateTime(2025, 8, 3, 0, 0, 0, 0);
             // 
+            // txtEmail
+            // 
+            this.txtEmail.ForeColor = System.Drawing.Color.Black;
+            this.txtEmail.Location = new System.Drawing.Point(232, 252);
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(283, 28);
+            this.txtEmail.TabIndex = 12;
+            this.txtEmail.Text = "Nhập email";
+            // 
+            // lblMail
+            // 
+            this.lblMail.AutoSize = true;
+            this.lblMail.Location = new System.Drawing.Point(92, 252);
+            this.lblMail.Name = "lblMail";
+            this.lblMail.Size = new System.Drawing.Size(59, 22);
+            this.lblMail.TabIndex = 11;
+            this.lblMail.Text = "Email:";
+            this.lblMail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
             // FormDangKyThanhVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(622, 363);
+            this.ClientSize = new System.Drawing.Size(622, 383);
+            this.Controls.Add(this.txtEmail);
+            this.Controls.Add(this.lblMail);
             this.Controls.Add(this.dtpNamSinh);
             this.Controls.Add(this.btnDangKy);
             this.Controls.Add(this.btnThoat);
@@ -174,5 +197,7 @@
         private System.Windows.Forms.Button btnThoat;
         private System.Windows.Forms.Button btnDangKy;
         private System.Windows.Forms.DateTimePicker dtpNamSinh;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.Label lblMail;
     }
 }

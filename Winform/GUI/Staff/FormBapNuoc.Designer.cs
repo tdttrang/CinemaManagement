@@ -343,6 +343,7 @@
             this.textBox6.ReadOnly = true;
             this.textBox6.Size = new System.Drawing.Size(53, 28);
             this.textBox6.TabIndex = 40;
+            this.textBox6.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong6
             // 
@@ -393,6 +394,7 @@
             this.textBox5.ReadOnly = true;
             this.textBox5.Size = new System.Drawing.Size(53, 28);
             this.textBox5.TabIndex = 35;
+            this.textBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong5
             // 
@@ -483,6 +485,7 @@
             this.textBox4.ReadOnly = true;
             this.textBox4.Size = new System.Drawing.Size(53, 28);
             this.textBox4.TabIndex = 26;
+            this.textBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong4
             // 
@@ -523,6 +526,7 @@
             this.textBox3.ReadOnly = true;
             this.textBox3.Size = new System.Drawing.Size(53, 28);
             this.textBox3.TabIndex = 22;
+            this.textBox3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong3
             // 
@@ -563,6 +567,7 @@
             this.textBox2.ReadOnly = true;
             this.textBox2.Size = new System.Drawing.Size(53, 28);
             this.textBox2.TabIndex = 18;
+            this.textBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong2
             // 
@@ -603,6 +608,7 @@
             this.textBox1.ReadOnly = true;
             this.textBox1.Size = new System.Drawing.Size(53, 28);
             this.textBox1.TabIndex = 14;
+            this.textBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // btnCong1
             // 
@@ -788,6 +794,7 @@
             this.txtTienVe.ReadOnly = true;
             this.txtTienVe.Size = new System.Drawing.Size(179, 28);
             this.txtTienVe.TabIndex = 27;
+            this.txtTienVe.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // txtCombo
             // 
@@ -796,6 +803,7 @@
             this.txtCombo.ReadOnly = true;
             this.txtCombo.Size = new System.Drawing.Size(179, 28);
             this.txtCombo.TabIndex = 29;
+            this.txtCombo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label10
             // 
@@ -833,6 +841,7 @@
             this.txtTongTien.ReadOnly = true;
             this.txtTongTien.Size = new System.Drawing.Size(179, 28);
             this.txtTongTien.TabIndex = 33;
+            this.txtTongTien.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label13
             // 
@@ -852,6 +861,7 @@
             this.btnTiepTuc.TabIndex = 35;
             this.btnTiepTuc.Text = "TIẾP TỤC";
             this.btnTiepTuc.UseVisualStyleBackColor = false;
+            this.btnTiepTuc.Click += new System.EventHandler(this.btnTiepTuc_Click_1);
             // 
             // panel2
             // 

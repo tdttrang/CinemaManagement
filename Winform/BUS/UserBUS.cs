@@ -5,6 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+// thư viện để mã hóa mật khẩu
+using System.Security.Cryptography;
+
 
 namespace BUS
 {
@@ -35,7 +38,7 @@ namespace BUS
             return new UserDAL().InsertUser(user, out error);
         }
 
-        public bool RegisterCustomer(string hoTen, string sdt, string diaChi, DateTime ngaySinh, out string error)
+        public bool RegisterCustomer(string hoTen, string sdt, string diaChi, string email, DateTime ngaySinh, out string error)
         {
             error = null;
             // validate thông tin đầu vào
@@ -57,26 +60,48 @@ namespace BUS
             string lastName = tenParts[0];
             string firstName = string.Join(" ", tenParts, 1, tenParts.Length - 1);
 
-            // tạo đối tượng User mới
-            User newUser = new User
+            int userID;
+            // kiem tra user đã tồn tại chưa
+            var existingUser = GetByPhone(sdt);
+            if (existingUser != null)
             {
-                FirstName = firstName,
-                LastName = lastName,
-                PhoneNumber = sdt,
-                Address = diaChi,
-                DateOfBirth = ngaySinh,
-                RegistrationDate = DateTime.Now,
-                UserType = "Customer",
-                IsActive = true
-            };
-
-            // thêm người dùng mới vào cơ sở dữ liệu
-            int newUserID = AddUser(newUser, out error);
-            if (newUserID <= 0)
-            {
-                error = "Lỗi khi lưu thông tin người dùng: " + error;
-                return false;
+                // neu user đã tồn tại thì lấy userID
+                userID = existingUser.UserID;
+                // kiem tra xem co customer nào liên kết với user này chưa
+                var existingCustomer = CustomerDAL.GetByUserID(userID);
+                if (existingCustomer != null)
+                {
+                    // nếu đã có customer thì không cần tạo mới
+                    error = "Số điện thoại đã được đăng ký là khách hàng thành viên.";
+                    return false;
+                }
             }
+            else
+            {
+                // tạo đối tượng User mới
+                User newUser = new User
+                {
+                    Username = sdt,
+                    // sử dụng số điện thoại làm mật khẩu và băm nó
+                    PasswordHash = HashPasswordSHA256(sdt),
+                    FirstName = firstName,
+                    LastName = lastName,
+                    PhoneNumber = sdt,
+                    Email = email,
+                    Address = diaChi,
+                    DateOfBirth = ngaySinh,
+                    RegistrationDate = DateTime.Now,
+                    UserType = "Customer",
+                    IsActive = true
+                };
+                // thêm người dùng mới vào cơ sở dữ liệu
+                userID = AddUser(newUser, out error);
+                if (userID <= 0)
+                {
+                    error = "Lỗi khi lưu thông tin người dùng: " + error;
+                    return false;
+                }
+            }            
 
             // tạo đối tượng Customer mới
             Customer customer = new Customer
@@ -86,18 +111,30 @@ namespace BUS
                 // khởi tạo cấp độ giảm giá
                 DiscountLevel = "Standard",
                 // khởi tạo trạng thái thành viên
-                MembershipStatus = "Active" 
+                MembershipStatus = "Bronze" 
             };
 
             // Thêm khách hàng mới vào cơ sở dữ liệu
-            bool customerAdded = CustomerDAL.InsertCustomer(customer, newUserID, out error);
+            bool customerAdded = CustomerDAL.InsertCustomer(customer, userID, out error);
             if (!customerAdded)
             {
                 error = "Lỗi khi lưu thông tin khách hàng: " + error;
                 return false;
             }
             return true;
+        }
 
+        private byte[] HashPasswordSHA256(string password)
+        {
+            // tạo instance SHA256 từ thư viện.NET
+            using (SHA256 sha256Hash = SHA256.Create())
+            {
+                // chuyển đổi mật khẩu sang mảng byte UTF8
+                byte[] bytes = Encoding.UTF8.GetBytes(password);
+
+                // băm mật khẩu và trả về mảng byte 32 byte (256 bit)
+                return sha256Hash.ComputeHash(bytes);
+            }
         }
     }
 }

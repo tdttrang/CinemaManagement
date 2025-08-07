@@ -16,7 +16,7 @@ namespace DAL
             // khoi tao đối tượng Customer để lưu thông tin
             Customer customer = null;
             // câu lệnh SQL để lấy thông tin khách hàng theo UserID
-            string query = "SELECT * FROM Customers WHERE UserID = @userID";
+            string query = "SELECT * FROM Customers WHERE CustomerID  = @userID";
 
             // tạo kết nối đến cơ sở dữ liệu
             using (SqlConnection conn= SqlConectionData.Connect())
@@ -67,7 +67,7 @@ namespace DAL
         }
 
         // Hàm chèn thông tin khách hàng mới vào cơ sở dữ liệu
-        public bool InsertCustomer(Customer customer, int userID, out string error)
+        public bool InsertCustomer(Customer customer, int customerID, out string error)
         {
             // khởi tạo biến lỗi
             error = null;
@@ -76,10 +76,10 @@ namespace DAL
                 using (SqlConnection conn = SqlConectionData.Connect())
                 {
                     string query = @"
-                        INSERT INTO Customers (UserID, LoyaltyPoints, DiscountLevel, MembershipStatus)
-                        VALUES (@UserID, @LoyaltyPoints, @DiscountLevel, @MembershipStatus)";
+                        INSERT INTO Customers (CustomerID, LoyaltyPoints, DiscountLevel, MembershipStatus)
+                        VALUES (@CustomerID, @LoyaltyPoints, @DiscountLevel, @MembershipStatus)";
                     SqlCommand cmd = new SqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@UserID", userID);
+                    cmd.Parameters.AddWithValue("@CustomerID", customerID);
                     cmd.Parameters.AddWithValue("@LoyaltyPoints", customer.LoyaltyPoints);
                     cmd.Parameters.AddWithValue("@DiscountLevel", customer.DiscountLevel);
                     cmd.Parameters.AddWithValue("@MembershipStatus", customer.MembershipStatus);

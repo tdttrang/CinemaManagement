@@ -90,7 +90,6 @@ namespace QuanLyRapChieuPhim
                     // Lưu kết quả vào properties
                     SelectedUser = user;
                     SelectedCustomer = customer;
-                    MessageBox.Show("Đăng ký thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     // Trả về OK để FormBooking biết đã chọn khách hàng
                     this.DialogResult = DialogResult.OK;
                     // Đóng form hiện tại

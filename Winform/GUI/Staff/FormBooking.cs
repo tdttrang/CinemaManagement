@@ -280,13 +280,10 @@ namespace QuanLyRapChieuPhim
                 txtGiamGia.Text = "0";
                 txtCanTra.Text = "0";
 
-                // Reset thông tin thành viên
-                chkThanhVien.Checked = false;
-                txtName.Text = "";
-                txtDiem.Text = "";
+                // Reset thông tin thành viên              
                 nudDiemCongThem.Value = 0;
-                nudDiemCongThem.Enabled = false;
-                btnSuDungDiem.Enabled = false;
+                nudDiemCongThem.Enabled = currentUserID > 0; // nếu có user thì bật lại cho chỉnh
+                btnSuDungDiem.Enabled = currentUserID > 0;
 
                 // Load lại sơ đồ ghế
                 LoadSeats();
