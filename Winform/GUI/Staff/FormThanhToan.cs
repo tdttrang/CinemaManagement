@@ -21,29 +21,40 @@ namespace QuanLyRapChieuPhim
         private int bookingID;
         private decimal tongTien;
         private List<(int seatID, string LoaiVe)> selectedSeats;
-        private int diemDaDung;
+        //private int diemDaDung;
         // Thời gian đếm ngược 5p
         private int countdownSeconds = 600;
         private Showtimes selectedShowtime;
         private List<Combo> selectedCombo;
         private string phuongThucThanhToan;
+        // tren cac field cua FormThanhToan (o class level) them:
+        // neu ngoai goi co du lieu thi gan vao
+        private InvoiceInfo invoiceInfo;
 
 
 
 
-        public FormThanhToan(int bookingID, decimal tongTien, List<(int SeatID, string LoaiVe)> selectedSeats)
+        //public FormThanhToan(int bookingID, decimal tongTien, List<(int SeatID, string LoaiVe)> selectedSeats)
+        //{
+        //    InitializeComponent();
+        //    this.bookingID = bookingID;
+        //    this.tongTien = tongTien;
+        //    this.selectedSeats = selectedSeats;
+        //}
+
+        public FormThanhToan(InvoiceInfo info, List<(int SeatID, string LoaiVe)> seats)
         {
             InitializeComponent();
-            this.bookingID = bookingID;
-            this.tongTien = tongTien;
-            this.selectedSeats = selectedSeats;
+            invoiceInfo = info;
+            selectedSeats = seats;
+            this.bookingID = info.BookingID;
         }
-
 
         private void FormThanhToan_Load(object sender, EventArgs e)
         {
             // hiển thị tổng tiền vào textbox
-            txtTongTien.Text = tongTien.ToString("N0"); 
+            //txtTongTien.Text = tongTien.ToString("N0"); 
+            txtTongTien.Text = invoiceInfo.TotalAmount.ToString("N0");
             // hiển thị thời gian đếm ngược
             lblCountdown.Text = FormatTime(countdownSeconds);
             // bắt đầu đếm ngược
@@ -107,6 +118,9 @@ namespace QuanLyRapChieuPhim
             // cập nhật tổng tiền sau khuyến mãi vào textbox
             txtTongTien.Text = tongTienSauKhuyenMai.ToString("N0");
 
+            // cập nhật thông tin hóa đơn
+            invoiceInfo.TotalAmount = tongTienSauKhuyenMai;
+
             // lưu vào bảng appliedpromotions
             if (!appliedPromotionBUS.SaveAppliedPromotion(bookingID, promotion.PromotionID, soTienGiam, out string error))
             {
@@ -153,8 +167,10 @@ namespace QuanLyRapChieuPhim
         {
             if (rdoMomo.Checked)
             {
+                invoiceInfo.PaymentMethod = "Momo";
+
                 // tạo mã qr giả lập cho momo
-                string qrData = $"Thanh toan Momo - Mega Cinema Saigon - Tong tien: {tongTien} VND";
+                string qrData = $"Thanh toan Momo - Mega Cinema Saigon - Tong tien: {invoiceInfo.TotalAmount} VND";
                 QRCodeGenerator qrGenerator = new QRCodeGenerator();
                 QRCodeData qrCodeData = qrGenerator.CreateQrCode(qrData, QRCodeGenerator.ECCLevel.Q);
                 QRCode qrCode = new QRCode(qrCodeData);
@@ -166,23 +182,76 @@ namespace QuanLyRapChieuPhim
                 // Gỉa lập thành công
                 MessageBox.Show("Thanh toán thành công!", "Thành công", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                // Tạo và truyền dữ liệu qua FormHoaDon
-                FormHoaDon formHoaDon = new FormHoaDon(
-                    selectedSeats,
-                    selectedShowtime,
-                    tongTien,
-                    selectedCombo,
-                    diemDaDung,
-                    "Momo" 
-                );
-                formHoaDon.Show();
+                //if (selectedShowtime == null)
+                //{
+                //    MessageBox.Show("Lỗi: selectedShowtime đang null");
+                //    return;
+                //}
 
+                // Cập nhật phương thức thanh toán vào invoiceInfo
+
+                BookingBUS bookingBUS = new BookingBUS();
+                TicketBUS ticketBUS = new TicketBUS();
+                CustomerBUS customerBUS = new CustomerBUS();
+
+                bool result = bookingBUS.UpdateBookingStatusAndTotal(
+                    invoiceInfo.BookingID,
+                    "Confirmed",
+                    invoiceInfo.TotalAmount
+                );
+
+                if (!result)
+                {
+                    MessageBox.Show("Cập nhật thông tin thanh toán thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                // sinh vé sau khi update trạng thái thành công
+                ticketBUS.CreateTickets(invoiceInfo.BookingID);
+
+                // Cập nhật điểm tích lũy cho khách hàng
+                if (invoiceInfo.CustomerID > 0)
+                {
+                   // lấy thông tin khách hiện tại
+                   CustomerBUS cusBUS = new CustomerBUS();
+                    var customer = cusBUS.GetByUserID(invoiceInfo.CustomerID);
+
+                    if (customer != null)
+                    {
+                        // Cập nhật điểm tích lũy
+                        // Tính điểm cộng thêm (ví dụ: mỗi 10.000 VND = 1 điểm)
+                        int diemCongThem = (int)(invoiceInfo.TotalAmount / 10000);
+                        int diemMoi = customer.LoyaltyPoints + diemCongThem;
+                        bool updateSuccess = customerBUS.UpdateLoyaltyPoints(customer.CustomerID, diemMoi);
+                        if (!updateSuccess)
+                        {
+                            MessageBox.Show("Cập nhật điểm tích lũy thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+                    }
+                }
+
+                // Mở FormHoaDon
+                FormHoaDon formHoaDon = new FormHoaDon(invoiceInfo);
+                formHoaDon.ShowDialog();
+
+                // Tìm formbooking đang mở
+                var formBooking = Application.OpenForms.OfType<FormBooking>().FirstOrDefault();
+                if (formBooking != null)
+                {
+                    formBooking.LoadSeats();
+                }
                 // Đóng form thanh toán nếu muốn
                 this.Close();
 
 
             }
 
+        }
+
+        private void btnQuayLai_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Bạn chắc chắn muốn quay lại?", "Xác nhận", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                this.Close();
         }
     }
 }

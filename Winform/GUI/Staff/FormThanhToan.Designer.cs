@@ -278,6 +278,7 @@
             this.btnQuayLai.TabIndex = 9;
             this.btnQuayLai.Text = "QUAY LẠI";
             this.btnQuayLai.UseVisualStyleBackColor = false;
+            this.btnQuayLai.Click += new System.EventHandler(this.btnQuayLai_Click);
             // 
             // btnThanhToan
             // 

@@ -44,7 +44,7 @@ namespace QuanLyRapChieuPhim
             //lblPrice.Text = selectedShowtime.TicketPrice.ToString("N0") + " VNĐ";
         }
 
-        private void LoadSeats()
+        public void LoadSeats()
         {
             // xoa neu co ghe cu
             pnlSoDoGhe.Controls.Clear();
@@ -127,18 +127,18 @@ namespace QuanLyRapChieuPhim
             LoadSeats();
         }
 
-        // tinh he so giam gia theo loai nguoi dung
-        private decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
-        {
-            switch (loaiVe)
-            {
-                case "Sinh viên": return 0.2m;
-                case "Học sinh": return 0.3m;
-                case "Miễn phí": return 1.0m;
-                // Người lớn
-                default: return 0.0m;
-            }
-        }
+        //// tinh he so giam gia theo loai nguoi dung
+        //private decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
+        //{
+        //    switch (loaiVe)
+        //    {
+        //        case "Sinh viên": return 0.2m;
+        //        case "Học sinh": return 0.3m;
+        //        case "Miễn phí": return 1.0m;
+        //        // Người lớn
+        //        default: return 0.0m;
+        //    }
+        //}
 
 
         private void TinhTongTien()
@@ -148,7 +148,7 @@ namespace QuanLyRapChieuPhim
 
             foreach (var seat in selectedSeats)
             {
-                decimal heSoGiam = GetHeSoGiamGiaTheoLoai(seat.LoaiVe);
+                decimal heSoGiam = bus.GetHeSoGiamGiaTheoLoai(seat.LoaiVe);
                 tongTien += giaGoc * (1 - heSoGiam);
             }
 
@@ -162,6 +162,7 @@ namespace QuanLyRapChieuPhim
             if (giamGia > tongTien)
                 giamGia = tongTien;
 
+            txtTongTien.Text = tongTien.ToString("N0");
             txtCanTra.Text = (tongTien - giamGia).ToString("N0");
         }
 
@@ -208,6 +209,12 @@ namespace QuanLyRapChieuPhim
                         nudDiemCongThem.Value = 0;
                         nudDiemCongThem.Enabled = true;
 
+                        // Thiết lập điểm muốn dùng, tối đa là điểm tich lũy hiện có
+                        nudDiemMuonDung.Minimum = 0;
+                        nudDiemMuonDung.Maximum = customer.LoyaltyPoints; // max là điểm tích lũy
+                        nudDiemMuonDung.Value = 0;
+                        nudDiemMuonDung.Enabled = true;
+
                         // Cho phép sử dụng điểm tích lũy
                         btnSuDungDiem.Enabled = true; 
 
@@ -221,6 +228,24 @@ namespace QuanLyRapChieuPhim
                     chkThanhVien.Checked = false; 
                 }
             }
+            else             
+            {
+                // Nếu bỏ chọn, reset thông tin thành viên
+                txtName.Text = "";
+                // Cho phép chỉnh sửa lại tên
+                txtName.Enabled = true; 
+                txtDiem.Text = "0";
+                nudDiemCongThem.Value = 0;
+                nudDiemCongThem.Enabled = false;
+                nudDiemMuonDung.Value = 0;
+                nudDiemMuonDung.Enabled = false;
+                btnSuDungDiem.Enabled = false;
+                // reset giảm giá
+                txtGiamGia.Text = "0"; 
+                TinhTongTien();
+                // Reset currentUserID
+                currentUserID = -1;
+            }
         }
 
         private void btnSuDungDiem_Click(object sender, EventArgs e)
@@ -231,19 +256,62 @@ namespace QuanLyRapChieuPhim
                 return;
             }
 
+            // Điểm tích lũy hiện có
             int diemTichLuy = int.Parse(txtDiem.Text);
+            // Điểm cộng thêm
             int diemCongThem = (int)nudDiemCongThem.Value;
-            int tongDiem = diemTichLuy + diemCongThem;
-            int giamGia = tongDiem * 1000;
+            // Điểm tích lũy muốn dùng
+            int diemMuonDung = (int)nudDiemMuonDung.Value;
 
-            txtGiamGia.Text = giamGia.ToString("N0");
+            if (diemMuonDung > diemTichLuy)
+            {
+                MessageBox.Show("Số điểm muốn dùng không được lớn hơn điểm tích lũy hiện có.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // tính tổng điểm dùng (điểm muốn dùng + điểm cộng thêm)
+            int tongDiemDung = diemMuonDung + diemCongThem;
+
+            // Tính tổng tiền vé hiện tại (trước khi áp dụng điểm giảm)
+            decimal giaGoc = selectedShowtime.TicketPrice;
+            decimal tongTienVe = 0;
+            foreach (var seat in selectedSeats)
+            {
+                decimal heSoGiam = bus.GetHeSoGiamGiaTheoLoai(seat.LoaiVe);
+                tongTienVe += giaGoc * (1 - heSoGiam);
+            }
+
+            // Giới hạn giảm giá tối đa 50% tổng tiền vé
+            decimal maxGiamGia = tongTienVe * 0.5m;
+
+            decimal tienGiam = tongDiemDung * 1000m;
+
+            if (tienGiam > maxGiamGia)
+            {
+                tienGiam = maxGiamGia;
+
+                // Nếu muốn, có thể tính lại số điểm dùng tương ứng (để trừ điểm đúng)
+                tongDiemDung = (int)(tienGiam / 1000m);
+            }
+
+            // Cập nhật tiền giảm giá vào txtGiamGia (đơn vị VNĐ, format có dấu phẩy)
+
+            txtGiamGia.Text = tienGiam.ToString("N0");
 
             // Cập nhật tổng tiền sau khi áp dụng điểm
             TinhTongTien();
-                        
+
+            // Cập nhật điểm tích lũy còn lại
+            int diemConLai = diemTichLuy - diemMuonDung;
+
+            // cập nhật db và UI
             CustomerBUS customerBUS = new CustomerBUS();
             customerBUS.UpdateLoyaltyPoints(currentUserID, 0);
 
+            txtDiem.Text = diemConLai.ToString();
+
+            // disable các control liên quan đến điểm
+            nudDiemMuonDung.Enabled = false;
             nudDiemCongThem.Enabled = false;
             btnSuDungDiem.Enabled = false;
 
@@ -308,8 +376,31 @@ namespace QuanLyRapChieuPhim
             {
                 decimal tongTienVe = decimal.Parse(txtCanTra.Text.Replace(",", ""));
 
+                InvoiceInfo invoice = new InvoiceInfo
+                {
+                    BookingID = bookingID,
+                    MovieTitle = lblPhim.Text,
+                    ShowtimeID = selectedShowtime.ShowtimeID, // Lấy ID suất chiếu
+                    SeatCodes = selectedSeats.Select(s =>
+                    {
+                        var btn = pnlSoDoGhe.Controls.OfType<Button>()
+                            .FirstOrDefault(b => (int)b.Tag == s.SeatID);
+                        return btn != null ? btn.Text : "";
+                    }).ToList(),
+                    TicketTotal = selectedShowtime.TicketPrice * selectedSeats.Count, // Tổng tiền vé
+                    ComboTotal = 0, // Combo chưa chọn ở FormBooking
+                    TotalAmount = tongTienVe, // Tổng cộng
+                    PointsUsed = string.IsNullOrEmpty(txtGiamGia.Text) ? 0 : int.Parse(txtGiamGia.Text.Replace(",", "")), // Nếu giảm giá = điểm
+                    PaymentMethod = null, // Chưa chọn ở bước này
+                    BookingDate = DateTime.Now,
+                    CustomerID = currentUserID > 0 ? currentUserID : 1
 
-                FormBapNuoc fCombo = new FormBapNuoc(bookingID, tongTienVe, selectedSeats);
+                };
+
+
+                // Truyền InvoiceInfo sang FormBapNuoc
+                FormBapNuoc fCombo = new FormBapNuoc(invoice, selectedSeats);
+                //FormBapNuoc fCombo = new FormBapNuoc(bookingID, tongTienVe, selectedSeats);
                 // Sự kiện khi FormBapNuoc đóng -> load lại ghế đã chọn
                 fCombo.FormClosed += (s, args) =>
                 {

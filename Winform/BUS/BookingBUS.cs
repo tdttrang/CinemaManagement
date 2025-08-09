@@ -14,7 +14,7 @@ namespace BUS
             // Lấy danh sách phim từ DAL
             return movieDAL.GetMovies();
         }
-        
+
         public List<int> GetBookedSeats(int showtimeID)
         {
             // Lấy danh sách ghế đã đặt cho suất chiếu
@@ -48,7 +48,7 @@ namespace BUS
             return bookingDAL.SaveBooking(booking, seatData, out error);
         }
 
-        private decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
+        public decimal GetHeSoGiamGiaTheoLoai(string loaiVe)
         {
             switch (loaiVe)
             {
@@ -65,6 +65,11 @@ namespace BUS
             return bookingDAL.UpdateBookingStatus(bookingID, newStatus);
         }
 
+        public bool UpdateBookingStatusAndTotal(int bookingID, string newStatus, decimal totalAmount)
+        {
+            // Gọi DAL để cập nhật trạng thái và tổng tiền đặt vé
+            return bookingDAL.UpdateBookingStatusAndTotal(bookingID, newStatus, totalAmount);
 
+        }
     }
 }

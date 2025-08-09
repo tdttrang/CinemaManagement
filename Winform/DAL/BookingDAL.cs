@@ -111,6 +111,26 @@ namespace DAL
             }
         }
 
+        public bool UpdateBookingStatusAndTotal(int bookingID, string newStatus, decimal totalAmount)
+        {
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                string query = @"
+                    UPDATE Bookings
+                    SET BookingStatus = @NewStatus,
+                        TotalAmount = @TotalAmount
+                    WHERE BookingID = @BookingID";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@NewStatus", newStatus);
+                cmd.Parameters.AddWithValue("@TotalAmount", totalAmount);
+                cmd.Parameters.AddWithValue("@BookingID", bookingID);
+                conn.Open();
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
+
+
+
     }
 
 }

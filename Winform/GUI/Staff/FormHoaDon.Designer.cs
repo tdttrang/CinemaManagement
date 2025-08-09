@@ -41,15 +41,15 @@
             this.lblNgayText = new System.Windows.Forms.Label();
             this.btnXuatPDF = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.lblTenPhim = new System.Windows.Forms.Label();
-            this.lblGheDaDat = new System.Windows.Forms.Label();
-            this.lblCombo = new System.Windows.Forms.Label();
-            this.lblTienCombo = new System.Windows.Forms.Label();
-            this.lblTienVe = new System.Windows.Forms.Label();
-            this.lblTongTien = new System.Windows.Forms.Label();
-            this.lblDiemDaDung = new System.Windows.Forms.Label();
-            this.lblPhuongThucThanhToan = new System.Windows.Forms.Label();
             this.lblNgayDatVe = new System.Windows.Forms.Label();
+            this.lblPhuongThucThanhToan = new System.Windows.Forms.Label();
+            this.lblDiemDaDung = new System.Windows.Forms.Label();
+            this.lblTongTien = new System.Windows.Forms.Label();
+            this.lblTienVe = new System.Windows.Forms.Label();
+            this.lblTienCombo = new System.Windows.Forms.Label();
+            this.lblCombo = new System.Windows.Forms.Label();
+            this.lblGheDaDat = new System.Windows.Forms.Label();
+            this.lblTenPhim = new System.Windows.Forms.Label();
             this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -58,7 +58,7 @@
             this.lblTenRap.AutoSize = true;
             this.lblTenRap.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenRap.ForeColor = System.Drawing.Color.DarkOrange;
-            this.lblTenRap.Location = new System.Drawing.Point(139, 36);
+            this.lblTenRap.Location = new System.Drawing.Point(115, 35);
             this.lblTenRap.Name = "lblTenRap";
             this.lblTenRap.Size = new System.Drawing.Size(211, 28);
             this.lblTenRap.TabIndex = 0;
@@ -69,7 +69,7 @@
             // 
             this.lblTieuDe.AutoSize = true;
             this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDe.Location = new System.Drawing.Point(104, 64);
+            this.lblTieuDe.Location = new System.Drawing.Point(77, 67);
             this.lblTieuDe.Name = "lblTieuDe";
             this.lblTieuDe.Size = new System.Drawing.Size(282, 31);
             this.lblTieuDe.TabIndex = 1;
@@ -160,7 +160,7 @@
             // 
             this.btnXuatPDF.BackColor = System.Drawing.Color.DarkOrange;
             this.btnXuatPDF.Font = new System.Drawing.Font("Segoe UI Semibold", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnXuatPDF.Location = new System.Drawing.Point(334, 501);
+            this.btnXuatPDF.Location = new System.Drawing.Point(272, 496);
             this.btnXuatPDF.Name = "btnXuatPDF";
             this.btnXuatPDF.Size = new System.Drawing.Size(134, 51);
             this.btnXuatPDF.TabIndex = 11;
@@ -170,7 +170,7 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.SeaShell;
+            this.panel1.BackColor = System.Drawing.Color.MistyRose;
             this.panel1.Controls.Add(this.lblNgayDatVe);
             this.panel1.Controls.Add(this.lblPhuongThucThanhToan);
             this.panel1.Controls.Add(this.lblDiemDaDung);
@@ -191,104 +191,106 @@
             this.panel1.Controls.Add(this.lblTienVeText);
             this.panel1.Location = new System.Drawing.Point(27, 126);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(423, 334);
+            this.panel1.Size = new System.Drawing.Size(379, 334);
             this.panel1.TabIndex = 12;
             // 
-            // lblTenPhim
+            // lblNgayDatVe
             // 
-            this.lblTenPhim.AutoSize = true;
-            this.lblTenPhim.Location = new System.Drawing.Point(119, 22);
-            this.lblTenPhim.Name = "lblTenPhim";
-            this.lblTenPhim.Size = new System.Drawing.Size(90, 22);
-            this.lblTenPhim.TabIndex = 11;
-            this.lblTenPhim.Text = "Tên phim:";
-            // 
-            // lblGheDaDat
-            // 
-            this.lblGheDaDat.AutoSize = true;
-            this.lblGheDaDat.Location = new System.Drawing.Point(133, 53);
-            this.lblGheDaDat.Name = "lblGheDaDat";
-            this.lblGheDaDat.Size = new System.Drawing.Size(104, 22);
-            this.lblGheDaDat.TabIndex = 12;
-            this.lblGheDaDat.Text = "Ghế đã đặt:";
-            // 
-            // lblCombo
-            // 
-            this.lblCombo.AutoSize = true;
-            this.lblCombo.Location = new System.Drawing.Point(101, 83);
-            this.lblCombo.Name = "lblCombo";
-            this.lblCombo.Size = new System.Drawing.Size(72, 22);
-            this.lblCombo.TabIndex = 13;
-            this.lblCombo.Text = "Combo:";
-            // 
-            // lblTienCombo
-            // 
-            this.lblTienCombo.AutoSize = true;
-            this.lblTienCombo.Location = new System.Drawing.Point(138, 115);
-            this.lblTienCombo.Name = "lblTienCombo";
-            this.lblTienCombo.Size = new System.Drawing.Size(109, 22);
-            this.lblTienCombo.TabIndex = 14;
-            this.lblTienCombo.Text = "Tiền combo:";
-            // 
-            // lblTienVe
-            // 
-            this.lblTienVe.AutoSize = true;
-            this.lblTienVe.Location = new System.Drawing.Point(104, 148);
-            this.lblTienVe.Name = "lblTienVe";
-            this.lblTienVe.Size = new System.Drawing.Size(75, 22);
-            this.lblTienVe.TabIndex = 15;
-            this.lblTienVe.Text = "Tiền vé:";
-            // 
-            // lblTongTien
-            // 
-            this.lblTongTien.AutoSize = true;
-            this.lblTongTien.Location = new System.Drawing.Point(120, 179);
-            this.lblTongTien.Name = "lblTongTien";
-            this.lblTongTien.Size = new System.Drawing.Size(91, 22);
-            this.lblTongTien.TabIndex = 16;
-            this.lblTongTien.Text = "Tổng tiền:";
-            // 
-            // lblDiemDaDung
-            // 
-            this.lblDiemDaDung.AutoSize = true;
-            this.lblDiemDaDung.Location = new System.Drawing.Point(155, 211);
-            this.lblDiemDaDung.Name = "lblDiemDaDung";
-            this.lblDiemDaDung.Size = new System.Drawing.Size(126, 22);
-            this.lblDiemDaDung.TabIndex = 17;
-            this.lblDiemDaDung.Text = "Điểm đã dùng:";
+            this.lblNgayDatVe.AutoSize = true;
+            this.lblNgayDatVe.Location = new System.Drawing.Point(129, 276);
+            this.lblNgayDatVe.Name = "lblNgayDatVe";
+            this.lblNgayDatVe.Size = new System.Drawing.Size(111, 22);
+            this.lblNgayDatVe.TabIndex = 19;
+            this.lblNgayDatVe.Text = "Ngày đặt vé:";
             // 
             // lblPhuongThucThanhToan
             // 
             this.lblPhuongThucThanhToan.AutoSize = true;
-            this.lblPhuongThucThanhToan.Location = new System.Drawing.Point(235, 242);
+            this.lblPhuongThucThanhToan.Location = new System.Drawing.Point(224, 243);
             this.lblPhuongThucThanhToan.Name = "lblPhuongThucThanhToan";
             this.lblPhuongThucThanhToan.Size = new System.Drawing.Size(102, 22);
             this.lblPhuongThucThanhToan.TabIndex = 18;
             this.lblPhuongThucThanhToan.Text = "Phương thứ";
             // 
-            // lblNgayDatVe
+            // lblDiemDaDung
             // 
-            this.lblNgayDatVe.AutoSize = true;
-            this.lblNgayDatVe.Location = new System.Drawing.Point(140, 275);
-            this.lblNgayDatVe.Name = "lblNgayDatVe";
-            this.lblNgayDatVe.Size = new System.Drawing.Size(111, 22);
-            this.lblNgayDatVe.TabIndex = 19;
-            this.lblNgayDatVe.Text = "Ngày đặt vé:";
+            this.lblDiemDaDung.AutoSize = true;
+            this.lblDiemDaDung.Location = new System.Drawing.Point(143, 212);
+            this.lblDiemDaDung.Name = "lblDiemDaDung";
+            this.lblDiemDaDung.Size = new System.Drawing.Size(126, 22);
+            this.lblDiemDaDung.TabIndex = 17;
+            this.lblDiemDaDung.Text = "Điểm đã dùng:";
+            // 
+            // lblTongTien
+            // 
+            this.lblTongTien.AutoSize = true;
+            this.lblTongTien.Location = new System.Drawing.Point(107, 179);
+            this.lblTongTien.Name = "lblTongTien";
+            this.lblTongTien.Size = new System.Drawing.Size(91, 22);
+            this.lblTongTien.TabIndex = 16;
+            this.lblTongTien.Text = "Tổng tiền:";
+            // 
+            // lblTienVe
+            // 
+            this.lblTienVe.AutoSize = true;
+            this.lblTienVe.Location = new System.Drawing.Point(92, 148);
+            this.lblTienVe.Name = "lblTienVe";
+            this.lblTienVe.Size = new System.Drawing.Size(75, 22);
+            this.lblTienVe.TabIndex = 15;
+            this.lblTienVe.Text = "Tiền vé:";
+            // 
+            // lblTienCombo
+            // 
+            this.lblTienCombo.AutoSize = true;
+            this.lblTienCombo.Location = new System.Drawing.Point(125, 115);
+            this.lblTienCombo.Name = "lblTienCombo";
+            this.lblTienCombo.Size = new System.Drawing.Size(109, 22);
+            this.lblTienCombo.TabIndex = 14;
+            this.lblTienCombo.Text = "Tiền combo:";
+            // 
+            // lblCombo
+            // 
+            this.lblCombo.AutoSize = true;
+            this.lblCombo.Location = new System.Drawing.Point(89, 84);
+            this.lblCombo.Name = "lblCombo";
+            this.lblCombo.Size = new System.Drawing.Size(72, 22);
+            this.lblCombo.TabIndex = 13;
+            this.lblCombo.Text = "Combo:";
+            // 
+            // lblGheDaDat
+            // 
+            this.lblGheDaDat.AutoSize = true;
+            this.lblGheDaDat.Location = new System.Drawing.Point(123, 54);
+            this.lblGheDaDat.Name = "lblGheDaDat";
+            this.lblGheDaDat.Size = new System.Drawing.Size(104, 22);
+            this.lblGheDaDat.TabIndex = 12;
+            this.lblGheDaDat.Text = "Ghế đã đặt:";
+            // 
+            // lblTenPhim
+            // 
+            this.lblTenPhim.AutoSize = true;
+            this.lblTenPhim.Location = new System.Drawing.Point(108, 22);
+            this.lblTenPhim.Name = "lblTenPhim";
+            this.lblTenPhim.Size = new System.Drawing.Size(90, 22);
+            this.lblTenPhim.TabIndex = 11;
+            this.lblTenPhim.Text = "Tên phim:";
             // 
             // FormHoaDon
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Linen;
-            this.ClientSize = new System.Drawing.Size(492, 587);
+            this.ClientSize = new System.Drawing.Size(438, 587);
             this.Controls.Add(this.btnXuatPDF);
             this.Controls.Add(this.lblTieuDe);
             this.Controls.Add(this.lblTenRap);
             this.Controls.Add(this.panel1);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "FormHoaDon";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Chi tiết hóa đơn";
+            this.Load += new System.EventHandler(this.FormHoaDon_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.ResumeLayout(false);

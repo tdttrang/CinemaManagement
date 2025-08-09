@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace DTO
 {
@@ -198,5 +199,24 @@ namespace DTO
         public DateTime ShowtimeDate { get; set; }
         public TimeSpan ShowtimeTime { get; set; }
         public decimal TicketPrice { get; set; }
+    }
+
+    // DTO luu thong tin de hien thi tren hoa don
+    public class InvoiceInfo
+    {
+        public int BookingID { get; set; }
+        public string MovieTitle { get; set; }            // ten phim
+        public int ShowtimeID { get; set; }               // id suat chieu neu can
+        public List<string> SeatCodes { get; set; }       // danh sach ma ghe dang "A1" "B5"...
+        public List<(string ComboName, int Quantity, decimal Price)> Combos { get; set; } // combo, sl, gia
+        public decimal ComboTotal { get; set; }           // tong tien combo
+        public decimal TicketTotal { get; set; }          // tong tien ve
+        public decimal TotalAmount { get; set; }          // tong tien sau giam, tong cong
+        public int PointsUsed { get; set; }               // diem da dung
+        public string PaymentMethod { get; set; }         // phuong thuc thanh toan
+        public DateTime BookingDate { get; set; }         // ngay gio dat ve
+        public int CustomerID { get; set; }
+
+        public string CinemaName { get; set; } = "Mega Cinema Saigon"; // mac dinh
     }
 }

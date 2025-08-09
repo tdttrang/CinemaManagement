@@ -19,14 +19,30 @@ namespace QuanLyRapChieuPhim
         private int bookingID;
         private decimal tienVe;
         private List<(int seatID, string LoaiVe)> selectedSeats;
+        private InvoiceInfo invoiceInfo;
+        //public FormBapNuoc(int bookingID, decimal tienVe, List<(int SeatID, string LoaiVe)> selectedSeats)
+        //{
+        //    InitializeComponent();
+        //    this.bookingID = bookingID;
+        //    this.tienVe = tienVe;
+        //    this.selectedSeats = selectedSeats;
+        //    //txtTienVe.Text = tienVe.ToString("N0");
+        //}
 
-        public FormBapNuoc(int bookingID, decimal tienVe, List<(int SeatID, string LoaiVe)> selectedSeats)
+        //public FormBapNuoc(InvoiceInfo invoice, List<(int SeatID, string LoaiVe)> seats)
+        //{
+        //    InitializeComponent();
+        //    invoiceInfo = info; // Lưu lại thông tin đã có từ FormBooking
+        //    // có thể dùng invoice.BookingID, invoice.Total, v.v. ở đây
+        //}
+
+        public FormBapNuoc(InvoiceInfo info, List<(int SeatID, string LoaiVe)> seats)
         {
             InitializeComponent();
-            this.bookingID = bookingID;
-            this.tienVe = tienVe;
-            this.selectedSeats = selectedSeats;
-            //txtTienVe.Text = tienVe.ToString("N0");
+            invoiceInfo = info;
+            selectedSeats = seats;
+            // gan gia tri tien ve tu invoicinfo
+            tienVe = invoiceInfo.TotalAmount;
         }
 
         private void FormBapNuoc_Load(object sender, EventArgs e)
@@ -44,6 +60,7 @@ namespace QuanLyRapChieuPhim
                 giaLabels[i].Text = combos[i].Price.ToString("N0") + " VNĐ";
             }
 
+            //txtTienVe.Text = tienVe.ToString("N0");
             txtTienVe.Text = tienVe.ToString("N0");
             txtCombo.Text = "0";
             txtTongTien.Text = tienVe.ToString("N0");
@@ -122,33 +139,91 @@ namespace QuanLyRapChieuPhim
 
         private void btnTiepTuc_Click_1(object sender, EventArgs e)
         {
-            // Lấy danh sách combo từ database
+            //// Lấy danh sách combo từ database
+            //var combos = new ComboBUS().GetAllCombos();
+            //// Lấy số lượng combo từ các textbox
+            //var qtyBoxes = new[] { textBox1, textBox2, textBox3, textBox4, textBox5, textBox6 };
+
+            //// tạo danh sách order combo
+            //List<OrderCombo> orderCombos = new List<OrderCombo>();
+
+            //// lặp qua các combo và số lượng tương ứng đã nhập
+            //for (int i = 0; i < Math.Min(combos.Count, qtyBoxes.Length); i++)
+            //{
+            //    if (int.TryParse(qtyBoxes[i].Text, out int qty) && qty > 0)
+            //    {
+            //        orderCombos.Add(new OrderCombo
+            //        {
+            //            BookingID = bookingID,
+            //            ComboID = combos[i].ComboID,
+            //            Quantity = qty,
+            //            PriceAtPurchase = combos[i].Price
+            //        });
+            //    }
+            //}
+
+            //string error;
+            //decimal tienCombo = 0;
+
+            //// Nếu có chọn combo thì lưu lại và kiểm tra lỗi
+            //if (orderCombos.Count > 0)
+            //{
+            //    if (!new OrderComboBUS().SaveOrderCombos(orderCombos, out error))
+            //    {
+            //        MessageBox.Show("Lỗi: " + error, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //        return;
+            //    }
+
+            //    tienCombo = orderCombos.Sum(c => c.Quantity * c.PriceAtPurchase);
+            //    txtCombo.Text = tienCombo.ToString("N0");
+            //    txtTongTien.Text = (tienVe + tienCombo).ToString("N0");
+
+            //    MessageBox.Show("Đặt combo thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //else
+            //{
+            //    txtCombo.Text = "0";
+            //    txtTongTien.Text = tienVe.ToString("N0");
+            //}
+
+            //// Mở form thanh toán và ẩn form hiện tại
+            ////FormThanhToan fThanhToan = new FormThanhToan(bookingID, tienVe + tienCombo, selectedSeats);
+            ////this.Hide();
+            ////fThanhToan.ShowDialog();
+            //// vi du o FormBooking khi mo FormThanhToan:
+            //var formTT = new FormThanhToan(bookingID, tienVe+tienCombo, selectedSeats);
+            //formTT.InvoiceInfo = invoiceInfoFromBooking; // neu ban da hop nhat duoc truoc do
+            //formTT.Show();
+
+            //this.Close();
+
             var combos = new ComboBUS().GetAllCombos();
-            // Lấy số lượng combo từ các textbox
             var qtyBoxes = new[] { textBox1, textBox2, textBox3, textBox4, textBox5, textBox6 };
 
-            // tạo danh sách order combo
             List<OrderCombo> orderCombos = new List<OrderCombo>();
+            List<(string ComboName, int Quantity, decimal Price)> selectedCombos =
+                new List<(string ComboName, int Quantity, decimal Price)>();
 
-            // lặp qua các combo và số lượng tương ứng đã nhập
             for (int i = 0; i < Math.Min(combos.Count, qtyBoxes.Length); i++)
             {
                 if (int.TryParse(qtyBoxes[i].Text, out int qty) && qty > 0)
                 {
                     orderCombos.Add(new OrderCombo
                     {
-                        BookingID = bookingID,
+                        BookingID = invoiceInfo.BookingID,
                         ComboID = combos[i].ComboID,
                         Quantity = qty,
                         PriceAtPurchase = combos[i].Price
                     });
+
+                    // Để hiển thị trên hóa đơn
+                    selectedCombos.Add((combos[i].ComboName, qty, combos[i].Price));
                 }
             }
 
             string error;
             decimal tienCombo = 0;
 
-            // Nếu có chọn combo thì lưu lại và kiểm tra lỗi
             if (orderCombos.Count > 0)
             {
                 if (!new OrderComboBUS().SaveOrderCombos(orderCombos, out error))
@@ -159,21 +234,31 @@ namespace QuanLyRapChieuPhim
 
                 tienCombo = orderCombos.Sum(c => c.Quantity * c.PriceAtPurchase);
                 txtCombo.Text = tienCombo.ToString("N0");
-                txtTongTien.Text = (tienVe + tienCombo).ToString("N0");
+                txtTongTien.Text = (invoiceInfo.TicketTotal + tienCombo).ToString("N0");
 
                 MessageBox.Show("Đặt combo thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
                 txtCombo.Text = "0";
-                txtTongTien.Text = tienVe.ToString("N0");
+                txtTongTien.Text = invoiceInfo.TicketTotal.ToString("N0");
             }
 
-            // Mở form thanh toán và ẩn form hiện tại
-            FormThanhToan fThanhToan = new FormThanhToan(bookingID, tienVe + tienCombo, selectedSeats);
+            // Cập nhật invoiceInfo
+            invoiceInfo.ComboTotal = tienCombo;
+            invoiceInfo.TotalAmount = tienVe + tienCombo; // Cập nhật đúng tổng tiền
+            invoiceInfo.Combos = selectedCombos;
+
+
+            FormThanhToan fThanhToan = new FormThanhToan(invoiceInfo, selectedSeats);
             this.Hide();
             fThanhToan.ShowDialog();
             this.Close();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

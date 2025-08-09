@@ -71,10 +71,12 @@
             this.sinhViênToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.họcSinhToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.miễnPhíToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.nudDiemMuonDung = new System.Windows.Forms.NumericUpDown();
             this.groupBox1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).BeginInit();
             this.contextMenuLoaiVe.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudDiemMuonDung)).BeginInit();
             this.SuspendLayout();
             // 
             // pnlSoDoGhe
@@ -223,25 +225,25 @@
             // 
             // txtName
             // 
-            this.txtName.Location = new System.Drawing.Point(406, 554);
+            this.txtName.Location = new System.Drawing.Point(398, 554);
             this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(276, 28);
+            this.txtName.Size = new System.Drawing.Size(284, 28);
             this.txtName.TabIndex = 15;
             // 
             // txtDiem
             // 
-            this.txtDiem.Location = new System.Drawing.Point(406, 593);
+            this.txtDiem.Location = new System.Drawing.Point(398, 593);
             this.txtDiem.Name = "txtDiem";
             this.txtDiem.ReadOnly = true;
-            this.txtDiem.Size = new System.Drawing.Size(116, 28);
+            this.txtDiem.Size = new System.Drawing.Size(99, 28);
             this.txtDiem.TabIndex = 16;
             // 
             // btnSuDungDiem
             // 
             this.btnSuDungDiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSuDungDiem.Location = new System.Drawing.Point(556, 593);
+            this.btnSuDungDiem.Location = new System.Drawing.Point(589, 593);
             this.btnSuDungDiem.Name = "btnSuDungDiem";
-            this.btnSuDungDiem.Size = new System.Drawing.Size(126, 28);
+            this.btnSuDungDiem.Size = new System.Drawing.Size(93, 28);
             this.btnSuDungDiem.TabIndex = 17;
             this.btnSuDungDiem.Text = "Sử dụng";
             this.btnSuDungDiem.UseVisualStyleBackColor = true;
@@ -443,14 +445,14 @@
             // 
             // nudDiemCongThem
             // 
-            this.nudDiemCongThem.Location = new System.Drawing.Point(406, 631);
+            this.nudDiemCongThem.Location = new System.Drawing.Point(398, 631);
             this.nudDiemCongThem.Maximum = new decimal(new int[] {
             10,
             0,
             0,
             0});
             this.nudDiemCongThem.Name = "nudDiemCongThem";
-            this.nudDiemCongThem.Size = new System.Drawing.Size(116, 28);
+            this.nudDiemCongThem.Size = new System.Drawing.Size(99, 28);
             this.nudDiemCongThem.TabIndex = 40;
             // 
             // contextMenuLoaiVe
@@ -489,12 +491,20 @@
             this.miễnPhíToolStripMenuItem.Size = new System.Drawing.Size(145, 24);
             this.miễnPhíToolStripMenuItem.Text = "Miễn phí";
             // 
+            // nudDiemMuonDung
+            // 
+            this.nudDiemMuonDung.Location = new System.Drawing.Point(503, 593);
+            this.nudDiemMuonDung.Name = "nudDiemMuonDung";
+            this.nudDiemMuonDung.Size = new System.Drawing.Size(80, 28);
+            this.nudDiemMuonDung.TabIndex = 41;
+            // 
             // FormBooking
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 22F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Linen;
             this.ClientSize = new System.Drawing.Size(1285, 699);
+            this.Controls.Add(this.nudDiemMuonDung);
             this.Controls.Add(this.nudDiemCongThem);
             this.Controls.Add(this.btnBack);
             this.Controls.Add(this.lblRoom);
@@ -535,6 +545,7 @@
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudDiemCongThem)).EndInit();
             this.contextMenuLoaiVe.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.nudDiemMuonDung)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -584,5 +595,6 @@
         private System.Windows.Forms.ToolStripMenuItem sinhViênToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem họcSinhToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem miễnPhíToolStripMenuItem;
+        private System.Windows.Forms.NumericUpDown nudDiemMuonDung;
     }
 }
