@@ -33,6 +33,17 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="LiveCharts, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.0.9.7\lib\net45\LiveCharts.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts.WinForms, Version=0.9.7.1, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.WinForms.0.9.7.1\lib\net45\LiveCharts.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts.Wpf, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.Wpf.0.9.7\lib\net45\LiveCharts.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
     <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
       <HintPath>..\packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
     </Reference>
@@ -55,6 +66,8 @@
       <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xaml" />
     <Reference Include="System.Design" />
     <Reference Include="System.Management" />
     <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
@@ -78,11 +91,80 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="WindowsBase" />
+    <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Login-Register\FormLogin.cs" />
+    <Compile Include="Admin\Form_AdminDashboard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Admin\Form_AdminDashboard.Designer.cs">
+      <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UcBookingTicketManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UcBookingTicketManagement.Designer.cs">
+      <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcCinemaRoomManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcCinemaRoomManagement.Designer.cs">
+      <DependentUpon>UcCinemaRoomManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcDashboardOverview.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcDashboardOverview.Designer.cs">
+      <DependentUpon>UcDashboardOverview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcMovieManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcMovieManagement.Designer.cs">
+      <DependentUpon>UcMovieManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcProductComboManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcProductComboManagement.Designer.cs">
+      <DependentUpon>UcProductComboManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcPromotionManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcPromotionManagement.Designer.cs">
+      <DependentUpon>UcPromotionManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcReports.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcReports.Designer.cs">
+      <DependentUpon>UcReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcShowtimeManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcShowtimeManagement.Designer.cs">
+      <DependentUpon>UcShowtimeManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcUserManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Admin\UserControls\UcUserManagement.Designer.cs">
+      <DependentUpon>UcUserManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login-Register\FormLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Login-Register\FormLogin.Designer.cs">
       <DependentUpon>FormLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Login-Register\FormRegister.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Login-Register\FormRegister.Designer.cs">
+      <DependentUpon>FormRegister.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -128,8 +210,41 @@
     <Compile Include="Staff\FormThanhToan.Designer.cs">
       <DependentUpon>FormThanhToan.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="Admin\Form_AdminDashboard.resx">
+      <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UcBookingTicketManagement.resx">
+      <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcCinemaRoomManagement.resx">
+      <DependentUpon>UcCinemaRoomManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcDashboardOverview.resx">
+      <DependentUpon>UcDashboardOverview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcMovieManagement.resx">
+      <DependentUpon>UcMovieManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcProductComboManagement.resx">
+      <DependentUpon>UcProductComboManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcPromotionManagement.resx">
+      <DependentUpon>UcPromotionManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcReports.resx">
+      <DependentUpon>UcReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcShowtimeManagement.resx">
+      <DependentUpon>UcShowtimeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Admin\UserControls\UcUserManagement.resx">
+      <DependentUpon>UcUserManagement.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Login-Register\FormLogin.resx">
       <DependentUpon>FormLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Login-Register\FormRegister.resx">
+      <DependentUpon>FormRegister.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -188,9 +303,14 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\user-286.png" />
+    <None Include="Resources\calendar_rm.png" />
+    <None Include="Resources\showtimes_rm.png" />
+    <None Include="Resources\cus_rm.png" />
+    <None Include="Resources\ticket_rm.png" />
+    <None Include="Resources\order_rm.png" />
+    <None Include="Resources\tải xuống.png" />
+    <None Include="Resources\value.jpg" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Admin\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

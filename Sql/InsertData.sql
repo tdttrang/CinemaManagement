@@ -62,7 +62,11 @@ VALUES
 (N'Deadpool & Wolverine', N'Shawn Levy',  N'Ryan Reynolds, Hugh Jackman',             N'Action, Comedy',  127, '2024-07-26', N'Wolverine…',    N'https://…/dpwl_poster.jpg',       N'https://…/dpwl_trailer.mp4',       N'R'),
 (N'Kingdom of the Planet of the Apes', N'Wes Ball', N'Owen Teague, Freya Allan',          N'Sci-Fi, Action', 145, '2024-05-10', N'Generations…',  N'https://…/apes_poster.jpg',      N'https://…/apes_trailer.mp4',      N'PG-13'),
 (N'IF',                N'John Krasinski', N'Ryan Reynolds, Cailey Fleming',      N'Comedy, Fantasy', 104, '2024-05-17', N'A young girl…', N'https://…/if_poster.jpg',        N'https://…/if_trailer.mp4',        N'PG'),
-(N'Furiosa: A Mad Max Saga', N'George Miller', N'Anya Taylor-Joy, Chris Hemsworth', N'Action, Sci-Fi', 148, '2024-05-24', N'The origin story…', N'https://…/furiosa_poster.jpg', N'https://…/furiosa_trailer.mp4', N'R');
+(N'Furiosa: A Mad Max Saga', N'George Miller', N'Anya Taylor-Joy, Chris Hemsworth', N'Action, Sci-Fi', 148, '2024-05-24', N'The origin story…', N'https://…/furiosa_poster.jpg', N'https://…/furiosa_trailer.mp4', N'R'),
+(N'Guardians of the Galaxy Vol. 3', N'James Gunn', N'Chris Pratt, Zoe Saldaña, Dave Bautista', N'Sci-Fi, Action, Comedy', 150, '2023-05-05', N'The Guardians embark on a new mission to save Rocket.', N'https://example.com/gotg3_poster.jpg', N'https://example.com/gotg3_trailer.mp4', N'PG-13'),
+(N'Oppenheimer', N'Christopher Nolan', N'Cillian Murphy, Emily Blunt, Matt Damon', N'Biographical, Drama', 180, '2023-07-21', N'The story of J. Robert Oppenheimer, the "father of the atomic bomb".', N'https://example.com/oppenheimer_poster.jpg', N'https://example.com/oppenheimer_trailer.mp4', N'R'),
+(N'Spider-Man: Across the Spider-Verse', N'Joaquim Dos Santos, Kemp Powers, Justin K. Thompson', N'Shameik Moore, Hailee Steinfeld, Oscar Isaac', N'Animation, Action, Sci-Fi', 140, '2023-06-02', N'Miles Morales returns for the next chapter of the Spider-Verse saga.', N'https://example.com/spiderman_atsv_poster.jpg', N'https://example.com/spiderman_atsv_trailer.mp4', N'PG'),
+(N'Barbie', N'Greta Gerwig', N'Margot Robbie, Ryan Gosling', N'Comedy, Fantasy', 114, '2023-07-21', N'Barbie and Ken explore the real world.', N'https://example.com/barbie_poster.jpg', N'https://example.com/barbie_trailer.mp4', N'PG-13');
 GO
 
 -- 5. Cinemas

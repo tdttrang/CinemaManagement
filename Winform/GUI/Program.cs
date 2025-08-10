@@ -1,4 +1,5 @@
-﻿using QuanLyRapChieuPhim;
+﻿using GUI.Admin;
+using QuanLyRapChieuPhim;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,8 +18,8 @@ namespace GUI
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            //Application.Run(new Login());
-            Application.Run(new FormFilterShowtime());
+            //Application.Run(new FormLogin());
+            Application.Run(new Form_AdminDashboard());
         }
     }
 }
