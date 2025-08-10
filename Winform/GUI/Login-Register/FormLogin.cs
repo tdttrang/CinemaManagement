@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using GUI.Login_Register;
 using GUI.Admin;
+using QuanLyRapChieuPhim;
 
 namespace GUI
 {
@@ -41,8 +42,9 @@ namespace GUI
                         this.Hide();
                         break;
                     case "Staff":
-                        MessageBox.Show("Đăng nhập thành công với vai trò Staff!", "Thông báo",
-                                       MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        FormFilterShowtime staffForm = new FormFilterShowtime();
+                        staffForm.Show();
+                        this.Hide();
                         break;
                     case "Customer":
                        // add board sau 
