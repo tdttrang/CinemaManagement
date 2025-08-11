@@ -66,6 +66,7 @@
       <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
     </Reference>
     <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xaml" />
     <Reference Include="System.Design" />
@@ -100,10 +101,10 @@
     <Compile Include="Admin\Form_AdminDashboard.Designer.cs">
       <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
     </Compile>
-    <Compile Include="Admin\UcBookingTicketManagement.cs">
+    <Compile Include="Admin\UserControls\UcBookingTicketManagement.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Admin\UcBookingTicketManagement.Designer.cs">
+    <Compile Include="Admin\UserControls\UcBookingTicketManagement.Designer.cs">
       <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
     </Compile>
     <Compile Include="Admin\UserControls\UcCinemaRoomManagement.cs">
@@ -213,7 +214,7 @@
     <EmbeddedResource Include="Admin\Form_AdminDashboard.resx">
       <DependentUpon>Form_AdminDashboard.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Admin\UcBookingTicketManagement.resx">
+    <EmbeddedResource Include="Admin\UserControls\UcBookingTicketManagement.resx">
       <DependentUpon>UcBookingTicketManagement.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Admin\UserControls\UcCinemaRoomManagement.resx">

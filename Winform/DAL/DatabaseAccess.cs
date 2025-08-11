@@ -1,8 +1,7 @@
 ﻿// DAL/DatabaseAccess.cs
 using System;
-using System.Data; // Cần thêm
+using System.Data; 
 using System.Data.SqlClient;
-// Không cần System.Security.Cryptography và System.Text ở đây nếu bạn băm mật khẩu ở BUS
 using DTO;
 
 namespace DAL
@@ -19,9 +18,7 @@ namespace DAL
 
     public class DatabaseAccess
     {
-        // Constructor (Nếu có)
-
-        public User Login(string username, byte[] hashedPassword) // <--- Thay đổi tham số từ string sang byte[]
+        public User Login(string username, byte[] hashedPassword) 
         {
             User user = null;
 
@@ -66,7 +63,7 @@ namespace DAL
             return user;
         }
 
-        public int Register(User u, byte[] hashedPassword) // <--- Thay đổi tham số từ string sang byte[]
+        public int Register(User u, byte[] hashedPassword) 
         {
             int newId = -1;
 
