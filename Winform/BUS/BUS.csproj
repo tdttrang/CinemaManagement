@@ -89,6 +89,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Admin\AdminUserService.cs" />
+    <Compile Include="Admin\MovieService.cs" />
     <Compile Include="AppliedPromotionBUS.cs" />
     <Compile Include="Admin\DashboardService.cs" />
     <Compile Include="BookingBUS.cs" />
