@@ -2,15 +2,8 @@
 {
     partial class UcBookingTicketManagement
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Component Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.panelMain = new System.Windows.Forms.Panel();
@@ -72,7 +61,7 @@
             // 
             this.lblCombos.AutoSize = true;
             this.lblCombos.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCombos.Location = new System.Drawing.Point(520, 10);
+            this.lblCombos.Location = new System.Drawing.Point(735, 10);
             this.lblCombos.Name = "lblCombos";
             this.lblCombos.Size = new System.Drawing.Size(87, 28);
             this.lblCombos.TabIndex = 3;
@@ -80,13 +69,16 @@
             // 
             // dgvCombos
             // 
+            this.dgvCombos.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCombos.BackgroundColor = System.Drawing.Color.Moccasin;
             this.dgvCombos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvCombos.Location = new System.Drawing.Point(525, 41);
+            this.dgvCombos.Location = new System.Drawing.Point(740, 41);
             this.dgvCombos.Name = "dgvCombos";
             this.dgvCombos.RowHeadersWidth = 51;
             this.dgvCombos.RowTemplate.Height = 24;
-            this.dgvCombos.Size = new System.Drawing.Size(497, 297);
+            this.dgvCombos.Size = new System.Drawing.Size(282, 297);
             this.dgvCombos.TabIndex = 2;
             // 
             // lblBookingDetails
@@ -101,13 +93,16 @@
             // 
             // dgvBookingDetails
             // 
+            this.dgvBookingDetails.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvBookingDetails.BackgroundColor = System.Drawing.Color.Moccasin;
             this.dgvBookingDetails.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvBookingDetails.Location = new System.Drawing.Point(10, 41);
             this.dgvBookingDetails.Name = "dgvBookingDetails";
             this.dgvBookingDetails.RowHeadersWidth = 51;
             this.dgvBookingDetails.RowTemplate.Height = 24;
-            this.dgvBookingDetails.Size = new System.Drawing.Size(497, 297);
+            this.dgvBookingDetails.Size = new System.Drawing.Size(510, 297);
             this.dgvBookingDetails.TabIndex = 0;
             // 
             // panelBookings
@@ -123,12 +118,16 @@
             // btnCancelBooking
             // 
             this.btnCancelBooking.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnCancelBooking.Location = new System.Drawing.Point(884, 6);
+            this.btnCancelBooking.BackColor = System.Drawing.Color.Orange;
+            this.btnCancelBooking.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelBooking.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelBooking.ForeColor = System.Drawing.Color.White;
+            this.btnCancelBooking.Location = new System.Drawing.Point(882, 302);
             this.btnCancelBooking.Name = "btnCancelBooking";
             this.btnCancelBooking.Size = new System.Drawing.Size(140, 35);
             this.btnCancelBooking.TabIndex = 1;
             this.btnCancelBooking.Text = "Hủy đặt vé";
-            this.btnCancelBooking.UseVisualStyleBackColor = true;
+            this.btnCancelBooking.UseVisualStyleBackColor = false;
             this.btnCancelBooking.Click += new System.EventHandler(this.btnCancelBooking_Click);
             // 
             // dgvBookings
@@ -157,9 +156,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvCombos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBookingDetails)).EndInit();
             this.panelBookings.ResumeLayout(false);
+            this.panelBookings.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBookings)).EndInit();
             this.ResumeLayout(false);
-
         }
 
         #endregion

@@ -14,61 +14,59 @@ namespace GUI.Admin.UserControls
 {
     public partial class UcShowtimeManagement : UserControl
     {
+        private readonly AdminShowtimeService _showtimeService = new AdminShowtimeService();
         private bool isAdding = false;
         private bool isEditing = false;
-        private readonly AdminShowtimeService _showtimeService = new AdminShowtimeService();
+        private int selectedShowtimeID = -1;
+
+        // Biến để lưu trữ dữ liệu gốc và thực hiện lọc trên đó
+        private DataTable originalShowtimeData;
+
         public UcShowtimeManagement()
         {
             InitializeComponent();
-            //SetupFilterControls();       // 1. Cấu hình các control lọc trước
-            //ApplyFilterAndSearch();      // 2. Tải dữ liệu ban đầu cho DataGridView
-            //LoadShowtimeData();
-            //ConfigureDataGridView();
             SetupAllControls();
         }
+
         private void SetupAllControls()
         {
             try
             {
-                // 1. Tải tất cả dữ liệu ban đầu và cấu hình DataGridView
-                DataTable showtimes = _showtimeService.GetAllShowtimes();
-                dgvShowtimes.DataSource = showtimes;
+                // Tải dữ liệu ban đầu cho cả lưới và các ComboBox
+                originalShowtimeData = _showtimeService.GetAllShowtimes();
+                dgvShowtimes.DataSource = originalShowtimeData;
                 ConfigureDataGridView();
-                LoadShowtimeData();
-                // 2. Tải dữ liệu cho ComboBox lọc phim
-                DataTable movies = _showtimeService.GetAllMoviesForShowtime();
-                DataRow allRow = movies.NewRow();
-                allRow["MovieID"] = 0;
-                allRow["Title"] = "All";
-                movies.Rows.InsertAt(allRow, 0);
+
+                DataTable movies = _showtimeService.GetAllMovies();
+                DataRow allMovieRow = movies.NewRow();
+                allMovieRow["MovieID"] = 0;
+                allMovieRow["Title"] = "All";
+                movies.Rows.InsertAt(allMovieRow, 0);
                 cboFilterMovie.DataSource = movies;
                 cboFilterMovie.DisplayMember = "Title";
                 cboFilterMovie.ValueMember = "MovieID";
+                cboFilterMovie.SelectedValue = 0;
 
-                // 3. Đặt ngày mặc định và liên kết các sự kiện
+                DataTable rooms = _showtimeService.GetAllRooms();
+                cboMovie.DataSource = _showtimeService.GetAllMovies();
+                cboMovie.DisplayMember = "Title";
+                cboMovie.ValueMember = "MovieID";
+                cboRoom.DataSource = rooms;
+                cboRoom.DisplayMember = "RoomName";
+                cboRoom.ValueMember = "RoomID";
+
+                // Đặt ngày mặc định và các sự kiện
                 dtpFilterDate.Value = DateTime.Today;
+                dtpFilterDate.Checked = false;
 
-                // Liên kết các sự kiện lọc sau khi các control đã có dữ liệu
-                cboFilterMovie.SelectedIndexChanged += cboFilterMovie_SelectedIndexChanged;
-                dtpFilterDate.ValueChanged += dtpFilterDate_ValueChanged;
-                txtSearch.TextChanged += txtSearch_TextChanged;
+                // Gắn sự kiện cho các controls lọc
+                cboFilterMovie.SelectedIndexChanged += ApplyFilterAndSearch;
+                dtpFilterDate.ValueChanged += ApplyFilterAndSearch;
+                txtSearch.TextChanged += ApplyFilterAndSearch;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi khi khởi tạo giao diện: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
-        private void LoadShowtimeData()
-        {
-            try
-            {
-                DataTable showtimes = _showtimeService.GetAllShowtimes();
-                dgvShowtimes.DataSource = showtimes;
-                ConfigureDataGridView();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Lỗi khi tải dữ liệu lịch chiếu: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -76,126 +74,92 @@ namespace GUI.Admin.UserControls
         {
             if (dgvShowtimes.Columns.Count > 0)
             {
-                // Đặt tên hiển thị cho các cột
                 dgvShowtimes.Columns["ShowtimeID"].HeaderText = "ID";
                 dgvShowtimes.Columns["Title"].HeaderText = "Tên phim";
                 dgvShowtimes.Columns["RoomName"].HeaderText = "Phòng chiếu";
                 dgvShowtimes.Columns["ShowtimeDate"].HeaderText = "Ngày chiếu";
                 dgvShowtimes.Columns["ShowtimeTime"].HeaderText = "Giờ chiếu";
                 dgvShowtimes.Columns["TicketPrice"].HeaderText = "Giá vé";
+                dgvShowtimes.Columns["MovieID"].Visible = false;
+                dgvShowtimes.Columns["RoomID"].Visible = false;
 
-                // Các thuộc tính hiển thị khác
                 dgvShowtimes.ReadOnly = true;
                 dgvShowtimes.AllowUserToAddRows = false;
                 dgvShowtimes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
                 dgvShowtimes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                dgvShowtimes.RowHeadersVisible = false;
 
-                // Header Style
+                // Tùy chỉnh màu sắc và font chữ
                 dgvShowtimes.ColumnHeadersDefaultCellStyle.BackColor = Color.Orange;
                 dgvShowtimes.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
                 dgvShowtimes.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
-
-                // Rows default style
-                dgvShowtimes.RowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245); // Nền xám trắng
+                dgvShowtimes.RowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
                 dgvShowtimes.RowsDefaultCellStyle.ForeColor = Color.Black;
-
-                // Alternating Rows (cho hàng chẵn lẻ)
-                dgvShowtimes.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235); // Nền xám nhạt hơn
+                dgvShowtimes.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235);
                 dgvShowtimes.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
-
-                // Khi chọn hàng (selected row style)
-                dgvShowtimes.RowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 180, 100); // Màu cam nhạt
+                dgvShowtimes.RowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 180, 100);
                 dgvShowtimes.RowsDefaultCellStyle.SelectionForeColor = Color.Black;
-
-                // Grid lines and Border
-                dgvShowtimes.GridColor = Color.LightGray;
-                dgvShowtimes.BorderStyle = BorderStyle.None;
-
-                // Remove the row header
-                dgvShowtimes.RowHeadersVisible = false;
-
-                // Tùy chỉnh font cho toàn bộ bảng
                 dgvShowtimes.DefaultCellStyle.Font = new Font("Segoe UI", 9);
             }
         }
-        private void SetupFilterControls()
-        {
-            // Load danh sách phim từ service
-            DataTable movies = _showtimeService.GetAllMoviesForShowtime();
-            // Thêm một hàng "Tất cả" vào đầu DataTable
-            DataRow allRow = movies.NewRow();
-            allRow["MovieID"] = 0;
-            allRow["Title"] = "All";
-            movies.Rows.InsertAt(allRow, 0);
 
-            cboFilterMovie.DataSource = movies;
-            cboFilterMovie.DisplayMember = "Title";
-            cboFilterMovie.ValueMember = "MovieID";
-
-            // Cấu hình DateTimePicker
-            dtpFilterDate.Value = DateTime.Today;
-        }
-        private void ApplyFilterAndSearch()
+        // Phương thức để áp dụng tất cả các bộ lọc và tìm kiếm
+        private void ApplyFilterAndSearch(object sender, EventArgs e)
         {
-            try
+            if (originalShowtimeData == null) return;
+
+            DataView dv = new DataView(originalShowtimeData);
+            StringBuilder filterBuilder = new StringBuilder();
+
+            // Lọc theo phim
+            if (cboFilterMovie.SelectedValue != null && (int)cboFilterMovie.SelectedValue != 0)
             {
-                int movieID = 0;
-                if (cboFilterMovie.SelectedValue != null && cboFilterMovie.SelectedValue != DBNull.Value)
-                {
-                    if (int.TryParse(cboFilterMovie.SelectedValue.ToString(), out int parsedMovieID))
-                    {
-                        movieID = parsedMovieID;
-                    }
-                }
-
-                DateTime? showtimeDate = null;
-                if (dtpFilterDate.Checked)
-                {
-                    showtimeDate = dtpFilterDate.Value;
-                }
-
-                string searchTerm = txtSearch.Text.Trim();
-
-                DataTable filteredData = _showtimeService.FilterAndSearchShowtimes(movieID, showtimeDate, searchTerm);
-                dgvShowtimes.DataSource = filteredData;
+                filterBuilder.Append($"MovieID = {cboFilterMovie.SelectedValue}");
             }
-            catch (Exception ex)
+
+            // Lọc theo ngày
+            if (dtpFilterDate.Checked)
             {
-                MessageBox.Show("Lỗi khi lọc/tìm kiếm: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (filterBuilder.Length > 0) filterBuilder.Append(" AND ");
+                string dateFilter = $"ShowtimeDate = '{dtpFilterDate.Value.ToString("yyyy-MM-dd")}'";
+                filterBuilder.Append(dateFilter);
             }
-        }
 
-        private void cboFilterMovie_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            ApplyFilterAndSearch();
-        }
+            // Lọc theo tìm kiếm (tên phim, tên phòng)
+            string searchTerm = txtSearch.Text.Trim();
+            if (!string.IsNullOrEmpty(searchTerm))
+            {
+                if (filterBuilder.Length > 0) filterBuilder.Append(" AND ");
+                string s = searchTerm.Replace("'", "''");
+                string searchFilter = $"(Title LIKE '%{s}%' OR RoomName LIKE '%{s}%')";
+                filterBuilder.Append(searchFilter);
+            }
 
-        private void dtpFilterDate_ValueChanged(object sender, EventArgs e)
-        {
-            ApplyFilterAndSearch();
-        }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
-        {
-            ApplyFilterAndSearch();
+            dv.RowFilter = filterBuilder.ToString();
+            dgvShowtimes.DataSource = dv;
         }
 
         private void btnResetFilter_Click(object sender, EventArgs e)
         {
-            cboFilterMovie.SelectedIndex = 0;
-            dtpFilterDate.Value = DateTime.Today;
+            cboFilterMovie.SelectedValue = 0;
+            dtpFilterDate.Checked = false;
             txtSearch.Clear();
-
-            // Gọi hàm lọc để tải lại toàn bộ dữ liệu
-            ApplyFilterAndSearch();
+            ApplyFilterAndSearch(sender, e);
         }
 
-        private int selectedShowtimeID = -1;
+        private void dgvShowtimes_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dgvShowtimes.SelectedRows.Count > 0)
+            {
+                selectedShowtimeID = (int)dgvShowtimes.SelectedRows[0].Cells["ShowtimeID"].Value;
+            }
+        }
 
         private void SetInputMode(bool isEnabled)
         {
             panelGrid.Visible = !isEnabled;
             panelInput.Visible = isEnabled;
+            panelFilter.Visible = !isEnabled;
 
             btnAdd.Enabled = !isEnabled;
             btnEdit.Enabled = !isEnabled;
@@ -213,33 +177,17 @@ namespace GUI.Admin.UserControls
             txtTicketPrice.Clear();
         }
 
-        private void LoadSelectedShowtimeToInputFields(int showtimeID)
+        private void LoadSelectedShowtimeToInputFields()
         {
             if (dgvShowtimes.SelectedRows.Count > 0)
             {
                 DataGridViewRow selectedRow = dgvShowtimes.SelectedRows[0];
-
-                string movieTitle = selectedRow.Cells["Title"].Value?.ToString() ?? string.Empty;
-                string roomName = selectedRow.Cells["RoomName"].Value?.ToString() ?? string.Empty;
-
-                // Cần có phương thức để lấy MovieID và RoomID từ tên
-                cboMovie.SelectedItem = movieTitle;
-                cboRoom.SelectedItem = roomName;
-
-                if (selectedRow.Cells["ShowtimeDate"].Value != DBNull.Value)
-                {
-                    dtpShowtimeDate.Value = (DateTime)selectedRow.Cells["ShowtimeDate"].Value;
-                }
-
-                if (selectedRow.Cells["ShowtimeTime"].Value != DBNull.Value)
-                {
-                    dtpShowtimeTime.Value = DateTime.Today + (TimeSpan)selectedRow.Cells["ShowtimeTime"].Value;
-                }
-
-                if (selectedRow.Cells["TicketPrice"].Value != DBNull.Value)
-                {
-                    txtTicketPrice.Text = selectedRow.Cells["TicketPrice"].Value.ToString();
-                }
+                selectedShowtimeID = (int)selectedRow.Cells["ShowtimeID"].Value;
+                cboMovie.SelectedValue = (int)selectedRow.Cells["MovieID"].Value;
+                cboRoom.SelectedValue = (int)selectedRow.Cells["RoomID"].Value;
+                dtpShowtimeDate.Value = (DateTime)selectedRow.Cells["ShowtimeDate"].Value;
+                dtpShowtimeTime.Value = DateTime.Today + (TimeSpan)selectedRow.Cells["ShowtimeTime"].Value;
+                txtTicketPrice.Text = selectedRow.Cells["TicketPrice"].Value.ToString();
             }
         }
 
@@ -256,8 +204,7 @@ namespace GUI.Admin.UserControls
             {
                 SetInputMode(true);
                 isEditing = true;
-                selectedShowtimeID = (int)dgvShowtimes.SelectedRows[0].Cells["ShowtimeID"].Value;
-                LoadSelectedShowtimeToInputFields(selectedShowtimeID);
+                LoadSelectedShowtimeToInputFields();
             }
             else
             {
@@ -269,14 +216,16 @@ namespace GUI.Admin.UserControls
         {
             if (dgvShowtimes.SelectedRows.Count > 0)
             {
-                DialogResult dialogResult = MessageBox.Show("Bạn có chắc chắn muốn xóa suất chiếu này?", "Xác nhận xóa", MessageBoxButtons.YesNo);
+                DialogResult dialogResult = MessageBox.Show("Xóa suất chiếu cũng sẽ xóa các đặt vé liên quan. Bạn có chắc chắn muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (dialogResult == DialogResult.Yes)
                 {
-                    int showtimeID = (int)dgvShowtimes.SelectedRows[0].Cells["ShowtimeID"].Value;
-                    if (_showtimeService.DeleteShowtime(showtimeID))
+                    selectedShowtimeID = (int)dgvShowtimes.SelectedRows[0].Cells["ShowtimeID"].Value;
+                    if (_showtimeService.DeleteShowtime(selectedShowtimeID))
                     {
                         MessageBox.Show("Xóa suất chiếu thành công!", "Thông báo");
-                        LoadShowtimeData();
+                        // Tải lại dữ liệu từ nguồn gốc
+                        originalShowtimeData = _showtimeService.GetAllShowtimes();
+                        ApplyFilterAndSearch(sender, e);
                     }
                     else
                     {
@@ -292,54 +241,55 @@ namespace GUI.Admin.UserControls
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (cboMovie.SelectedItem == null || cboRoom.SelectedItem == null || string.IsNullOrWhiteSpace(txtTicketPrice.Text))
+            if (cboMovie.SelectedValue == null || cboRoom.SelectedValue == null || string.IsNullOrWhiteSpace(txtTicketPrice.Text))
             {
                 MessageBox.Show("Vui lòng nhập đầy đủ thông tin.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!decimal.TryParse(txtTicketPrice.Text, out decimal ticketPrice))
+            {
+                MessageBox.Show("Giá vé phải là một số hợp lệ.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             try
             {
-                // Tạo đối tượng Showtimes từ dữ liệu nhập vào
                 Showtimes showtime = new Showtimes
                 {
                     MovieID = (int)cboMovie.SelectedValue,
                     RoomID = (int)cboRoom.SelectedValue,
                     ShowtimeDate = dtpShowtimeDate.Value.Date,
                     ShowtimeTime = dtpShowtimeTime.Value.TimeOfDay,
-                    TicketPrice = decimal.Parse(txtTicketPrice.Text)
+                    TicketPrice = ticketPrice
                 };
 
+                bool success = false;
                 if (isAdding)
                 {
-                    int newId = _showtimeService.AddShowtime(showtime);
-                    if (newId > 0)
-                    {
+                    success = _showtimeService.AddShowtime(showtime);
+                    if (success)
                         MessageBox.Show("Thêm suất chiếu thành công!", "Thông báo");
-                    }
                     else
-                    {
                         MessageBox.Show("Lỗi khi thêm suất chiếu.", "Lỗi");
-                    }
                 }
                 else if (isEditing)
                 {
                     showtime.ShowtimeID = selectedShowtimeID;
-                    bool success = _showtimeService.UpdateShowtime(showtime);
+                    success = _showtimeService.UpdateShowtime(showtime);
                     if (success)
-                    {
                         MessageBox.Show("Cập nhật suất chiếu thành công!", "Thông báo");
-                    }
                     else
-                    {
                         MessageBox.Show("Lỗi khi cập nhật suất chiếu.", "Lỗi");
-                    }
                 }
 
-                SetInputMode(false);
-                LoadShowtimeData();
-                isAdding = false;
-                isEditing = false;
+                if (success)
+                {
+                    SetInputMode(false);
+                    originalShowtimeData = _showtimeService.GetAllShowtimes();
+                    ApplyFilterAndSearch(sender, e);
+                    isAdding = false;
+                    isEditing = false;
+                }
             }
             catch (Exception ex)
             {
@@ -352,6 +302,7 @@ namespace GUI.Admin.UserControls
             SetInputMode(false);
             isAdding = false;
             isEditing = false;
-        }   
+            ClearInputFields();
+        }
     }
 }

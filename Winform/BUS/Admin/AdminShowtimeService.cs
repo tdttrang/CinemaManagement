@@ -13,20 +13,31 @@ namespace BUS.Admin
     {
         private readonly ShowtimeDAL _showtimeDAL = new ShowtimeDAL();
         private readonly MovieDAL _movieDAL = new MovieDAL();
+
         public DataTable GetAllShowtimes()
         {
             return _showtimeDAL.GetAllShowtimes();
         }
-        public DataTable GetAllMoviesForShowtime()
+
+        // Retrieves all movies for the showtime filter dropdown
+        public DataTable GetAllMovies()
         {
-            return _movieDAL.GetAllMoviesForShowtime();
+            return _movieDAL.GetAllMovies();
         }
 
+        // Retrieves all rooms for the showtime filter dropdown
+        public DataTable GetAllRooms()
+        {
+            return _showtimeDAL.GetAllRooms();
+        }
+
+        // Filters and searches showtimes based on various criteria
         public DataTable FilterAndSearchShowtimes(int movieID, DateTime? showtimeDate, string searchTerm)
         {
             return _showtimeDAL.FilterAndSearchShowtimes(movieID, showtimeDate, searchTerm);
         }
-        public int AddShowtime(Showtimes showtime)
+
+        public bool AddShowtime(Showtimes showtime)
         {
             return _showtimeDAL.AddShowtime(showtime);
         }

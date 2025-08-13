@@ -37,15 +37,16 @@ namespace GUI.Admin.UserControls
             // Cấu hình DataGridView cho Bookings
             if (dgvBookings.Columns.Count > 0)
             {
-                dgvBookings.Columns["BookingID"].HeaderText = "ID";
-                dgvBookings.Columns["CustomerUsername"].HeaderText = "Tên khách hàng";
-                dgvBookings.Columns["MovieTitle"].HeaderText = "Tên phim";
-                dgvBookings.Columns["ShowtimeDate"].HeaderText = "Ngày chiếu";
-                dgvBookings.Columns["ShowtimeTime"].HeaderText = "Giờ chiếu";
-                dgvBookings.Columns["TotalAmount"].HeaderText = "Tổng tiền";
-                dgvBookings.Columns["BookingStatus"].HeaderText = "Trạng thái";
-                dgvBookings.Columns["BookingType"].HeaderText = "Loại đặt vé";
-                dgvBookings.Columns["RoomName"].HeaderText = "Phòng chiếu";
+                // Fix: Check for column existence before accessing
+                if (dgvBookings.Columns.Contains("BookingID")) dgvBookings.Columns["BookingID"].HeaderText = "ID";
+                if (dgvBookings.Columns.Contains("CustomerUsername")) dgvBookings.Columns["CustomerUsername"].HeaderText = "Tên khách hàng";
+                if (dgvBookings.Columns.Contains("MovieTitle")) dgvBookings.Columns["MovieTitle"].HeaderText = "Tên phim";
+                if (dgvBookings.Columns.Contains("ShowtimeDate")) dgvBookings.Columns["ShowtimeDate"].HeaderText = "Ngày chiếu";
+                if (dgvBookings.Columns.Contains("ShowtimeTime")) dgvBookings.Columns["ShowtimeTime"].HeaderText = "Giờ chiếu";
+                if (dgvBookings.Columns.Contains("TotalAmount")) dgvBookings.Columns["TotalAmount"].HeaderText = "Tổng tiền";
+                if (dgvBookings.Columns.Contains("BookingStatus")) dgvBookings.Columns["BookingStatus"].HeaderText = "Trạng thái";
+                if (dgvBookings.Columns.Contains("BookingType")) dgvBookings.Columns["BookingType"].HeaderText = "Loại đặt vé";
+                if (dgvBookings.Columns.Contains("RoomName")) dgvBookings.Columns["RoomName"].HeaderText = "Phòng chiếu";
 
                 dgvBookings.ReadOnly = true;
                 dgvBookings.AllowUserToAddRows = false;
@@ -53,6 +54,9 @@ namespace GUI.Admin.UserControls
                 dgvBookings.MultiSelect = false;
                 dgvBookings.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 dgvBookings.RowHeadersVisible = false;
+
+                // Áp dụng style cam cho dgvBookings
+                ApplyOrangeGridStyle(dgvBookings);
             }
 
             // Cấu hình DataGridView cho Booking Details
@@ -62,20 +66,62 @@ namespace GUI.Admin.UserControls
             dgvBookingDetails.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvBookingDetails.RowHeadersVisible = false;
 
+            // Áp dụng style cam cho dgvBookingDetails
+            ApplyOrangeGridStyle(dgvBookingDetails);
+
+
             // Cấu hình DataGridView cho Combos
             dgvCombos.ReadOnly = true;
             dgvCombos.AllowUserToAddRows = false;
             dgvCombos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCombos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCombos.RowHeadersVisible = false;
+
+            // Áp dụng style cam cho dgvCombos
+            ApplyOrangeGridStyle(dgvCombos);
+        }
+
+        // Phương thức giúp tái sử dụng code style
+        private void ApplyOrangeGridStyle(DataGridView dgv)
+        {
+            // Header Style
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.Orange;
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+
+            // Rows default style
+            dgv.RowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+            dgv.RowsDefaultCellStyle.ForeColor = Color.Black;
+
+            // Alternating Rows (cho hàng chẵn lẻ)
+            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235);
+            dgv.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
+
+            // Khi chọn hàng (selected row style)
+            dgv.RowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 180, 100);
+            dgv.RowsDefaultCellStyle.SelectionForeColor = Color.Black;
+
+            // Grid lines and Border
+            dgv.GridColor = Color.LightGray;
+            dgv.BorderStyle = BorderStyle.None;
+
+            // Remove the row header
+            dgv.RowHeadersVisible = false;
+
+            // Tùy chỉnh font cho toàn bộ bảng
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9);
         }
 
         private void dgvBookings_SelectionChanged(object sender, EventArgs e)
         {
             if (dgvBookings.SelectedRows.Count > 0)
             {
-                selectedBookingID = (int)dgvBookings.SelectedRows[0].Cells["BookingID"].Value;
-                LoadBookingDetailsAndCombos(selectedBookingID);
+                // Fix: Check if the value is valid before casting
+                if (dgvBookings.SelectedRows[0].Cells["BookingID"].Value != DBNull.Value)
+                {
+                    selectedBookingID = (int)dgvBookings.SelectedRows[0].Cells["BookingID"].Value;
+                    LoadBookingDetailsAndCombos(selectedBookingID);
+                }
             }
         }
 
@@ -83,11 +129,9 @@ namespace GUI.Admin.UserControls
         {
             try
             {
-                // Tải chi tiết vé
                 DataTable details = _bookingService.GetBookingDetails(bookingID);
                 dgvBookingDetails.DataSource = details;
 
-                // Tải chi tiết combo
                 DataTable combos = _bookingService.GetOrderCombos(bookingID);
                 dgvCombos.DataSource = combos;
             }
@@ -107,7 +151,7 @@ namespace GUI.Admin.UserControls
                     if (_bookingService.UpdateBookingStatus(selectedBookingID, "Cancelled"))
                     {
                         MessageBox.Show("Hủy đặt vé thành công!", "Thông báo");
-                        LoadBookingData(); // Tải lại dữ liệu
+                        LoadBookingData();
                         selectedBookingID = -1;
                     }
                     else

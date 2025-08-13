@@ -19,6 +19,15 @@
         {
             this.panelMain = new System.Windows.Forms.Panel();
             this.panelData = new System.Windows.Forms.Panel();
+            this.dgvData = new System.Windows.Forms.DataGridView();
+            this.panelComboInput = new System.Windows.Forms.Panel();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtComboPrice = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtComboDescription = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtComboName = new System.Windows.Forms.TextBox();
+            this.label6 = new System.Windows.Forms.Label();
             this.panelProductInput = new System.Windows.Forms.Panel();
             this.cboProductType = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -28,15 +37,6 @@
             this.lblDescription = new System.Windows.Forms.Label();
             this.lblProductName = new System.Windows.Forms.Label();
             this.txtProductName = new System.Windows.Forms.TextBox();
-            this.panelComboInput = new System.Windows.Forms.Panel();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtComboPrice = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtComboDescription = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.txtComboName = new System.Windows.Forms.TextBox();
-            this.label6 = new System.Windows.Forms.Label();
-            this.dgvData = new System.Windows.Forms.DataGridView();
             this.panelTabs = new System.Windows.Forms.Panel();
             this.btnCombos = new System.Windows.Forms.Button();
             this.btnProducts = new System.Windows.Forms.Button();
@@ -48,16 +48,19 @@
             this.btnAdd = new System.Windows.Forms.Button();
             this.panelMain.SuspendLayout();
             this.panelData.SuspendLayout();
-            this.panelProductInput.SuspendLayout();
-            this.panelComboInput.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvData)).BeginInit();
+            this.panelComboInput.SuspendLayout();
+            this.panelProductInput.SuspendLayout();
             this.panelTabs.SuspendLayout();
             this.panelButtons.SuspendLayout();
             this.SuspendLayout();
             // 
             // panelMain
             // 
+            this.panelMain.BackColor = System.Drawing.Color.Moccasin;
             this.panelMain.Controls.Add(this.panelData);
+            this.panelMain.Controls.Add(this.panelComboInput);
+            this.panelMain.Controls.Add(this.panelProductInput);
             this.panelMain.Controls.Add(this.panelTabs);
             this.panelMain.Controls.Add(this.panelButtons);
             this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -68,8 +71,7 @@
             // 
             // panelData
             // 
-            this.panelData.Controls.Add(this.panelProductInput);
-            this.panelData.Controls.Add(this.panelComboInput);
+            this.panelData.BackColor = System.Drawing.Color.Moccasin;
             this.panelData.Controls.Add(this.dgvData);
             this.panelData.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelData.Location = new System.Drawing.Point(0, 50);
@@ -77,9 +79,101 @@
             this.panelData.Size = new System.Drawing.Size(1000, 550);
             this.panelData.TabIndex = 2;
             // 
+            // dgvData
+            // 
+            this.dgvData.BackgroundColor = System.Drawing.Color.Moccasin;
+            this.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvData.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvData.Location = new System.Drawing.Point(0, 0);
+            this.dgvData.Name = "dgvData";
+            this.dgvData.RowHeadersWidth = 51;
+            this.dgvData.RowTemplate.Height = 24;
+            this.dgvData.Size = new System.Drawing.Size(1000, 550);
+            this.dgvData.TabIndex = 0;
+            this.dgvData.SelectionChanged += new System.EventHandler(this.dgvData_SelectionChanged);
+            // 
+            // panelComboInput
+            // 
+            this.panelComboInput.Controls.Add(this.label3);
+            this.panelComboInput.Controls.Add(this.txtComboPrice);
+            this.panelComboInput.Controls.Add(this.label4);
+            this.panelComboInput.Controls.Add(this.txtComboDescription);
+            this.panelComboInput.Controls.Add(this.label5);
+            this.panelComboInput.Controls.Add(this.txtComboName);
+            this.panelComboInput.Controls.Add(this.label6);
+            this.panelComboInput.Location = new System.Drawing.Point(0, 50);
+            this.panelComboInput.Name = "panelComboInput";
+            this.panelComboInput.Size = new System.Drawing.Size(1000, 500);
+            this.panelComboInput.TabIndex = 3;
+            this.panelComboInput.Visible = false;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Location = new System.Drawing.Point(100, 250);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(47, 23);
+            this.label3.TabIndex = 22;
+            this.label3.Text = "Price";
+            // 
+            // txtComboPrice
+            // 
+            this.txtComboPrice.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtComboPrice.Location = new System.Drawing.Point(210, 247);
+            this.txtComboPrice.Name = "txtComboPrice";
+            this.txtComboPrice.Size = new System.Drawing.Size(650, 30);
+            this.txtComboPrice.TabIndex = 23;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(100, 150);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(96, 23);
+            this.label4.TabIndex = 20;
+            this.label4.Text = "Description";
+            // 
+            // txtComboDescription
+            // 
+            this.txtComboDescription.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtComboDescription.Location = new System.Drawing.Point(210, 147);
+            this.txtComboDescription.Multiline = true;
+            this.txtComboDescription.Name = "txtComboDescription";
+            this.txtComboDescription.Size = new System.Drawing.Size(650, 70);
+            this.txtComboDescription.TabIndex = 21;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(3, 10);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(168, 28);
+            this.label5.TabIndex = 19;
+            this.label5.Text = "Cập nhật Combo";
+            // 
+            // txtComboName
+            // 
+            this.txtComboName.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtComboName.Location = new System.Drawing.Point(210, 80);
+            this.txtComboName.Name = "txtComboName";
+            this.txtComboName.Size = new System.Drawing.Size(650, 30);
+            this.txtComboName.TabIndex = 19;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(100, 83);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(56, 23);
+            this.label6.TabIndex = 18;
+            this.label6.Text = "Name";
+            // 
             // panelProductInput
             // 
-            this.panelProductInput.BackColor = System.Drawing.Color.Moccasin;
             this.panelProductInput.Controls.Add(this.cboProductType);
             this.panelProductInput.Controls.Add(this.label2);
             this.panelProductInput.Controls.Add(this.txtProductPrice);
@@ -88,7 +182,7 @@
             this.panelProductInput.Controls.Add(this.lblDescription);
             this.panelProductInput.Controls.Add(this.lblProductName);
             this.panelProductInput.Controls.Add(this.txtProductName);
-            this.panelProductInput.Location = new System.Drawing.Point(0, 0);
+            this.panelProductInput.Location = new System.Drawing.Point(0, 50);
             this.panelProductInput.Name = "panelProductInput";
             this.panelProductInput.Size = new System.Drawing.Size(1000, 500);
             this.panelProductInput.TabIndex = 2;
@@ -172,102 +266,9 @@
             this.txtProductName.Size = new System.Drawing.Size(650, 30);
             this.txtProductName.TabIndex = 11;
             // 
-            // panelComboInput
-            // 
-            this.panelComboInput.Controls.Add(this.label3);
-            this.panelComboInput.Controls.Add(this.txtComboPrice);
-            this.panelComboInput.Controls.Add(this.label4);
-            this.panelComboInput.Controls.Add(this.txtComboDescription);
-            this.panelComboInput.Controls.Add(this.label5);
-            this.panelComboInput.Controls.Add(this.txtComboName);
-            this.panelComboInput.Controls.Add(this.label6);
-            this.panelComboInput.Location = new System.Drawing.Point(0, 0);
-            this.panelComboInput.Name = "panelComboInput";
-            this.panelComboInput.Size = new System.Drawing.Size(1000, 500);
-            this.panelComboInput.TabIndex = 3;
-            this.panelComboInput.Visible = false;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(100, 250);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(47, 23);
-            this.label3.TabIndex = 22;
-            this.label3.Text = "Price";
-            // 
-            // txtComboPrice
-            // 
-            this.txtComboPrice.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtComboPrice.Location = new System.Drawing.Point(210, 247);
-            this.txtComboPrice.Name = "txtComboPrice";
-            this.txtComboPrice.Size = new System.Drawing.Size(650, 30);
-            this.txtComboPrice.TabIndex = 23;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(100, 150);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(96, 23);
-            this.label4.TabIndex = 20;
-            this.label4.Text = "Description";
-            // 
-            // txtComboDescription
-            // 
-            this.txtComboDescription.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtComboDescription.Location = new System.Drawing.Point(210, 147);
-            this.txtComboDescription.Multiline = true;
-            this.txtComboDescription.Name = "txtComboDescription";
-            this.txtComboDescription.Size = new System.Drawing.Size(650, 70);
-            this.txtComboDescription.TabIndex = 21;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(3, 10);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(168, 28);
-            this.label5.TabIndex = 19;
-            this.label5.Text = "Cập nhật Combo";
-            // 
-            // txtComboName
-            // 
-            this.txtComboName.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtComboName.Location = new System.Drawing.Point(210, 80);
-            this.txtComboName.Name = "txtComboName";
-            this.txtComboName.Size = new System.Drawing.Size(650, 30);
-            this.txtComboName.TabIndex = 19;
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(100, 83);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(56, 23);
-            this.label6.TabIndex = 18;
-            this.label6.Text = "Name";
-            // 
-            // dgvData
-            // 
-            this.dgvData.BackgroundColor = System.Drawing.Color.Bisque;
-            this.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvData.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvData.Location = new System.Drawing.Point(0, 0);
-            this.dgvData.Name = "dgvData";
-            this.dgvData.RowHeadersWidth = 51;
-            this.dgvData.RowTemplate.Height = 24;
-            this.dgvData.Size = new System.Drawing.Size(1000, 550);
-            this.dgvData.TabIndex = 0;
-            this.dgvData.SelectionChanged += new System.EventHandler(this.dgvData_SelectionChanged);
-            // 
             // panelTabs
             // 
-            this.panelTabs.BackColor = System.Drawing.Color.Bisque;
+            this.panelTabs.BackColor = System.Drawing.Color.Orange;
             this.panelTabs.Controls.Add(this.btnCombos);
             this.panelTabs.Controls.Add(this.btnProducts);
             this.panelTabs.Dock = System.Windows.Forms.DockStyle.Top;
@@ -379,11 +380,11 @@
             this.Size = new System.Drawing.Size(1000, 700);
             this.panelMain.ResumeLayout(false);
             this.panelData.ResumeLayout(false);
-            this.panelProductInput.ResumeLayout(false);
-            this.panelProductInput.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvData)).EndInit();
             this.panelComboInput.ResumeLayout(false);
             this.panelComboInput.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvData)).EndInit();
+            this.panelProductInput.ResumeLayout(false);
+            this.panelProductInput.PerformLayout();
             this.panelTabs.ResumeLayout(false);
             this.panelButtons.ResumeLayout(false);
             this.ResumeLayout(false);

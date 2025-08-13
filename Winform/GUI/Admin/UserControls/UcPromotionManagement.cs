@@ -54,6 +54,17 @@ namespace GUI.Admin.UserControls
                 dgvPromotions.MultiSelect = false;
                 dgvPromotions.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
                 dgvPromotions.RowHeadersVisible = false;
+
+                dgvPromotions.ColumnHeadersDefaultCellStyle.BackColor = Color.Orange;
+                dgvPromotions.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+                dgvPromotions.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+                dgvPromotions.RowsDefaultCellStyle.BackColor = Color.FromArgb(245, 245, 245);
+                dgvPromotions.RowsDefaultCellStyle.ForeColor = Color.Black;
+                dgvPromotions.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(235, 235, 235);
+                dgvPromotions.AlternatingRowsDefaultCellStyle.ForeColor = Color.Black;
+                dgvPromotions.RowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 180, 100);
+                dgvPromotions.RowsDefaultCellStyle.SelectionForeColor = Color.Black;
+                dgvPromotions.DefaultCellStyle.Font = new Font("Segoe UI", 9);
             }
         }
 
