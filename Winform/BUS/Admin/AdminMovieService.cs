@@ -9,7 +9,7 @@ using DTO;
 
 namespace BUS.Admin
 {
-    public class MovieService
+    public class AdminMovieService
     {
         private readonly MovieDAL _dal = new MovieDAL();
 

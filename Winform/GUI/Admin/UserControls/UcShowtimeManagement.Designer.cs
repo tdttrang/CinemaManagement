@@ -35,6 +35,7 @@
             this.btnCancel = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.panelFilter = new System.Windows.Forms.Panel();
+            this.btnResetFilter = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dtpFilterDate = new System.Windows.Forms.DateTimePicker();
@@ -42,7 +43,6 @@
             this.cboFilterMovie = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.panelMain = new System.Windows.Forms.Panel();
-            this.panelGrid = new System.Windows.Forms.Panel();
             this.panelInput = new System.Windows.Forms.Panel();
             this.txtTicketPrice = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
@@ -54,13 +54,13 @@
             this.label2 = new System.Windows.Forms.Label();
             this.cboMovie = new System.Windows.Forms.ComboBox();
             this.label1 = new System.Windows.Forms.Label();
+            this.panelGrid = new System.Windows.Forms.Panel();
             this.dgvShowtimes = new System.Windows.Forms.DataGridView();
-            this.btnResetFilter = new System.Windows.Forms.Button();
             this.panelButtons.SuspendLayout();
             this.panelFilter.SuspendLayout();
             this.panelMain.SuspendLayout();
-            this.panelGrid.SuspendLayout();
             this.panelInput.SuspendLayout();
+            this.panelGrid.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowtimes)).BeginInit();
             this.SuspendLayout();
             // 
@@ -149,6 +149,16 @@
             this.panelFilter.Size = new System.Drawing.Size(1017, 100);
             this.panelFilter.TabIndex = 0;
             // 
+            // btnResetFilter
+            // 
+            this.btnResetFilter.Location = new System.Drawing.Point(923, 71);
+            this.btnResetFilter.Name = "btnResetFilter";
+            this.btnResetFilter.Size = new System.Drawing.Size(75, 23);
+            this.btnResetFilter.TabIndex = 14;
+            this.btnResetFilter.Text = "Reset";
+            this.btnResetFilter.UseVisualStyleBackColor = true;
+            this.btnResetFilter.Click += new System.EventHandler(this.btnResetFilter_Click);
+            // 
             // label8
             // 
             this.label8.AutoSize = true;
@@ -212,6 +222,7 @@
             // panelMain
             // 
             this.panelMain.BackColor = System.Drawing.Color.White;
+            this.panelMain.Controls.Add(this.panelInput);
             this.panelMain.Controls.Add(this.panelGrid);
             this.panelMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelMain.Location = new System.Drawing.Point(0, 100);
@@ -219,19 +230,9 @@
             this.panelMain.Size = new System.Drawing.Size(1017, 507);
             this.panelMain.TabIndex = 2;
             // 
-            // panelGrid
-            // 
-            this.panelGrid.BackColor = System.Drawing.Color.Moccasin;
-            this.panelGrid.Controls.Add(this.panelInput);
-            this.panelGrid.Controls.Add(this.dgvShowtimes);
-            this.panelGrid.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelGrid.Location = new System.Drawing.Point(0, 0);
-            this.panelGrid.Name = "panelGrid";
-            this.panelGrid.Size = new System.Drawing.Size(1017, 507);
-            this.panelGrid.TabIndex = 0;
-            // 
             // panelInput
             // 
+            this.panelInput.BackColor = System.Drawing.Color.Moccasin;
             this.panelInput.Controls.Add(this.txtTicketPrice);
             this.panelInput.Controls.Add(this.label5);
             this.panelInput.Controls.Add(this.dtpShowtimeTime);
@@ -343,6 +344,16 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Movie";
             // 
+            // panelGrid
+            // 
+            this.panelGrid.BackColor = System.Drawing.Color.Moccasin;
+            this.panelGrid.Controls.Add(this.dgvShowtimes);
+            this.panelGrid.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.panelGrid.Location = new System.Drawing.Point(0, 0);
+            this.panelGrid.Name = "panelGrid";
+            this.panelGrid.Size = new System.Drawing.Size(1017, 507);
+            this.panelGrid.TabIndex = 0;
+            // 
             // dgvShowtimes
             // 
             this.dgvShowtimes.BackgroundColor = System.Drawing.Color.Moccasin;
@@ -354,16 +365,6 @@
             this.dgvShowtimes.RowTemplate.Height = 24;
             this.dgvShowtimes.Size = new System.Drawing.Size(1017, 507);
             this.dgvShowtimes.TabIndex = 0;
-            // 
-            // btnResetFilter
-            // 
-            this.btnResetFilter.Location = new System.Drawing.Point(923, 71);
-            this.btnResetFilter.Name = "btnResetFilter";
-            this.btnResetFilter.Size = new System.Drawing.Size(75, 23);
-            this.btnResetFilter.TabIndex = 14;
-            this.btnResetFilter.Text = "Reset";
-            this.btnResetFilter.UseVisualStyleBackColor = true;
-            this.btnResetFilter.Click += new System.EventHandler(this.btnResetFilter_Click);
             // 
             // UcShowtimeManagement
             // 
@@ -378,9 +379,9 @@
             this.panelFilter.ResumeLayout(false);
             this.panelFilter.PerformLayout();
             this.panelMain.ResumeLayout(false);
-            this.panelGrid.ResumeLayout(false);
             this.panelInput.ResumeLayout(false);
             this.panelInput.PerformLayout();
+            this.panelGrid.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvShowtimes)).EndInit();
             this.ResumeLayout(false);
 

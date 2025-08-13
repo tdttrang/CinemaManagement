@@ -1,12 +1,6 @@
 ﻿using BUS.Admin;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 
@@ -14,106 +8,84 @@ namespace GUI.Admin.UserControls
 {
     public partial class UcDashboardOverview : UserControl
     {
-        private readonly DashboardService _dashboardService = new DashboardService();
+        private readonly AdminDashboardService _service = new AdminDashboardService();
 
         public UcDashboardOverview()
         {
-
             InitializeComponent();
             LoadDashboardData();
-            LoadSalesOverviewChart();
         }
 
         private void LoadDashboardData()
         {
             try
             {
-                // Load dữ liệu cho thẻ Tổng Doanh thu
-                decimal totalRevenue = _dashboardService.GetTotalRevenue();
-                labelTotalRevenueValue.Text = string.Format("{0:N0}đ", totalRevenue);
+                // Tải dữ liệu tổng quan
+                DataTable summary = _service.GetOverallSummary();
+                if (summary.Rows.Count > 0)
+                {
+                    lblTotalMovies.Text = summary.Rows[0]["TotalMovies"].ToString();
+                    lblTotalRooms.Text = summary.Rows[0]["TotalRooms"].ToString();
+                    lblTotalBookings.Text = summary.Rows[0]["TotalBookings"].ToString();
+                    lblTotalRevenue.Text = string.Format("{0:N0} VND", summary.Rows[0]["TotalRevenue"]);
+                }
 
-                // Load dữ liệu cho thẻ Tổng Đơn hàng
-                int totalOrders = _dashboardService.GetTotalOrders();
-                labelTotalOrdersValue .Text = totalOrders.ToString("N0");
+                // Tải dữ liệu cho biểu đồ doanh thu theo phim
+                LoadRevenueByMovieChart();
 
-                // --- THÊM CÁC PHẦN MỚI TẠI ĐÂY ---
-
-                // Load dữ liệu cho thẻ Vé đã bán
-                int soldTickets = _dashboardService.GetSoldTickets();
-                labelSoldTicketsValue .Text = soldTickets.ToString("N0");
-
-                // Load dữ liệu cho thẻ Khách hàng mới
-                int newCustomers = _dashboardService.GetNewCustomersThisMonth();
-                labelNewCustomersValue.Text = newCustomers.ToString("N0");
-
-                // Load dữ liệu cho thẻ Suất chiếu đang hoạt động
-                int activeShowtimes = _dashboardService.GetActiveShowtimesToday();
-                labelActiveShowtimesValue.Text = activeShowtimes.ToString("N0");
-
-                // Load dữ liệu cho thẻ Phim sắp chiếu
-                int upcomingMovies = _dashboardService.GetUpcomingMovies();
-                labelUpcomingMoviesValue.Text = upcomingMovies.ToString("N0");
-
+                // Tải dữ liệu cho biểu đồ thống kê đặt vé
+                LoadBookingStatusChart();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Lỗi khi tải dữ liệu dashboard: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Lỗi khi tải dữ liệu Dashboard: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void LoadSalesOverviewChart()
+        private void LoadRevenueByMovieChart()
         {
-            // Lấy dữ liệu doanh thu theo ngày từ BUS
-            DataTable revenueData = _dashboardService.GetRevenueByDate();
-
-            // Cấu hình biểu đồ
-            salesOverviewChart.Series.Clear(); // Xóa các series cũ
-
-            // Tạo một series mới cho biểu đồ đường
-            Series revenueSeries = new Series("Doanh thu")
+            DataTable movieRevenue = _service.GetRevenueByMovie();
+            if (movieRevenue.Rows.Count > 0)
             {
-                ChartType = SeriesChartType.Line,
-                BorderWidth = 3,
-                Color = Color.Orange, // Màu đường
-                MarkerStyle = MarkerStyle.Circle,
-                MarkerSize = 8,
-                MarkerColor = Color.Orange
-            };
+                chartRevenueByMovie.Titles.Clear();
+                chartRevenueByMovie.Titles.Add("Doanh thu theo Phim");
+                chartRevenueByMovie.Series.Clear();
 
-            // Thêm dữ liệu từ DataTable vào series
-            foreach (DataRow row in revenueData.Rows)
-            {
-                DateTime date = (DateTime)row["TransactionDay"];
-                decimal amount = (decimal)row["TotalAmount"];
-                revenueSeries.Points.AddXY(date.ToShortDateString(), amount);
+                Series series = new Series("Doanh thu");
+                series.ChartType = SeriesChartType.Column;
+
+                foreach (DataRow row in movieRevenue.Rows)
+                {
+                    series.Points.AddXY(row["Title"].ToString(), row["TotalRevenue"]);
+                }
+
+                chartRevenueByMovie.Series.Add(series);
             }
-
-            salesOverviewChart.Series.Add(revenueSeries);
-
-            // Cấu hình các thuộc tính hiển thị khác của Chart
-            salesOverviewChart.Titles.Clear();
-            salesOverviewChart.Titles.Add("Doanh thu theo ngày (30 ngày gần nhất)");
-            salesOverviewChart.Titles[0].ForeColor = Color.White;
-            salesOverviewChart.Titles[0].Font = new Font("Segoe UI", 12, FontStyle.Bold);
-
-            salesOverviewChart.ChartAreas[0].AxisX.Title = "Ngày";
-            salesOverviewChart.ChartAreas[0].AxisY.Title = "Doanh thu (VND)";
-
-            // Màu chữ và đường lưới
-            salesOverviewChart.ChartAreas[0].AxisX.LabelStyle.ForeColor = Color.LightGray;
-            salesOverviewChart.ChartAreas[0].AxisY.LabelStyle.ForeColor = Color.LightGray;
-            salesOverviewChart.ChartAreas[0].AxisX.TitleForeColor = Color.White;
-            salesOverviewChart.ChartAreas[0].AxisY.TitleForeColor = Color.White;
-            salesOverviewChart.ChartAreas[0].AxisX.MajorGrid.LineColor = Color.FromArgb(60, 60, 60);
-            salesOverviewChart.ChartAreas[0].AxisY.MajorGrid.LineColor = Color.FromArgb(60, 60, 60);
-
-            // Màu nền của Chart
-            salesOverviewChart.BackColor = Color.FromArgb(40, 40, 40);
-            salesOverviewChart.ChartAreas[0].BackColor = Color.FromArgb(40, 40, 40);
-
-            // Màu của legend
-            salesOverviewChart.Legends[0].ForeColor = Color.White;
         }
 
+        private void LoadBookingStatusChart()
+        {
+            DataTable bookingStatus = _service.GetBookingStatusSummary();
+            if (bookingStatus.Rows.Count > 0)
+            {
+                chartBookingStatus.Titles.Clear();
+                chartBookingStatus.Titles.Add("Thống kê Trạng thái đặt vé");
+                chartBookingStatus.Series.Clear();
+
+                Series series = new Series("Trạng thái");
+                series.ChartType = SeriesChartType.Pie;
+
+                foreach (DataRow row in bookingStatus.Rows)
+                {
+                    series.Points.Add(new DataPoint
+                    {
+                        AxisLabel = row["BookingStatus"].ToString(),
+                        YValues = new double[] { Convert.ToDouble(row["NumberOfBookings"]) }
+                    });
+                }
+
+                chartBookingStatus.Series.Add(series);
+            }
+        }
     }
 }

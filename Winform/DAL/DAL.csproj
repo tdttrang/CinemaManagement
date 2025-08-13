@@ -88,10 +88,15 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\BookingDAL.cs" />
     <Compile Include="Admin\DashboardDAL.cs" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Admin\MovieDAL.cs" />
+    <Compile Include="Admin\ProductComboDAL.cs" />
+    <Compile Include="Admin\PromotionDAL.cs" />
+    <Compile Include="Admin\ReportDAL.cs" />
+    <Compile Include="Admin\RoomDAL.cs" />
     <Compile Include="Admin\ShowtimeDAL.cs" />
     <Compile Include="Admin\UserDAL.cs" />
     <Compile Include="AppliedPromotionDAL.cs" />

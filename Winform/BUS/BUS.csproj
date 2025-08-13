@@ -88,11 +88,16 @@
     <Reference Include="WindowsFormsIntegration" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\AdminBookingService.cs" />
+    <Compile Include="Admin\AdminDashboardService.cs" />
+    <Compile Include="Admin\AdminProductComboService.cs" />
+    <Compile Include="Admin\AdminPromotionService.cs" />
+    <Compile Include="Admin\AdminReportService.cs" />
+    <Compile Include="Admin\AdminRoomService .cs" />
     <Compile Include="Admin\AdminUserService.cs" />
-    <Compile Include="Admin\MovieService.cs" />
-    <Compile Include="Admin\ShowtimeService.cs" />
+    <Compile Include="Admin\AdminMovieService.cs" />
+    <Compile Include="Admin\AdminShowtimeService.cs" />
     <Compile Include="AppliedPromotionBUS.cs" />
-    <Compile Include="Admin\DashboardService.cs" />
     <Compile Include="BookingBUS.cs" />
     <Compile Include="ComboBUS.cs" />
     <Compile Include="CustomerBUS.cs" />

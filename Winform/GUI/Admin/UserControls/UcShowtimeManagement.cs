@@ -16,7 +16,7 @@ namespace GUI.Admin.UserControls
     {
         private bool isAdding = false;
         private bool isEditing = false;
-        private readonly ShowtimeService _showtimeService = new ShowtimeService();
+        private readonly AdminShowtimeService _showtimeService = new AdminShowtimeService();
         public UcShowtimeManagement()
         {
             InitializeComponent();

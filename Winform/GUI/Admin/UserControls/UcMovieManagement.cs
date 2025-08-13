@@ -14,7 +14,7 @@ namespace GUI.Admin.UserControls
 {
     public partial class UcMovieManagement : UserControl
     {
-        private readonly MovieService _movieService = new MovieService();
+        private readonly AdminMovieService _movieService = new AdminMovieService();
         private bool isAdding = false;
         private bool isEditing = false;
 

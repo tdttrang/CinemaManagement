@@ -67,7 +67,7 @@
             // 
             // btnReports
             // 
-            this.btnReports.BackColor = System.Drawing.Color.Orange;
+            this.btnReports.BackColor = System.Drawing.Color.DarkOrange;
             this.btnReports.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnReports.FlatAppearance.BorderSize = 0;
             this.btnReports.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -84,7 +84,7 @@
             // 
             // btnPromotionManagement
             // 
-            this.btnPromotionManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnPromotionManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnPromotionManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnPromotionManagement.FlatAppearance.BorderSize = 0;
             this.btnPromotionManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -101,7 +101,7 @@
             // 
             // btnProductComboManagement
             // 
-            this.btnProductComboManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnProductComboManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnProductComboManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnProductComboManagement.FlatAppearance.BorderSize = 0;
             this.btnProductComboManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -118,7 +118,7 @@
             // 
             // btnBookingTicketManagement
             // 
-            this.btnBookingTicketManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnBookingTicketManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnBookingTicketManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnBookingTicketManagement.FlatAppearance.BorderSize = 0;
             this.btnBookingTicketManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -135,7 +135,7 @@
             // 
             // btnCinemaRoomManagement
             // 
-            this.btnCinemaRoomManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnCinemaRoomManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnCinemaRoomManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnCinemaRoomManagement.FlatAppearance.BorderSize = 0;
             this.btnCinemaRoomManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -152,7 +152,7 @@
             // 
             // btnShowtimeManagement
             // 
-            this.btnShowtimeManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnShowtimeManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnShowtimeManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnShowtimeManagement.FlatAppearance.BorderSize = 0;
             this.btnShowtimeManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -169,7 +169,7 @@
             // 
             // btnMovieManagement
             // 
-            this.btnMovieManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnMovieManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnMovieManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnMovieManagement.FlatAppearance.BorderSize = 0;
             this.btnMovieManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -186,7 +186,7 @@
             // 
             // btnUserManagement
             // 
-            this.btnUserManagement.BackColor = System.Drawing.Color.Orange;
+            this.btnUserManagement.BackColor = System.Drawing.Color.DarkOrange;
             this.btnUserManagement.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnUserManagement.FlatAppearance.BorderSize = 0;
             this.btnUserManagement.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -203,7 +203,7 @@
             // 
             // btnDashboard
             // 
-            this.btnDashboard.BackColor = System.Drawing.Color.Orange;
+            this.btnDashboard.BackColor = System.Drawing.Color.DarkOrange;
             this.btnDashboard.Dock = System.Windows.Forms.DockStyle.Top;
             this.btnDashboard.FlatAppearance.BorderSize = 0;
             this.btnDashboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;

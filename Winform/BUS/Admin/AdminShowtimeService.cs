@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace BUS.Admin
 {
-    public class ShowtimeService
+    public class AdminShowtimeService
     {
         private readonly ShowtimeDAL _showtimeDAL = new ShowtimeDAL();
         private readonly MovieDAL _movieDAL = new MovieDAL();
