@@ -106,5 +106,26 @@ namespace DAL.Admin
             }
             return rowsAffected > 0;
         }
+
+        public DataTable GetAllMoviesForShowtime()
+        {
+            DataTable dt = new DataTable();
+            string query = "SELECT MovieID, Title FROM Movies ORDER BY Title";
+
+            using (SqlConnection conn = DAL.SqlConectionData.Connect())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    conn.Open();
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+            return dt;
+        }
+
+        //
     }
 }

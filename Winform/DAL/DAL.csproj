@@ -92,6 +92,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Admin\MovieDAL.cs" />
+    <Compile Include="Admin\ShowtimeDAL.cs" />
     <Compile Include="Admin\UserDAL.cs" />
     <Compile Include="AppliedPromotionDAL.cs" />
     <Compile Include="BookingDAL.cs" />
