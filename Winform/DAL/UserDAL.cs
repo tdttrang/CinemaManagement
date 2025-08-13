@@ -138,5 +138,37 @@ namespace DAL
             }
             return user;
         }
+        public User GetUserByID(int userID)
+        {
+            User user = null;
+            string query = "SELECT UserID, Username, UserType, FirstName, LastName, Email, PhoneNumber FROM Users WHERE UserID = @UserID";
+
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@UserID", userID);
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            user = new User
+                            {
+                                UserID = reader.GetInt32(0),
+                                Username = reader.GetString(1),
+                                UserType = reader.GetString(2),
+                                FirstName = reader.IsDBNull(3) ? null : reader.GetString(3),
+                                LastName = reader.IsDBNull(4) ? null : reader.GetString(4),
+                                Email = reader.IsDBNull(5) ? null : reader.GetString(5),
+                                PhoneNumber = reader.IsDBNull(6) ? null : reader.GetString(6)
+                            };
+                        }
+                    }
+                }
+            }
+            return user;
+        }
     }
+
 }

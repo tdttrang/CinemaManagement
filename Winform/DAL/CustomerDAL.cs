@@ -99,5 +99,33 @@ namespace DAL
                 return false;
             }
         }
+        public Customer GetCustomerByID(int customerID)
+        {
+            Customer customer = null;
+            string query = "SELECT CustomerID, LoyaltyPoints, DiscountLevel, MembershipStatus FROM Customers WHERE CustomerID = @CustomerID";
+
+            using (SqlConnection conn = SqlConectionData.Connect())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@CustomerID", customerID);
+                    conn.Open();
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        if (reader.Read())
+                        {
+                            customer = new Customer
+                            {
+                                CustomerID = reader.GetInt32(0),
+                                LoyaltyPoints = reader.GetInt32(1),
+                                DiscountLevel = reader.IsDBNull(2) ? null : reader.GetString(2),
+                                MembershipStatus = reader.IsDBNull(3) ? null : reader.GetString(3)
+                            };
+                        }
+                    }
+                }
+            }
+            return customer;
+        }
     }
 }

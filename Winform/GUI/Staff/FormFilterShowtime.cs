@@ -1,14 +1,12 @@
-﻿using System;
+﻿// File: FormFilterShowtime.cs
+using BUS;
+using DTO;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using BUS;
-using DTO;
 
 namespace QuanLyRapChieuPhim
 {
@@ -16,23 +14,22 @@ namespace QuanLyRapChieuPhim
     {
         private MovieBUS movieBUS = new MovieBUS();
         private ShowtimeBUS showtimeBUS = new ShowtimeBUS();
-        // Biến để lưu danh sách tất cả ca chiếu của ngày
         private List<Showtimes> allShowtimes;
-        // Biến để kiểm tra xem form đã được load hay chưa
         private bool isFormLoaded = false;
-        // Biến để kiểm tra xem đang cập nhật DatePicker hay không
-        private bool isUpdatingDatePicker = false; 
+        private bool isUpdatingDatePicker = false;
+        private int? loggedInUserID;
 
-
-        public FormFilterShowtime()
+        // Constructor mới nhận userID từ FormLogin
+        public FormFilterShowtime(int? userID)
         {
             InitializeComponent();
-            // Mặc định chọn ngày 20/8/2025
+            loggedInUserID = userID;
+
             try
             {
                 dtpNgayChieu.Value = new DateTime(DateTime.Now.Year, 7, 20);
                 isFormLoaded = true;
-                LoadLichChieu(); // Tải suất chiếu sau khi form sẵn sàng
+                LoadLichChieu();
                 dgvCaChieu.SelectionChanged += dgvCaChieu_SelectionChanged;
             }
             catch (Exception ex)
@@ -41,42 +38,32 @@ namespace QuanLyRapChieuPhim
             }
         }
 
-        private void DgvCaChieu_SelectionChanged(object sender, EventArgs e)
-        {
-            throw new NotImplementedException();
-        }
-
         private void LoadDanhSachPhim()
         {
             try
             {
-                var movies = movieBUS.GetAll(); // Lấy tất cả phim từ bảng Movies
+                var movies = movieBUS.GetAll();
                 var movieList = new List<Movies> { new Movies { MovieID = 0, Title = "Tất cả phim" } };
                 movieList.AddRange(movies);
                 cboPhim.ValueMember = "MovieID";
                 cboPhim.DisplayMember = "Title";
                 cboPhim.DataSource = movieList;
-                cboPhim.SelectedValue = 0; // Chọn "Tất cả phim" mặc định
-                Console.WriteLine($"LoadDanhSachPhim - Loaded {movies.Count} movies.");
+                cboPhim.SelectedValue = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Lỗi khi tải danh sách phim: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                Console.WriteLine($"Error in LoadDanhSachPhim: {ex.Message}");
             }
         }
 
-
-        // Khi staff thay đổi ngày chiếu thì load lại ca chiếu
         private void dtpNgayChieu_ValueChanged(object sender, EventArgs e)
         {
-            if (isFormLoaded && !isUpdatingDatePicker) 
+            if (isFormLoaded && !isUpdatingDatePicker)
             {
                 LoadLichChieu();
             }
         }
 
-        // Khi staff thay đổi phim thì load lại 
         private void cboPhim_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (isFormLoaded)
@@ -99,7 +86,6 @@ namespace QuanLyRapChieuPhim
                 catch (Exception ex)
                 {
                     isUpdatingDatePicker = false;
-                    Console.WriteLine($"Error in dgvCaChieu_SelectionChanged: {ex.Message}");
                 }
             }
         }
@@ -114,7 +100,7 @@ namespace QuanLyRapChieuPhim
                 if (allShowtimes == null || allShowtimes.Count == 0)
                 {
                     dgvCaChieu.DataSource = null;
-                    if (isFormLoaded && cboPhim.SelectedValue != null)
+                    if (isFormLoaded)
                     {
                         MessageBox.Show($"Không tìm thấy ca chiếu nào cho ngày {date.ToString("yyyy-MM-dd")}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
@@ -134,14 +120,12 @@ namespace QuanLyRapChieuPhim
 
         private void FilterShowtimes()
         {
-            if (cboPhim.SelectedValue == null)
-                return;
+            if (cboPhim.SelectedValue == null) return;
 
             try
-            { 
+            {
                 int movieID;
-                bool isValidMovieID = int.TryParse(cboPhim.SelectedValue.ToString(), out movieID);
-                if (!isValidMovieID)
+                if (!int.TryParse(cboPhim.SelectedValue.ToString(), out movieID))
                 {
                     MessageBox.Show("Không thể lấy MovieID từ phim được chọn.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -150,19 +134,16 @@ namespace QuanLyRapChieuPhim
                 List<Showtimes> filteredShowtimes;
                 if (movieID == 0)
                 {
-                    // hiển thị tất cả suất chiếu của ngày
                     filteredShowtimes = allShowtimes;
                 }
                 else
                 {
-                    // hiển thị tất cả suất chiếu của phim 
                     filteredShowtimes = showtimeBUS.GetShowtimesByMovie(movieID);
-                }                  
-            
+                }
+
                 if (filteredShowtimes == null || filteredShowtimes.Count == 0)
                 {
                     dgvCaChieu.DataSource = null;
-                    // Không hiển thị thông báo nếu danh sách ngày đã trống
                     if (allShowtimes != null && allShowtimes.Count > 0)
                     {
                         MessageBox.Show($"Không tìm thấy ca chiếu nào cho phim {cboPhim.Text}.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -170,7 +151,6 @@ namespace QuanLyRapChieuPhim
                     return;
                 }
 
-                // Cập nhật dtpNgayChieu theo ngày của suất chiếu đầu tiên
                 if (filteredShowtimes.Any())
                 {
                     isUpdatingDatePicker = true;
@@ -189,6 +169,7 @@ namespace QuanLyRapChieuPhim
 
         private void FormatDataGridView()
         {
+            if (dgvCaChieu.DataSource == null) return;
             dgvCaChieu.Columns["ShowtimeID"].HeaderText = "Mã ca chiếu";
             dgvCaChieu.Columns["MovieID"].HeaderText = "Mã phim";
             dgvCaChieu.Columns["Title"].HeaderText = "Tên phim";
@@ -196,8 +177,7 @@ namespace QuanLyRapChieuPhim
             dgvCaChieu.Columns["ShowtimeDate"].HeaderText = "Ngày chiếu";
             dgvCaChieu.Columns["ShowtimeTime"].HeaderText = "Giờ chiếu";
             dgvCaChieu.Columns["TicketPrice"].HeaderText = "Giá vé";
-            // Định dạng cột giá vé
-            dgvCaChieu.Columns["TicketPrice"].DefaultCellStyle.Format = "N0"; // Hiển thị giá vé với định dạng số
+            dgvCaChieu.Columns["TicketPrice"].DefaultCellStyle.Format = "N0";
             dgvCaChieu.Refresh();
         }
 
@@ -207,19 +187,24 @@ namespace QuanLyRapChieuPhim
             {
                 try
                 {
-                    // Lấy dòng được chọn
-                    var selectedRow = dgvCaChieu.CurrentRow;
+                    Showtimes selectedShowtime = dgvCaChieu.CurrentRow.DataBoundItem as Showtimes;
 
-                    // Tạo đối tượng Showtimes từ row (nếu đang dùng BindingSource thì có thể cast thẳng)
-                    Showtimes selectedShowtime_9_Trang = selectedRow.DataBoundItem as Showtimes;
-
-                    if (selectedShowtime_9_Trang != null)
+                    if (selectedShowtime != null)
                     {
-                        this.Hide(); // Ẩn FormFilterShowtime
-                        // Mở FormBooking và truyền suất chiếu được chọn
-                        FormBooking formBooking_9_Trang = new FormBooking(selectedShowtime_9_Trang);
-                        formBooking_9_Trang.ShowDialog();
-                        this.Show(); // Hiển thị lại FormFilterShowtime sau khi đóng FormBooking
+                        this.Hide();
+
+                        FormBooking formBooking;
+                        if (loggedInUserID.HasValue)
+                        {
+                            formBooking = new FormBooking(selectedShowtime, loggedInUserID.Value);
+                        }
+                        else
+                        {
+                            formBooking = new FormBooking(selectedShowtime);
+                        }
+
+                        formBooking.ShowDialog();
+                        this.Show();
                     }
                     else
                     {
@@ -236,7 +221,5 @@ namespace QuanLyRapChieuPhim
                 MessageBox.Show("Vui lòng chọn một suất chiếu.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-
-       
     }
 }

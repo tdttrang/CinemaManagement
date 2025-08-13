@@ -136,5 +136,9 @@ namespace BUS
                 return sha256Hash.ComputeHash(bytes);
             }
         }
+        public User GetUserByID(int userID)
+        {
+            return UserDAL.GetUserByID(userID);
+        }
     }
 }

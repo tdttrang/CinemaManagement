@@ -33,5 +33,10 @@ namespace BUS
             // Gọi hàm InsertCustomer từ CustomerDAL để thêm khách hàng mới
             return new CustomerDAL().InsertCustomer(customer, userID, out error);
         }
+
+        public Customer GetCustomerByID(int customerID)
+        {
+            return customerDAL.GetCustomerByID(customerID);
+        }
     }
 }

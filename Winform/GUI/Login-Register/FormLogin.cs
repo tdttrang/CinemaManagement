@@ -1,17 +1,11 @@
+// File: FormLogin.cs
 using BUS;
 using DTO;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using GUI.Login_Register;
 using GUI.Admin;
+using GUI.Login_Register;
 using QuanLyRapChieuPhim;
+using System;
+using System.Windows.Forms;
 
 namespace GUI
 {
@@ -34,27 +28,31 @@ namespace GUI
                 MessageBox.Show($"Chào {user.FirstName} {user.LastName}!", "Welcome",
                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+                this.Hide();
+
                 switch (user.UserType)
                 {
                     case "Admin":
                         Form_AdminDashboard adminForm = new Form_AdminDashboard();
+                        adminForm.FormClosed += (s, args) => this.Close();
                         adminForm.Show();
-                        this.Hide();
                         break;
                     case "Staff":
-                        FormFilterShowtime staffForm = new FormFilterShowtime();
+                        // Truyền null cho tham số userID khi là nhân viên
+                        FormFilterShowtime staffForm = new FormFilterShowtime(null);
+                        staffForm.FormClosed += (s, args) => this.Close();
                         staffForm.Show();
-                        this.Hide();
                         break;
                     case "Customer":
-                       // add board sau 
-                        MessageBox.Show("Đăng nhập thành công với vai trò Khách hàng!", "Thông báo",
-                                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        // Truyền UserID của khách hàng đang đăng nhập
+                        FormFilterShowtime customerForm = new FormFilterShowtime(user.UserID);
+                        customerForm.FormClosed += (s, args) => this.Close();
+                        customerForm.Show();
                         break;
                     default:
-                        // Xử lý UserType không mong muốn
                         MessageBox.Show("Loại tài khoản không xác định. Vui lòng liên hệ quản trị viên.", "Lỗi",
                                         MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        this.Show();
                         break;
                 }
             }
@@ -67,9 +65,10 @@ namespace GUI
 
         private void btnRegister_Click(object sender, EventArgs e)
         {
-            FormRegister registerForm = new FormRegister(); // Tạo một thể hiện mới của FormRegister
-            registerForm.Show(); // Hiển thị FormRegister
-            this.Hide();     // Ẩn FormLogin hiện tại
+            FormRegister registerForm = new FormRegister();
+            registerForm.FormClosed += (s, args) => this.Show();
+            registerForm.Show();
+            this.Hide();
         }
 
         private void check_showPass_CheckedChanged(object sender, EventArgs e)
@@ -82,7 +81,6 @@ namespace GUI
 
         private void btnClose_Click(object sender, EventArgs e)
         {
-           // this.Close();
             Application.Exit();
         }
     }

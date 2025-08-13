@@ -12,18 +12,31 @@ namespace GUI.Admin.UserControls
         public UcReports()
         {
             InitializeComponent();
-            SetupReportTypeComboBox();
+            SetupReportTypeComboBoxes();
             ConfigureDataGridView();
         }
 
-        private void SetupReportTypeComboBox()
+        private void SetupReportTypeComboBoxes()
         {
+            // Thiết lập ComboBox loại báo cáo chính
             cboReportType.Items.Clear();
+            cboReportType.Items.Add("Doanh thu theo thời gian");
             cboReportType.Items.Add("Doanh thu theo phim");
-            cboReportType.Items.Add("Doanh thu theo ngày");
+            cboReportType.Items.Add("Doanh thu theo ca chiếu");
+            cboReportType.Items.Add("Doanh thu theo combo");
             cboReportType.Items.Add("Thống kê đặt vé");
             cboReportType.SelectedIndex = 0;
+
+            // Thiết lập ComboBox loại báo cáo thời gian
+            cboTimeReportType.Items.Clear();
+            cboTimeReportType.Items.Add("Daily");
+            cboTimeReportType.Items.Add("Monthly");
+            cboTimeReportType.Items.Add("Yearly");
+            cboTimeReportType.SelectedIndex = 0;
+
+            // Đăng ký sự kiện
             cboReportType.SelectedIndexChanged += cboReportType_SelectedIndexChanged;
+            cboTimeReportType.SelectedIndexChanged += cboTimeReportType_SelectedIndexChanged;
         }
 
         private void ConfigureDataGridView()
@@ -38,24 +51,25 @@ namespace GUI.Admin.UserControls
 
         private void cboReportType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // Tùy chỉnh hiển thị các controls dựa trên loại báo cáo được chọn
+            // Ẩn/hiện các controls lọc theo thời gian tùy vào loại báo cáo
             string selectedReport = cboReportType.SelectedItem.ToString();
-            if (selectedReport == "Doanh thu theo ngày")
-            {
-                dtpStartDate.Visible = true;
-                label1.Visible = true;
-                dtpEndDate.Visible = true;
-                label2.Visible = true;
-            }
-            else
-            {
-                dtpStartDate.Visible = false;
-                label1.Visible = false;
-                dtpEndDate.Visible = false;
-                label2.Visible = false;
-            }
+            bool isTimeReport = (selectedReport == "Doanh thu theo thời gian");
+
+            label1.Visible = isTimeReport;
+            dtpStartDate.Visible = isTimeReport;
+            label2.Visible = isTimeReport;
+            dtpEndDate.Visible = isTimeReport;
+            label3.Visible = isTimeReport;
+            cboTimeReportType.Visible = isTimeReport;
+
             // Xóa dữ liệu cũ khi đổi loại báo cáo
             dgvReport.DataSource = null;
+        }
+
+        private void cboTimeReportType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            // Tự động load báo cáo khi loại thời gian thay đổi
+            btnShowReport_Click(sender, e);
         }
 
         private void btnShowReport_Click(object sender, EventArgs e)
@@ -67,13 +81,22 @@ namespace GUI.Admin.UserControls
             {
                 switch (selectedReport)
                 {
+                    case "Doanh thu theo thời gian":
+                        string timeReportType = cboTimeReportType.SelectedItem.ToString();
+                        reportData = _reportService.GetRevenueByTime(dtpStartDate.Value, dtpEndDate.Value, timeReportType);
+                        lblReportTitle.Text = $"Báo cáo Doanh thu theo {timeReportType.ToLower()} từ {dtpStartDate.Value.ToShortDateString()} đến {dtpEndDate.Value.ToShortDateString()}";
+                        break;
                     case "Doanh thu theo phim":
                         reportData = _reportService.GetRevenueByMovie();
                         lblReportTitle.Text = "Báo cáo Doanh thu theo phim";
                         break;
-                    case "Doanh thu theo ngày":
-                        reportData = _reportService.GetDailyRevenue(dtpStartDate.Value, dtpEndDate.Value);
-                        lblReportTitle.Text = $"Báo cáo Doanh thu từ {dtpStartDate.Value.ToShortDateString()} đến {dtpEndDate.Value.ToShortDateString()}";
+                    case "Doanh thu theo ca chiếu":
+                        reportData = _reportService.GetRevenueByShowtime();
+                        lblReportTitle.Text = "Báo cáo Doanh thu theo ca chiếu";
+                        break;
+                    case "Doanh thu theo combo":
+                        reportData = _reportService.GetRevenueByCombo();
+                        lblReportTitle.Text = "Báo cáo Doanh thu theo combo";
                         break;
                     case "Thống kê đặt vé":
                         reportData = _reportService.GetBookingStatusReport();
@@ -90,8 +113,6 @@ namespace GUI.Admin.UserControls
 
         private void btnExport_Click(object sender, EventArgs e)
         {
-            // Bạn có thể thêm code xuất file Excel tại đây
-            // Cần sử dụng một thư viện như EPPlus hoặc Microsoft.Office.Interop.Excel
             MessageBox.Show("Chức năng xuất báo cáo chưa được cài đặt.", "Thông báo");
         }
     }
